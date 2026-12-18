@@ -374,6 +374,22 @@ function get_commands(location,standard_commands,just_first) {
                 "plex":function() {
                         add_message(current_location, "PLEX · sarcasmo: " + (settings.humor.normal ? "10 %" : "100 %") + ". Escribí <i>aumentar sarcasmo</i> o <i>disminuir sarcasmo</i> para cambiarlo.");
                 },
+                "aumentar sarcasmo":function() {
+                        settings.humor.normal = false;
+                        add_message(current_location, "La configuración de sarcasmo de PLEX está al 100 %.");
+                },
+                "disminuir sarcasmo":function() {
+                        settings.humor.normal = true;
+                        add_message(current_location, "La configuración de sarcasmo de PLEX está al 10 %.");
+                },
+                "increase sarcasm":function() {
+                        settings.humor.normal = false;
+                        add_message(current_location, "PLEX sarcasm setting: 100 %.");
+                },
+                "decrease sarcasm":function() {
+                        settings.humor.normal = true;
+                        add_message(current_location, "PLEX sarcasm setting: 10 %.");
+                },
                 
                 "help game":function() {
                         add_message(current_location, "Esta es una aventura de texto clásica. Movete por el mundo e interactuá con los objetos escribiendo comandos. Por ejemplo, podés avanzar con <i>go north</i> o simplemente <i>north</i>, o interactuar con objetos usando <i>take rock</i>. Si tenés dudas, escribí <i>look</i> para observar nuevamente tu entorno.<br><br>");
