@@ -47,7 +47,9 @@
     html[data-theme="light"] body { background:#faf7f2; color:#2a211a; }
     html[data-theme="light"] #headerbg, html[data-theme="light"] #header { background:#f0ebe2; color:#2a211a; }
     html[data-theme="light"] #gamecontainer { border-color:#e0d9cc; }
-    html[data-theme="light"] #textwindow, html[data-theme="light"] #textprompt, html[data-theme="light"] .commandline { color:#9b3d00; }
+    html[data-theme="light"] #textwindow, html[data-theme="light"] #textprompt, html[data-theme="light"] .commandline { color:#2a211a; }
+    html[data-theme="light"] #textwindow * { color:#2a211a !important; }
+    html[data-theme="light"] #textwindow font { color:#6b5c4e !important; }
     html[data-theme="light"] a, html[data-theme="light"] a:link, html[data-theme="light"] a:visited { color:#9b3d00; }
     #header { background:#221e18; color:#f2ece4; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
     #headerbg { background:#221e18; }
@@ -64,6 +66,11 @@
     html[data-theme="dark"] #themebutton { color:#f2ece4; }
     html[data-theme="light"] #header a, html[data-theme="light"] #header a:link, html[data-theme="light"] #header a:visited { color:#9b3d00; }
     html[data-theme="light"] #textprompt { color:#9b3d00; }
+    html[data-theme="original"] body { background:#000; color:#9af6fd; }
+    html[data-theme="original"] #headerbg, html[data-theme="original"] #header { background:#959595; color:#000; }
+    html[data-theme="original"] #gamecontainer { background:#000; border-color:#37595b; border-radius:0; box-shadow:none; }
+    html[data-theme="original"] #textwindow, html[data-theme="original"] #textprompt, html[data-theme="original"] .commandline { color:#9af6fd; font-family:"Source Code Pro",sans-serif; font-size:12px; }
+    html[data-theme="original"] #textwindow font { color:#d9c09e !important; }
     @media (max-width: 700px) { #header { width:calc(100vw - 20px); font-size:12px; } #gamecontainer { width:calc(100vw - 20px); padding:12px 10px 8px; height:calc(100vh - 70px); min-height:300px; } #textwindow { font-size:14px; } }
   </style>
 </head>
@@ -121,7 +128,7 @@ function init() {
     <div id="stepnum">0&nbsp;&nbsp;&nbsp;</div>
     <div class="mobileHide2"><p class="alignleft">&nbsp;AVENTURA DE TEXTO · INTERSTELLAR</p></div>
     <div class="mobileShow"><p class="alignleft">&nbsp;INTERSTELLAR</p></div>
-    <p class="alignright"><a href="faq.html" target="_blank";">AYUDA</a> &nbsp;&nbsp;&nbsp;PASO&nbsp;<span id="theme-slot"><button id="themebutton" type="button" aria-label="Cambiar tema" title="Cambiar tema">☼</button></span></p>
+    <p class="alignright"><a href="faq.html" target="_blank";">AYUDA</a> &nbsp;&nbsp;&nbsp;<a href="original/" title="English · versión original">EN</a> &nbsp;&nbsp;&nbsp;PASO&nbsp;<span id="theme-slot"><button id="themebutton" type="button" aria-label="Cambiar tema" title="Cambiar tema">☼</button></span></p>
     <div style="clear: both;"></div>
 </div>
   <div id="gamecontainer">
@@ -179,8 +186,8 @@ I N T E R S T E L L A R<br>
     var root=document.documentElement,button=document.getElementById('themebutton');
     var theme=localStorage.getItem('interstellar-theme')||'dark';
     root.setAttribute('data-theme',theme);
-    function render(){button.textContent=theme==='dark'?'☀':'☾';button.title=theme==='dark'?'Cambiar a modo claro':'Cambiar a modo oscuro';}
-    button.onclick=function(){theme=theme==='dark'?'light':'dark';root.setAttribute('data-theme',theme);localStorage.setItem('interstellar-theme',theme);render();};
+    function render(){button.textContent=theme==='dark'?'☀':(theme==='light'?'☾':'◉');button.title=theme==='dark'?'Cambiar a modo claro':(theme==='light'?'Ver diseño original':'Cambiar a modo oscuro');}
+    button.onclick=function(){theme=theme==='dark'?'light':(theme==='light'?'original':'dark');root.setAttribute('data-theme',theme);localStorage.setItem('interstellar-theme',theme);render();};
     render();
   }());
 </script>
