@@ -602,7 +602,7 @@ function go_to(key) {
 		
 		// don't show location if name is not specified
 		if (current_location.name !=  "!" + current_location.key)
-			add_message(current_location, "LOCATION: " + current_location.name);
+			add_message(current_location, "UBICACIÓN: " + current_location.name);
         
 		if (current_location.first_time)
         {
