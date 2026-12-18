@@ -74,6 +74,10 @@
     html[data-theme="original"] #textwindow, html[data-theme="original"] #textprompt, html[data-theme="original"] .commandline { color:#9af6fd; font-family:"Source Code Pro",sans-serif; font-size:12px; }
     html[data-theme="original"] #textwindow font { color:#d9c09e !important; }
     @media (max-width: 700px) { #header { width:calc(100vw - 20px); font-size:12px; } #gamecontainer { width:calc(100vw - 20px); padding:12px 10px 8px; height:calc(100vh - 70px); min-height:300px; } #textwindow { font-size:14px; } }
+    /* Encabezado: separar el contador del selector de tema del float original. */
+    #header #stepnum { position:absolute; right:48px; top:9px; float:none; }
+    #header #theme-slot { position:absolute; right:10px; top:7px; }
+    #header .alignright { margin-right:86px; }
   </style>
 </head>
 
