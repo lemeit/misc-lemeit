@@ -43,7 +43,7 @@
     a:hover { color: #000; }
     a:active { color: #000; }
     p { margin-top:0; margin-bottom:0; }
-    #themebutton { border:1px solid #6b5c4e; background:#f0ebe2; color:#2a211a; padding:3px 7px; font:11px "Source Code Pro",sans-serif; cursor:pointer; }
+    #themebutton { border:0; background:transparent; color:inherit; padding:2px 0 2px 8px; font:17px/1 sans-serif; cursor:pointer; vertical-align:middle; }
     html[data-theme="light"] body { background:#faf7f2; color:#2a211a; }
     html[data-theme="light"] #headerbg, html[data-theme="light"] #header { background:#f0ebe2; color:#2a211a; }
     html[data-theme="light"] #gamecontainer { border-color:#e0d9cc; }
@@ -61,7 +61,7 @@
     html[data-theme="light"] #textwindow { color:#2a211a; }
     html[data-theme="light"] .commandline { background:#f0ebe2; border-color:#e0d9cc; color:#9b3d00; }
     html[data-theme="dark"] #header a, html[data-theme="dark"] #header a:link, html[data-theme="dark"] #header a:visited { color:#f2ece4; }
-    html[data-theme="dark"] #themebutton { background:#2b241d; color:#f2ece4; border-color:#6b5c4e; }
+    html[data-theme="dark"] #themebutton { color:#f2ece4; }
     html[data-theme="light"] #header a, html[data-theme="light"] #header a:link, html[data-theme="light"] #header a:visited { color:#9b3d00; }
     html[data-theme="light"] #textprompt { color:#9b3d00; }
     @media (max-width: 700px) { #header { width:calc(100vw - 20px); font-size:12px; } #gamecontainer { width:calc(100vw - 20px); padding:12px 10px 8px; height:calc(100vh - 70px); min-height:300px; } #textwindow { font-size:14px; } }
@@ -121,7 +121,7 @@ function init() {
     <div id="stepnum">0&nbsp;&nbsp;&nbsp;</div>
     <div class="mobileHide2"><p class="alignleft">&nbsp;AVENTURA DE TEXTO · INTERSTELLAR</p></div>
     <div class="mobileShow"><p class="alignleft">&nbsp;INTERSTELLAR</p></div>
-    <p class="alignright"><a href="faq.html" target="_blank";">AYUDA</a> &nbsp;&nbsp;&nbsp;<button id="themebutton" type="button">☼ Claro</button> &nbsp;&nbsp;&nbsp;PASO&nbsp;</p>
+    <p class="alignright"><a href="faq.html" target="_blank";">AYUDA</a> &nbsp;&nbsp;&nbsp;PASO&nbsp;<span id="theme-slot"><button id="themebutton" type="button" aria-label="Cambiar tema" title="Cambiar tema">☼</button></span></p>
     <div style="clear: both;"></div>
 </div>
   <div id="gamecontainer">
@@ -179,7 +179,7 @@ I N T E R S T E L L A R<br>
     var root=document.documentElement,button=document.getElementById('themebutton');
     var theme=localStorage.getItem('interstellar-theme')||'dark';
     root.setAttribute('data-theme',theme);
-    function render(){button.textContent=theme==='dark'?'☼ Claro':'◐ Oscuro';}
+    function render(){button.textContent=theme==='dark'?'☀':'☾';button.title=theme==='dark'?'Cambiar a modo claro':'Cambiar a modo oscuro';}
     button.onclick=function(){theme=theme==='dark'?'light':'dark';root.setAttribute('data-theme',theme);localStorage.setItem('interstellar-theme',theme);render();};
     render();
   }());
