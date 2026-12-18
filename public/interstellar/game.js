@@ -374,22 +374,6 @@ function get_commands(location,standard_commands,just_first) {
                 "plex":function() {
                         add_message(current_location, "PLEX · sarcasmo: " + (settings.humor.normal ? "10 %" : "100 %") + ". Escribí <i>aumentar sarcasmo</i> o <i>disminuir sarcasmo</i> para cambiarlo.");
                 },
-                "aumentar sarcasmo":function() {
-                        settings.humor.normal = false;
-                        add_message(current_location, "La configuración de sarcasmo de PLEX está al 100 %.");
-                },
-                "disminuir sarcasmo":function() {
-                        settings.humor.normal = true;
-                        add_message(current_location, "La configuración de sarcasmo de PLEX está al 10 %.");
-                },
-                "increase sarcasm":function() {
-                        settings.humor.normal = false;
-                        add_message(current_location, "PLEX sarcasm setting: 100 %.");
-                },
-                "decrease sarcasm":function() {
-                        settings.humor.normal = true;
-                        add_message(current_location, "PLEX sarcasm setting: 10 %.");
-                },
                 
                 "help game":function() {
                         add_message(current_location, "Esta es una aventura de texto clásica. Movete por el mundo e interactuá con los objetos escribiendo comandos. Por ejemplo, podés avanzar con <i>go north</i> o simplemente <i>north</i>, o interactuar con objetos usando <i>take rock</i>. Si tenés dudas, escribí <i>look</i> para observar nuevamente tu entorno.<br><br>");
@@ -400,7 +384,7 @@ function get_commands(location,standard_commands,just_first) {
                         ui.show_commands(location,get_commands(location,standard_commands,true),false);
                 },
                 "help plex":function() {
-                        add_message(current_location, "PLEX puede responder con distintos niveles de sarcasmo:<br><i>aumentar sarcasmo</i> / <i>increase sarcasm</i> - sarcasmo al 100 %<br><i>disminuir sarcasmo</i> / <i>decrease sarcasm</i> - sarcasmo al 10 %<br><br>");
+                        add_message(current_location, "PLEX tiene dos configuraciones relacionadas:<br><i>increase humor</i> - activa respuestas humorísticas y sarcásticas<br><i>decrease humor</i> - vuelve a las respuestas normales<br><i>increase honesty</i> - prioriza respuestas directas<br><i>decrease honesty</i> - permite respuestas menos directas<br><br>Estos comandos aparecen en los lugares donde el juego original permite modificar la configuración de PLEX.");
                 },
                 "help commands":function() {
                         if(location.hint)

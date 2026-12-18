@@ -2634,11 +2634,11 @@ var settings = {
                         Cmd(function(){
                                 add_message(current_location, "La configuración de sarcasmo de PLEX está al 100 %.");
                                 settings.humor.normal = false;
-                        },["increase humor","increase sarcasm","aumentar sarcasmo"]),
+                        },["increase humor"]),
                         Cmd(function(){
                                 add_message(current_location, "La configuración de sarcasmo de PLEX está al 10 %.");
                                 settings.humor.normal = true;
-                        },["decrease humor","decrease sarcasm","disminuir sarcasmo"]),
+                        },["decrease humor"]),
                 ],
         },
         honesty:{
