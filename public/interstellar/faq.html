@@ -5,25 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   
   <style>
+   :root { --bg:#1A1612; --surface:#221E18; --surface2:#2B241D; --border:#3D3028; --text:#F2ECE4; --dim:#C9BEB2; --accent:#D9691F; }
+   :root[data-theme="light"] { --bg:#FAF7F2; --surface:#FFFFFF; --surface2:#F0EBE2; --border:#E0D9CC; --text:#2A211A; --dim:#6B5C4E; --accent:#9B3D00; }
    #container { position: relative; }
-   #header { margin: 0 auto; padding: 0; width: 566px; height: 34px; background-color:#959595; color: #000; text-align: center; font-size: 20px; font-weight: bold; padding-top: 6px; }
-   #main { margin: 0 auto; padding: 0; width:566px; height: 90vh; overflow: auto; border-width:1px; border-style: solid; border-color: #162324; }
+   #header { margin: 0 auto; padding: 14px 20px; width:min(760px,calc(100vw - 40px)); background:var(--surface); color:var(--text); text-align:left; font-size:15px; font-weight:600; border-bottom:1px solid var(--border); }
+   #main { margin: 18px auto; padding: 24px; width:min(760px,calc(100vw - 40px)); height: 82vh; overflow: auto; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text); box-shadow:0 4px 18px rgba(0,0,0,.18); }
   
    @media only screen and (max-device-width: 566px) {
-    #main { margin: 0 auto; padding: 0; width: 100%; border: none; }
-    #header { margin: 0 auto; padding: 0; width: 100%; height: 30px; background-color:#959595; color: #000; text-align: center; font-size: 14px; font-weight: bold; padding-top: 10px; white-space:nowrap; overflow: hidden; }
+    #main { margin: 12px auto; padding: 16px; width: calc(100% - 24px); border: 1px solid var(--border); }
+    #header { margin: 0 auto; padding: 12px; width: 100%; background:var(--surface); color:var(--text); text-align:center; font-size: 14px; }
    }
-   body { background-color: #000; padding: 0px; margin: 0px; font-size: small; font-family: "Source Code Pro", sans-serif; color: #d9c09e; }
+   body { background-color: var(--bg); padding: 0px; margin: 0px; font-size: 14px; line-height:1.6; font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color: var(--text); }
    a { border: 0 none; outline: 0; }
-   h1 { font-size: large; font-weight: bold; text-align: center; color: #9af6fd; }
-   h2 { font-weight: bold; font-size: medium; margin-bottom: 0; color: #9af6fd; }
-   h3 { font-size: large; font-weight: bold; color: #9af6fd; }	
+   h1 { font-size: large; font-weight: bold; text-align: center; color: var(--accent); }
+   h2 { font-weight: 600; font-size: medium; margin: 22px 0 4px; color: var(--accent); }
+   h3 { font-size: large; font-weight: 600; color: var(--text); border-bottom:1px solid var(--border); padding-bottom:8px; }
+   #theme { float:right; border:0; background:var(--surface2); color:var(--text); border-radius:6px; padding:4px 7px; cursor:pointer; }
   </style>
 </head>
 <body>
 <div id="container">
  <div id="header">
-	AYUDA · AVENTURA DE TEXTO INTERSTELLAR
+	AYUDA · AVENTURA DE TEXTO INTERSTELLAR <button id="theme" title="Cambiar tema">◐</button>
  </div>
  <div id="main">
     <h3>1. Cómo jugar</h3>
@@ -82,4 +85,5 @@
     </div>
 </div>
 </body>
+<script>(function(){var r=document.documentElement,b=document.getElementById('theme'),t=localStorage.getItem('interstellar-theme')||'dark';r.setAttribute('data-theme',t);b.onclick=function(){t=t==='dark'?'light':'dark';r.setAttribute('data-theme',t);localStorage.setItem('interstellar-theme',t);};}());</script>
 </html>
