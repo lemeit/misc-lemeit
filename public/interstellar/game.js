@@ -854,6 +854,10 @@ function handleAnyKey(evt)
     if (evt)
       evt.preventDefault();
     message_any = false;
+    if (message_block) {
+        var previous_more = message_block.querySelector('.more-prompt');
+        if (previous_more) previous_more.remove();
+    }
     
     // Remove event listener once fired, otherwise it'll kill scrolling performance
     ui.get_messages().removeEventListener('touchstart', handleAnyKey);
@@ -886,6 +890,10 @@ function setup_more(html)
 {
     message_char_count = 0;
     message_more = true;
+	if (message_block) {
+		var previous_more = message_block.querySelector('.more-prompt');
+		if (previous_more) previous_more.remove();
+	}
     html += "<span class=\"more-prompt\">MÁS (Tocá/Hacé clic/Espacio)</span>";
     message_block.innerHTML = html;
     message_block.scrollTop = message_block.scrollHeight;
