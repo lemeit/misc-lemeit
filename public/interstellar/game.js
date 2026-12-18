@@ -848,6 +848,7 @@ function handleTouchStart(evt)
 
 function handleAnyKey(evt) 
 {
+    if (!message_any) return;
     //console.log("touchstart");
     if (evt)
       evt.preventDefault();
@@ -855,6 +856,8 @@ function handleAnyKey(evt)
     
     // Remove event listener once fired, otherwise it'll kill scrolling performance
     ui.get_messages().removeEventListener('touchstart', handleAnyKey);
+    ui.get_messages().removeEventListener('click', handleAnyKey);
+    document.removeEventListener('keydown', handleAnyKey);
     ui.get_prompt().innerHTML = ">";
 
 	var commands = ui.get_commands(current_location), command;
@@ -873,6 +876,8 @@ function setup_any_key()
 {
     message_any = true;
     ui.get_messages().addEventListener("touchstart", handleAnyKey, false);
+    ui.get_messages().addEventListener("click", handleAnyKey, false);
+    document.addEventListener("keydown", handleAnyKey, false);
     ui.get_prompt().innerHTML = " ";
 }
 
