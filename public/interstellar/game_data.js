@@ -32,7 +32,7 @@ var locations = {
         landing_pod_pre: {
                 name:"Cubierta criogénica",
                 transition:"Oscuridad. Y después, un siseo...<br><br>La tapa de tu cápsula criogénica se abre. El agua que te protegía de la radiación cósmica galáctica recibida durante el viaje por el universo se escurre.<br><br>Recuperás la conciencia, pero te sobresaltás al descubrir que estás encerrado en una funda plástica. Encontrás el cierre interior y lo abrís de un tirón.<br><br>El agua que quedó en tu boca provoca una arcada. Te incorporás y tosés, tratando de no ahogarte, pero el movimiento repentino hace que te hundas más en el gel de la cápsula. Sin poder orientarte, recordás tu entrenamiento y <i>relajate</i>.",
-				description:"You are sinking back into soft goo. Your eyes are still adjusting and you cannot see your surroundings.",
+                description:"Te hundís de nuevo en un gel blando. Tus ojos todavía se están acostumbrando y no podés ver lo que te rodea.",
 				on_enter:[
 					function(){
 						add_message_brown(current_location, "Escribí un comando. Desde la cápsula podés usar \"relax\" o \"look\". Escribí \"help\" para ver más comandos.");
