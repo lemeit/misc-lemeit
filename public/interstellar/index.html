@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Interstellar</title>
+  <title>Interstellar · Aventura de texto</title>
   <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=0"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black"/>
@@ -43,6 +43,12 @@
     a:hover { color: #000; }
     a:active { color: #000; }
     p { margin-top:0; margin-bottom:0; }
+    #themebutton { border:1px solid #6b5c4e; background:#f0ebe2; color:#2a211a; padding:3px 7px; font:11px "Source Code Pro",sans-serif; cursor:pointer; }
+    html[data-theme="light"] body { background:#faf7f2; color:#2a211a; }
+    html[data-theme="light"] #headerbg, html[data-theme="light"] #header { background:#f0ebe2; color:#2a211a; }
+    html[data-theme="light"] #gamecontainer { border-color:#e0d9cc; }
+    html[data-theme="light"] #textwindow, html[data-theme="light"] #textprompt, html[data-theme="light"] .commandline { color:#9b3d00; }
+    html[data-theme="light"] a, html[data-theme="light"] a:link, html[data-theme="light"] a:visited { color:#9b3d00; }
   </style>
 </head>
 
@@ -97,9 +103,9 @@ function init() {
 <div id="headerbg"></div>
 <div id="header">
     <div id="stepnum">0&nbsp;&nbsp;&nbsp;</div>
-    <div class="mobileHide2"><p class="alignleft">&nbsp;INTERSTELLAR TEXT ADVENTURE</p></div>
+    <div class="mobileHide2"><p class="alignleft">&nbsp;AVENTURA DE TEXTO · INTERSTELLAR</p></div>
     <div class="mobileShow"><p class="alignleft">&nbsp;INTERSTELLAR</p></div>
-    <p class="alignright"><a href="faq.html" target="_blank";">FAQ</a> &nbsp;&nbsp;&nbsp;STEP&nbsp;</p>
+    <p class="alignright"><a href="faq.html" target="_blank";">AYUDA</a> &nbsp;&nbsp;&nbsp;<button id="themebutton" type="button">☼ Claro</button> &nbsp;&nbsp;&nbsp;PASO&nbsp;</p>
     <div style="clear: both;"></div>
 </div>
   <div id="gamecontainer">
@@ -152,4 +158,14 @@ I N T E R S T E L L A R<br>
   </div>
 </div>
 </body>
+<script>
+  (function(){
+    var root=document.documentElement,button=document.getElementById('themebutton');
+    var theme=localStorage.getItem('interstellar-theme')||'dark';
+    root.setAttribute('data-theme',theme);
+    function render(){button.textContent=theme==='dark'?'☼ Claro':'◐ Oscuro';}
+    button.onclick=function(){theme=theme==='dark'?'light':'dark';root.setAttribute('data-theme',theme);localStorage.setItem('interstellar-theme',theme);render();};
+    render();
+  }());
+</script>
 </html>

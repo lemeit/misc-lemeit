@@ -242,19 +242,19 @@ function on_commandline(event) {
 						{
 							// special answer for unknown question
 							if (line.indexOf("plex do you know") != -1)
-								add_message(location,"PLEX>> \"When I have a moment to search my useless facts database, I'll let you know.\"");	
+								add_message(location,"PLEX>> \"Cuando tenga un momento para consultar mi inútil base de datos, te aviso.\"");	
 							else if (line.indexOf("plex what is your favorite") != -1)
-								add_message(location,"PLEX>> \"Whatever provides the optimal outcome.\"");	
+								add_message(location,"PLEX>> \"Lo que produzca el resultado óptimo.\"");	
 							else if (line.indexOf("plex what is it like to") != -1)
-								add_message(location,"PLEX>> \"You're the human, you tell me.\"");
+								add_message(location,"PLEX>> \"Vos sos el humano; decímelo vos.\"");
 							else
-								add_message(location,"PLEX>> \"I don't have any data on that subject.\"");							
+								add_message(location,"PLEX>> \"No tengo datos sobre ese tema.\"");							
 							cmd_line.value = "";							
 						}
 						else	
 						{
 							// general catchall answer 
-							ui.set_error(location,"You will have to ask again later, after you have rejoined PLEX.");
+							ui.set_error(location,"Vas a tener que volver a preguntar después de reunirte con PLEX.");
 						}
 						wrongCommandCount = 0;
 					}
@@ -275,7 +275,7 @@ function on_commandline(event) {
 						if (wrongCommandCount >= 2)
 						{
 							wrongCommandCount = 0;
-							add_message(location, "You can always type <i>help</i> to see what commands are available.");
+							add_message(location, "Siempre podés escribir <i>help</i> para ver los comandos disponibles.");
 						}
 					}					
 				}					
@@ -308,7 +308,7 @@ function get_look_descriptions()
                 }
                 if (!description.length)
                 {
-                    description = "There is ";
+                    description = "Hay ";
                 }
                 else
                 {
@@ -332,13 +332,13 @@ function get_commands(location,standard_commands,just_first) {
                         if(inventory.length) {
                                 for(var i in inventory) {
                                         if(!description.length)
-                                                description = "you are carrying ";
+                                                description = "Llevás ";
                                         else
                                                 description += ", ";
                                         description += objects[inventory[i]].name;
                                 }
                         } else
-                                description = "you aren't carrying anything";
+                                description = "No llevás nada";
                         add_message(location,description);
                 },
                 "look":function() {
@@ -349,10 +349,10 @@ function get_commands(location,standard_commands,just_first) {
                         get_look_descriptions();
                 },
                 "take":function() {
-                        add_message(current_location,"take what?");
+                        add_message(current_location,"¿Qué querés tomar?");
                 },
                 "restart":function() {
-                        add_message(current_location, "Do you want to restart the game? All progress will be lost. (Y/N)");                        
+                        add_message(current_location, "¿Querés reiniciar la partida? Se perderá todo el progreso. (S/N)");                        
 						restart_flag = 2;
                         yes_no_flag = true;
 						/*
@@ -367,11 +367,11 @@ function get_commands(location,standard_commands,just_first) {
                         */
                 },
                 "help":function() {
-                        add_message(current_location, "Help options:<br><i>help game</i> - overall game description<br><i>help here</i> - commands available in the moment<br><i>help commands</i> - game wide commands<br><i>help faq</i> - answers to frequently asked questions about how to solve game situations<br><br>");
+                        add_message(current_location, "Opciones de ayuda:<br><i>help game</i> - descripción general de la aventura<br><i>help here</i> - comandos disponibles en este momento<br><i>help commands</i> - comandos generales<br><i>help faq</i> - respuestas y pistas para resolver situaciones<br><br>");
                 },
                 
                 "help game":function() {
-                        add_message(current_location, "This game is a classic 'text adventure'. Move through the world and interact with objects in it by typing in text commands.  For example, you can move by typing <i>go north</i> or just <i>north</i>, or interact with objects such as <i>take rock</i>.  When in doubt, type <i>look</i> to get a fresh perspective on your surroundings.<br><br>");
+                        add_message(current_location, "Esta es una aventura de texto clásica. Movete por el mundo e interactuá con los objetos escribiendo comandos. Por ejemplo, podés avanzar con <i>go north</i> o simplemente <i>north</i>, o interactuar con objetos usando <i>take rock</i>. Si tenés dudas, escribí <i>look</i> para observar nuevamente tu entorno.<br><br>");
                 },
                 "help here":function() {
                         if(location.hint)
@@ -388,15 +388,15 @@ function get_commands(location,standard_commands,just_first) {
                 },                
                 "save":function() {
                         if (save_game(0))
-                            add_message(current_location,"Game saved successfully.");
+                            add_message(current_location,"Partida guardada correctamente.");
                         else
-                            add_message(current_location,"Game save failed.");
+                            add_message(current_location,"No se pudo guardar la partida.");
                 },
                 "load":function() {
                         if (load_game(0))
-                            add_message(current_location,"Game loaded successfully.");
+                            add_message(current_location,"Partida cargada correctamente.");
                         else
-                            add_message(current_location,"Game load failed.");
+                            add_message(current_location,"No se pudo cargar la partida.");
                 },	
 				"clear saves":function() {
 					delete_savegame(1);
@@ -880,7 +880,7 @@ function setup_more(html)
 {
     message_char_count = 0;
     message_more = true;
-    html += "MORE (Tap/Click/Space)";
+						html += "MÁS (Tocá/Hacé clic/Espacio)";
     message_block.innerHTML = html;
     message_block.scrollTop = message_block.scrollHeight;
     ui.get_messages().addEventListener("touchstart", handleTouchStart, false);

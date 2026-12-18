@@ -1,6 +1,6 @@
 var locations = {
 		resume_game: {
-                description:"Resume previous game? (Y/N)",
+                description:"¿Continuar la partida anterior? (S/N)",
 				on_enter:[
                         function() {
                             yes_no_flag = true;
@@ -12,7 +12,7 @@ var locations = {
 				on_enter:[
                         function() {
                             setup_any_key();
-                            var msg = "Welcome to the INTERSTELLAR Text Adventure.  Press any key to continue, and type <i>help</i> for information on how to play.  You can also <i>ask PLEX about</i> things you encounter during the adventure. For additional information on text adventures, please reference the FAQ in the top navigation bar.";
+                            var msg = "Bienvenido a la aventura de texto INTERSTELLAR. Presioná una tecla para continuar y escribí <i>help</i> para saber cómo jugar. También podés escribir <i>ask PLEX about</i> para consultar sobre lo que encuentres durante la aventura. Para más información, consultá la ayuda en la barra superior.";
                             if (screen.width < 1024)
                             {
                                 add_message(current_location, msg);
@@ -30,12 +30,12 @@ var locations = {
                 ],
         },
         landing_pod_pre: {
-                name:"Cryo Deck",
-                transition:"Darkness. And then, a hiss...<br><br>The lid of your Cryo-Bed slides open. The water that was shielding you from the galactic cosmic radiation you've been exposed to while travelling across the universe drains away. <br><br>You regain consciousness, but jolt when you discover you are encased in a plastic sheath. You quickly find the interior zipper and yank it down.<br><br>The water left in your mouth triggers a gag reflex. You sit up quickly and cough, trying not to choke, but the sudden movement causes you to sink deeper into the gel lining of the pod.  Unable to get your bearings, you remember your training and <i>relax</i>.",	
+                name:"Cubierta criogénica",
+                transition:"Oscuridad. Y después, un siseo...<br><br>La tapa de tu cápsula criogénica se abre. El agua que te protegía de la radiación cósmica galáctica recibida durante el viaje por el universo se escurre.<br><br>Recuperás la conciencia, pero te sobresaltás al descubrir que estás encerrado en una funda plástica. Encontrás el cierre interior y lo abrís de un tirón.<br><br>El agua que quedó en tu boca provoca una arcada. Te incorporás y tosés, tratando de no ahogarte, pero el movimiento repentino hace que te hundas más en el gel de la cápsula. Sin poder orientarte, recordás tu entrenamiento y <i>relajate</i>.",
 				description:"You are sinking back into soft goo. Your eyes are still adjusting and you cannot see your surroundings.",
 				on_enter:[
 					function(){
-						add_message_brown(current_location, "Type a command.  You can \"relax\" or \"look\" from inside the cryo bed.  Type \"help\" for additional commands.");
+						add_message_brown(current_location, "Escribí un comando. Desde la cápsula podés usar \"relax\" o \"look\". Escribí \"help\" para ver más comandos.");
 					},
 				],
 				commands:[
@@ -51,8 +51,8 @@ var locations = {
         },
         landing_pod: {
                 transition:"You take a deep breath and lean back, letting your legs swing over the edge of the cryo bed. In your exhausted state, this gives you just enough leverage to roll out of the cryo bed and stand up.<br><br>Your eyesight is blurred, but you can tell you are in a room awash with fluorescent light. <br><br>PLEX>> \"Good morning, Doctor.\"<br><br><more>For a brief moment you get excited because the voice sounds so human.<br><br>You slowly come to your senses, and continue listening.<br><br>PLEX>> \"I'm glad you are awake. The landing was rough, but you are alive.\"<br><br>Through the blurriness you can make out a gunmetal gray rectangle. Clearly not human. It's PLEX. Your robot companion on this journey. Your only companion on this journey.<br><br>You breathe deeply and massage your throbbing head.  The cool, humidified air being re-circulated by the environmental control system goosebumps your skin.  You begin to move your limbs- partly to warm yourself up, but mostly to stretch out the dull aches you feel from lying inert for an extended period of time. <br><br>Space travel does not do a body good.<br><br>Standing next to the cryo, you realize that you are shivering cold and famished.<br><more>",
-                description:"You are on the Cryo Deck of your Landing Pod.  You laugh at the irony of emerging from a coffin-like enclosure only to find yourself in slightly bigger coffin that you will now call home.  The sterile environment looks like a cross between a medical laboratory and a shipping container.  You can go north or south.",
-                short_description:"You hover over the closed Cryo-Bed and quickly perform a system diagnostic to make sure everything is working when you need it. You can go north or south.",
+                description:"Estás en la cubierta criogénica de tu cápsula de aterrizaje. Te reís de la ironía de salir de un encierro parecido a un ataúd para descubrir que ahora estás dentro de otro un poco más grande, al que vas a llamar hogar. El ambiente estéril parece una mezcla de laboratorio médico y contenedor de carga. Podés ir al norte o al sur.",
+                short_description:"Te inclinás sobre la cama criogénica cerrada y hacés un diagnóstico rápido del sistema para asegurarte de que todo funcione cuando lo necesites. Podés ir al norte o al sur.",
                 objects:[
                         "food",
                         "blanket",
@@ -63,12 +63,12 @@ var locations = {
 						{
 							if (objects.food.consume_count == 0 || objects.blanket.consume_count == 0)
 							{
-								add_message(current_location, "Testing your legs gingerly, you realize you are too weak to go anywhere. You will need to take care of your bodily needs before moving around the Landing Pod.");
+								add_message(current_location, "Probás mover las piernas con cuidado y descubrís que estás demasiado débil para ir a cualquier parte. Antes de moverte por la cápsula tenés que atender tus necesidades básicas.");
 								
 								if (objects.food.consume_count == 0 && objects.blanket.consume_count == 0)
-									add_message(current_location, "You are hungry and shivering.");
+									add_message(current_location, "Tenés hambre y estás temblando de frío.");
 								else if (objects.food.consume_count == 0)
-									add_message(current_location, "You are hungry.");
+									add_message(current_location, "Tenés hambre.");
 								
 								return;
 							}							
@@ -78,7 +78,7 @@ var locations = {
 						{
 							if (objects.food.consume_count == 0 || objects.blanket.consume_count == 0)
 							{
-								add_message(current_location, "Testing your legs gingerly, you realize you are too weak to go anywhere. You will need to take care of your bodily needs before moving around the Landing Pod.");
+								add_message(current_location, "Testing your legs gingerly, you realize you are too weak to go anywhere. You will need to take care of your bodily needs before moving around the Cápsula de aterrizaje.");
 								
 								if (objects.food.consume_count == 0 && objects.blanket.consume_count == 0)
 									add_message(current_location, "You are hungry and shivering.");
@@ -87,14 +87,14 @@ var locations = {
 								
 								return;
 							}	
-                            go_to("Airlock");
+                            go_to("Esclusa");
                         },["go south"],function(){ return true; }),
                 ],
         },
         ControlConsole: {
-                name:"Control Console",
-                description:"You approach your computer and slide out the retractable stool stowed underneath the console.  You perch yourself down in front of the monitors and log in.  Here, you can: use nav(navigation); use chrono(chronometer); use sensors; and use coms(communications).  The exit is to the south.",
-                short_description:"You are seated at the Landing Pod's control console. The exit is to the south.",
+                name:"Consola de control",
+                description:"Te acercás a la computadora y sacás el asiento retráctil guardado debajo de la consola. Te sentás frente a los monitores e iniciás sesión. Desde acá podés usar nav (navegación), chrono (cronómetro), sensors (sensores) y coms (comunicaciones). La salida está al sur.",
+                short_description:"Estás sentado frente a la consola de control de la cápsula. La salida está al sur.",
                 objects:[
                         "console1",
                         "console2",
@@ -107,18 +107,18 @@ var locations = {
 						{
 							if (objects.console3.consume_count == 0) 
 							{
-								add_message(current_location, "You aren't sure if it's your scientific curiosity or your sense of duty to humanity, but you decide to stay at your station until you have examined all of the appropriate systems.<br><br>");
+								add_message(current_location, "No sabés si es tu curiosidad científica o tu sentido del deber hacia la humanidad, pero decidís quedarte en tu puesto hasta examinar todos los sistemas necesarios.<br><br>");
 								return;
 							}
                             go_to("landing_pod");
                         },["go south"],function(){ return true; }),
                 ],
         },
-        Airlock: {
-                name:"Airlock",
-                transition:"You turn your attention towards the airlock.  You're keen to get going, but before you can, PLEX steps in front of you. <br><br>PLEX>> \"Doctor, before we set out, I must inform you of a pressing situation. When you awoke from Cryo-Sleep, you might remember me mentioning that we experienced a rough landing.\"<br><br>\"Yes, I remember it, alright.\"<br><br>PLEX>> \"Unfortunately, the impact with the ground outside caused catastrophic damage to the Landing Pod's oxygen-generator.\"<br><br>This staggers you. Like on the old International Space Station, the Pod's oxygen generators use electrolysis to send an electric current through water to produce 02 and Hydrogen gas.  The Hydrogen is vented while the oxygen is re-circulated.<br><br>\"Why didn't you inform me the moment I woke up?\"<br><br><more>PLEX>> \"Emerging from Cryo-Sleep is a stressful transition as it is. I wanted to avoid the onset of a debilitating stream of panic that could trigger a nervous breakdown.\"<br><br>\"Well, what the hell do you think I am feeling now!?\"<br><br>If PLEX had a neck, you'd strangle it. But since PLEX doesn't, you contain your anger and compose yourself.<br><br>\"How much oxygen do I have left?\"<br><br>PLEX>> \"We're on the last of our pressurized air. But we have a month's worth of chlorate candles that can feed the solid fuel oxygen generator. You can extend that period using Cryo-Sleep. But, the lack of oxygen resources will prohibit you from launching any major expeditions around the planet. You simply won't have the oxygen to keep you alive in your space suit.\"<br><br>You know exactly what PLEX is telling you. \"So basically, if this planet is habitable, we've got to find the supporting data now and send it back to Earth.  That will buy me the greatest amount of time to survive the wait to be rescued. If they even launch a rescue mission.\"<br><br>PLEX>> \"A rescue and retrieval mission has always been part of Professor Brand's plan.\"<br><br>You don't let yourself dwell on Professor Brand's plan. Right now you're only focused on planting those probes as quickly as possible so you can get back to the comm system to signal the green light for the rescue mission before to much time has passed back home. If the conditions are right, of course. The data the probes collect will ultimately determine whether you are worthy of a rescue at all. <br><br>",
-                description:"You are standing in the Landing Pod's airlock.  You can enter the rest of the ship to the north, or you can exit the ship by going south.",
-                short_description:"You stand in the airlock. You can go north or south.",
+        Esclusa: {
+                name:"Esclusa",
+                transition:"You turn your attention towards the airlock.  You're keen to get going, but before you can, PLEX steps in front of you. <br><br>PLEX>> \"Doctor, before we set out, I must inform you of a pressing situation. When you awoke from Cryo-Sleep, you might remember me mentioning that we experienced a rough landing.\"<br><br>\"Yes, I remember it, alright.\"<br><br>PLEX>> \"Unfortunately, the impact with the ground outside caused catastrophic damage to the Cápsula de aterrizaje's oxygen-generator.\"<br><br>This staggers you. Like on the old International Space Station, the Pod's oxygen generators use electrolysis to send an electric current through water to produce 02 and Hydrogen gas.  The Hydrogen is vented while the oxygen is re-circulated.<br><br>\"Why didn't you inform me the moment I woke up?\"<br><br><more>PLEX>> \"Emerging from Cryo-Sleep is a stressful transition as it is. I wanted to avoid the onset of a debilitating stream of panic that could trigger a nervous breakdown.\"<br><br>\"Well, what the hell do you think I am feeling now!?\"<br><br>If PLEX had a neck, you'd strangle it. But since PLEX doesn't, you contain your anger and compose yourself.<br><br>\"How much oxygen do I have left?\"<br><br>PLEX>> \"We're on the last of our pressurized air. But we have a month's worth of chlorate candles that can feed the solid fuel oxygen generator. You can extend that period using Cryo-Sleep. But, the lack of oxygen resources will prohibit you from launching any major expeditions around the planet. You simply won't have the oxygen to keep you alive in your space suit.\"<br><br>You know exactly what PLEX is telling you. \"So basically, if this planet is habitable, we've got to find the supporting data now and send it back to Earth.  That will buy me the greatest amount of time to survive the wait to be rescued. If they even launch a rescue mission.\"<br><br>PLEX>> \"A rescue and retrieval mission has always been part of Professor Brand's plan.\"<br><br>You don't let yourself dwell on Professor Brand's plan. Right now you're only focused on planting those probes as quickly as possible so you can get back to the comm system to signal the green light for the rescue mission before to much time has passed back home. If the conditions are right, of course. The data the probes collect will ultimately determine whether you are worthy of a rescue at all. <br><br>",
+                description:"Estás en la esclusa de aire de la cápsula. Podés entrar al resto de la nave hacia el norte o salir de la nave hacia el sur.",
+                short_description:"Estás en la esclusa. Podés ir al norte o al sur.",
                 objects:[
                         "space_suit",
                         "oxygen",
@@ -139,7 +139,7 @@ var locations = {
 								if (objects.space_suit.consume_count < 3)
 								{
 									objects.space_suit.consume_count++;
-									add_message(current_location, "You need to put on a space suit before leaving the Landing Pod.");                                
+                                add_message(current_location, "Tenés que ponerte el traje espacial antes de salir de la cápsula.");
 								}
 								else
 								{
@@ -156,7 +156,7 @@ var locations = {
                             //}
 							if (objects.console3.consume_count == 0)
 							{
-								add_message(current_location, "Eager to see what's waiting for you outside, you stride over to the Airlock and grab hold of the hatch lever. But before you can pull it, PLEX perks up.<br><br>PLEX>> \"It's best not to walk out there blind, Dr. You should analyze the data the computer has logged from launch to entry.\"<br><br>PLEX is right. You need to examine the sensor data.");
+								add_message(current_location, "Ansioso por ver qué te espera afuera, cruzás la esclusa y agarrás la palanca de la compuerta. Pero antes de que puedas tirar de ella, PLEX interviene.<br><br>PLEX>> \"No conviene salir a ciegas, doctor. Deberías analizar los datos que la computadora registró desde el lanzamiento hasta el ingreso.\"<br><br>PLEX tiene razón. Tenés que examinar los datos de los sensores.");
 								return;
 							}
 							
@@ -166,10 +166,10 @@ var locations = {
                 ],
         },
         ShipExterior: {
-                name:"Ship Exterior",
-				transition:"PLEX opens the hatch of the Landing Pod. A powerful gust of wind blows in, knocking you back a step.  You glimpse outside. <br><br>What sky you can see is red. <br><br>What ground you can see is brown and black. <br><br>Is it day or is it night?  Is this home or is this hell?<br><br>You grab the Lazarus flag and follow PLEX out of the Pod, stepping onto the surface of your new world.<br><br> Your boots land firmly on what looks like black shale. You want to plant the Lazarus flag, but when you slam down the pole, it fails to penetrate the rock.  You settle with placing the flag carefully on the ground and then take in your surroundings.<br><br> The sky above you is populated with thick, gray, slow-moving stratocumulus clouds. Behind them menaces a large red sphere that is your new sun. Given its size, if you were any closer to it, this planet would be toast. <br><br> You think for a moment what makes a planet habitable.  You know there are several variables, but since you already found solid land, your next hope is to find liquid water. And if you're lucky that water will contain organisms like cyanobacteria, which, through the process of photosynthesis, would give this world breathable air.<br><br> As you continue to survey the area, there are no signs of life. And zero sign of any body of water. If it's there, you'll have to go out and find it. <br><br> You think back to your training. Dr. Mann was always honest.   Although each of the Lazarus Astronauts had a great deal of experience in their respective fields, Mann insisted that we fully understand that our knowledge wouldn't prepare us for what we were up against. These alien planets would be dangerous, unpredictable, and unforgiving. We would be slaves to their environments. There would be no easy way through or any do-overs. If a mishap occurred, you would die. If a bad call was made, you would die.  If you survived at all, it would simply be dumb luck.<br><br> As with every great explorer, though, your primary objective wasn't to survive.  Your objective was to push as far as you could- past the peril, past the barriers, past the improbability - and blaze a trail for all those following you so they could learn from your discoveries even though those discoveries may have killed you.<br><br> You feel ready. You feel exhilarated.  You feel heroic.<br><br> PLEX opens a container holding the various data probes.<br><br>PLEX>> \"We'll need to do this one at a time. We'll need to place the probes at the best location in each area. In order to get significant enough data, we need to retrieve at least three out of the four probes, so you have to make sure to select the best window at each location we get to.\"",
-                description:"You are standing outside the Landing Pod, now a makeshift base camp with equipment unloaded by PLEX.  Broad vistas span to the west, south, east and north.  You can also enter the airlock to return to the Pod.",
-				short_description:"You have arrived at your Landing Pod. You can go in any direction from here or enter the airlock to return to the pod.",
+                name:"Exterior de la nave",
+				transition:"PLEX opens the hatch of the Cápsula de aterrizaje. A powerful gust of wind blows in, knocking you back a step.  You glimpse outside. <br><br>What sky you can see is red. <br><br>What ground you can see is brown and black. <br><br>Is it day or is it night?  Is this home or is this hell?<br><br>You grab the Lazarus flag and follow PLEX out of the Pod, stepping onto the surface of your new world.<br><br> Your boots land firmly on what looks like black shale. You want to plant the Lazarus flag, but when you slam down the pole, it fails to penetrate the rock.  You settle with placing the flag carefully on the ground and then take in your surroundings.<br><br> The sky above you is populated with thick, gray, slow-moving stratocumulus clouds. Behind them menaces a large red sphere that is your new sun. Given its size, if you were any closer to it, this planet would be toast. <br><br> You think for a moment what makes a planet habitable.  You know there are several variables, but since you already found solid land, your next hope is to find liquid water. And if you're lucky that water will contain organisms like cyanobacteria, which, through the process of photosynthesis, would give this world breathable air.<br><br> As you continue to survey the area, there are no signs of life. And zero sign of any body of water. If it's there, you'll have to go out and find it. <br><br> You think back to your training. Dr. Mann was always honest.   Although each of the Lazarus Astronauts had a great deal of experience in their respective fields, Mann insisted that we fully understand that our knowledge wouldn't prepare us for what we were up against. These alien planets would be dangerous, unpredictable, and unforgiving. We would be slaves to their environments. There would be no easy way through or any do-overs. If a mishap occurred, you would die. If a bad call was made, you would die.  If you survived at all, it would simply be dumb luck.<br><br> As with every great explorer, though, your primary objective wasn't to survive.  Your objective was to push as far as you could- past the peril, past the barriers, past the improbability - and blaze a trail for all those following you so they could learn from your discoveries even though those discoveries may have killed you.<br><br> You feel ready. You feel exhilarated.  You feel heroic.<br><br> PLEX opens a container holding the various data probes.<br><br>PLEX>> \"We'll need to do this one at a time. We'll need to place the probes at the best location in each area. In order to get significant enough data, we need to retrieve at least three out of the four probes, so you have to make sure to select the best window at each location we get to.\"",
+                description:"Estás afuera de la cápsula de aterrizaje, convertida ahora en un campamento improvisado con el equipo descargado por PLEX. Hay vistas abiertas hacia el oeste, sur, este y norte. También podés entrar a la esclusa para volver a la cápsula.",
+				short_description:"Llegaste al exterior de la cápsula. Podés ir en cualquier dirección o entrar a la esclusa para regresar.",
                 objects:[
                         "bino",
                 ],
@@ -183,29 +183,29 @@ var locations = {
                         if (in_array(inventory,"bino"))
                         {
 							drop_object("bino",locations.ShipExterior);
-                            insert_message(current_location, "You replace the binoculars before heading off.");
+                            insert_message(current_location, "Dejás los binoculares en su lugar antes de continuar.");
                         }
 						if (objects.probe.curr_dir == 4)
 							return;
-                        insert_message(current_location, "PLEX folds out two of its planks and clutches one of the probes.<br><br>PLEX>> \"Dr, I'm not outfitted with any external sensory hardware.  If we want to complete this mission, you're going to need these probes to collect the necessary planetary data.\"");
+                        insert_message(current_location, "PLEX despliega dos de sus brazos y toma una de las sondas.<br><br>PLEX>> \"Doctor, no tengo sensores externos. Si queremos completar la misión, vas a necesitar estas sondas para recoger los datos del planeta.\"");
                 },
                 commands:[
 						Cmd(function()
 						{
 							// turn off use oxygen when entering the ship
 							objects.oxygen.started = false;
-							go_to("Airlock");
+							go_to("Esclusa");
                         },["back","enter"],function(){ return true; }),
                         Cmd(function()
 						{
                             if (objects.probe.location_n)
                             {
-								add_message(current_location, "You already planted a probe there.");
+								add_message(current_location, "Ya plantaste una sonda allí.");
 								return;
                             }
 							if (!objects.bino.north_examined)
 							{
-								add_message(current_location, "You need to examine north exit first.");
+								add_message(current_location, "Primero tenés que examinar la salida norte.");
 								return;
 							}                            												
                             objects.probe.curr_dir = 0;
@@ -217,12 +217,12 @@ var locations = {
 						{
                             if (objects.probe.location_s)
                             {
-								add_message(current_location, "You already planted a probe there.");
+								add_message(current_location, "Ya plantaste una sonda allí.");
 								return;
                             }
 							if (!objects.bino.south_examined)
 							{
-								add_message(current_location, "You need to examine south exit first.");
+								add_message(current_location, "Primero tenés que examinar la salida sur.");
 								return;
 							}                            							
                             objects.probe.curr_dir = 1;
@@ -234,12 +234,12 @@ var locations = {
 						{
                             if (objects.probe.location_w)
                             {
-								add_message(current_location, "You already planted a probe there.");
+								add_message(current_location, "Ya plantaste una sonda allí.");
 								return;
                             }
 							if (!objects.bino.west_examined)
 							{
-								add_message(current_location, "You need to examine west exit first.");
+								add_message(current_location, "Primero tenés que examinar la salida oeste.");
 								return;
 							}                            							
                             objects.probe.curr_dir = 3;
@@ -251,12 +251,12 @@ var locations = {
 						{
                             if (objects.probe.location_e)
                             {
-								add_message(current_location, "You already planted a probe there.");
+								add_message(current_location, "Ya plantaste una sonda allí.");
 								return;
                             }
 							if (!objects.bino.east_examined)
 							{
-								add_message(current_location, "You need to examine east exit first.");
+								add_message(current_location, "Primero tenés que examinar la salida este.");
 								return;
 							}                            							
                             objects.probe.curr_dir = 2;
@@ -268,30 +268,30 @@ var locations = {
 						{
                             if (objects.probe.count == 0)
                             {
-                                add_message(current_location, "All probes have been planted.");
+                                add_message(current_location, "Todas las sondas fueron plantadas.");
                                 return;
                             }
                             if (objects.probe.curr_dir < 4)
                             {
-                                add_message(current_location, "You picked up a probe.");
+                                add_message(current_location, "Recogiste una sonda.");
                                 objects.probe.curr_dir = 4;
                             }
                             else
                             {
-                                add_message(current_location, "You already have a probe.");
+                                add_message(current_location, "Ya tenés una sonda.");
                                 return;
                             }
                         },["pick up probe", "grab probe", "take probe"],function(){ return true; }),
                ],
         },
         Riverbed: {
-                name:"Ravine Top",
+                name:"Parte superior del barranco",
                 objects:[
                         "probe",
                 ],
 				transition:"You grab the probe and turn south, heading toward the edge of the cliff.<br><br>The geographical layout of the area is divided by large rifts in the ground. These gaping ravines make you wonder whether a river once snaked through this location.  You arrive at the top of the precipice which drops steeply into the massive ravine below.<br><br>A gust of wind whistles through the ravine.  You look down and watch a cloud of dust get swept towards the cliff wall. The moment it hits, it creates a powerful updraft that knocks you off balance. For a moment you teeter on the edge of the cliff, fighting to keep balance. Just before you're about the fall, the wind dies, allowing you to stabilize yourself.  Close call. ",
-                description:"Toeing the edge of the cliff, you stare down its face. It's about a thousand meters from top to bottom.  You weren't equipped with any rappelling gear or parachute.  So the only way down the cliff is to jump and then use your elbow jets to arrest your fall. Fire too often, and you will run out of fuel. Fire too infrequently, and you will crash against the canyon floor.  You estimate you should be moving less than 10 meters a second to survive the fall.  You thought volunteering to fly through a wormhole in search of a new planet was crazy.  This is insane.  Your heart starts hammering against your chest.  Your breathing accelerates.  Your legs feel like jelly.  You consider your options: you could simply plant the probe where you are standing, or... jump.",
-				short_description:"You are standing at the cliff top of a ravine. You can return north or jump down the cliff.",
+                description:"Al borde del acantilado, mirás hacia abajo. Hay unos mil metros desde la cima hasta el fondo. No tenés equipo de descenso ni paracaídas. La única forma de bajar es saltar y usar los propulsores de los codos para frenar la caída. Si los disparás demasiado, te quedarás sin combustible; si esperás demasiado, vas a estrellarte contra el fondo. Calculás que deberías moverte a menos de 10 metros por segundo para sobrevivir. Volar por un agujero de gusano en busca de un planeta nuevo ya parecía una locura. Esto es demencial. El corazón te golpea el pecho y las piernas te tiemblan. Podés plantar la sonda donde estás o... saltar.",
+				short_description:"Estás en la cima de un barranco. Podés volver al norte o saltar hacia abajo.",
                 settings:true,
 				commands:[
                         Go("north", "ShipExterior"),
@@ -303,7 +303,7 @@ var locations = {
                 ],
         },
         Mudflats: {
-                name:"Mudflats",
+                name:"Llanura de barro",
                 objects:[
 				        "large_rock",
                         "medium_rock",
@@ -312,21 +312,21 @@ var locations = {
                 ],
 				transition:"You grab the probe and start marching west. As you get closer to the mudflat, you make the startling discovery that it is not dry. There is liquid mixed in with the sediment. It's likely water, but where that water is coming from is another question.<br><br>Way off in the distance, you spot a geyser of mud jet up into the sky. This isn't a coastal wetland.  You're standing in the middle of a mud volcano in which slurries of gas, liquid, and fine-grained rock are being blasted up from deep inside the planet like magma out of a volcano.<br><br>To astrobiologists, this mudflat would be considered a biosignature- if microbial life exists in the subsurface of this planet it would have been brought to the surface by the mud. Planting the probe on the distant shoal will give you the data you'll need to get a better picture of what is going on here.",
                 description:"You reach the outer edge of the flat and spy an area for you to plant the probe farther to the west.  The mud is too deep to cross on foot, but it is not too far across to what looks like dry, solid ground.<br><br>You could simply plant the probe where you are standing and return to the east, or try and find a way across the mud to the west.",
-				short_description:"East end of mudflats. You can go east or west.",
+                short_description:"Extremo este de la llanura de barro. Podés ir al este o al oeste.",
 				describe_rocks: function(location){
                         if (objects.large_rock.location == location)
                         {
-                            add_message(current_location, "You see a meteorite in the mud that will allow passage to the west.");
+                            add_message(current_location, "Ves un meteorito en el barro que permitiría avanzar hacia el oeste.");
                             return;
                         }
                         if (objects.medium_rock.location == location)
                         {
-                            add_message(current_location, "Another meteorite in the mud allows you to travel further west.");
+                            add_message(current_location, "Otro meteorito en el barro te permite avanzar más hacia el oeste.");
                             return;
                         }
                         if (objects.small_rock.location == location)
                         {
-                            add_message(current_location, "A final meteorite separates you from the bank of the mudpool to the west.");
+                            add_message(current_location, "Un último meteorito te separa de la orilla del lodazal, al oeste.");
                             return;
                         }
                 },
@@ -346,7 +346,7 @@ var locations = {
 						{
 							if ((objects.large_rock.location != current_location) && (objects.medium_rock.location != current_location) && (objects.small_rock.location != current_location))
 							{
-								add_message(current_location, "You have no idea how deep the mud is in this direction. In order to avoid the possibility of getting sucked under and suffocating, you will need to throw something out there first to step on.");
+								add_message(current_location, "No tenés idea de qué tan profundo es el barro en esa dirección. Para evitar hundirte y asfixiarte, primero vas a tener que tirar algo que sirva de apoyo.");
 								return;
 							}
                             go_to("RockPuzzle1");
@@ -355,9 +355,9 @@ var locations = {
         },
 
         Meters1000: {
-                name:"1000 Meters",
-				transition:"You close your eyes to think. You only live once, right? A smile crosses your face. <br><br>You grab the probe tightly against your chest so that the nozzles of your elbow jets point directly toward the ground.  You order PLEX to call out the meters as you plummet toward the ground. You'll have to pick the right meter to fire off your jets. <br><br>You bend your shaking knees and JUMP...",
-                description:"You are in free fall, 1000 meters above the floor of the ravine.",
+                name:"1000 metros",
+                transition:"Cerrás los ojos para pensar. Sólo se vive una vez, ¿no? Una sonrisa te cruza la cara.<br><br>Apoyás la sonda contra el pecho, con las boquillas de los propulsores de los codos apuntando hacia el suelo. Le ordenás a PLEX que vaya anunciando los metros mientras caés. Vas a tener que elegir el momento correcto para disparar los propulsores.<br><br>Flexionás las rodillas temblorosas y SALTÁS...",
+                description:"Estás en caída libre, a 1000 metros del fondo del barranco.",
                 objects:[
                         "power_pack",
                 ],
@@ -368,8 +368,8 @@ var locations = {
                 ],
         },
         Meters900: {
-                name:"900 Meters",
-                description:"You are in free fall, 900 meters above the floor of the ravine.",
+                name:"900 metros",
+                description:"Estás en caída libre, a 900 metros del fondo del barranco.",
                 objects:[
                         "power_pack",
                 ],
@@ -380,8 +380,8 @@ var locations = {
                 ],
         },
         Meters800: {
-                name:"800 Meters",
-                description:"You are in free fall, 800 meters above the floor of the ravine.",
+                name:"800 metros",
+                description:"Estás en caída libre, a 800 metros del fondo del barranco.",
                 objects:[
                         "power_pack",
                 ],
@@ -392,8 +392,8 @@ var locations = {
                 ],
         },
         Meters700: {
-                name:"700 Meters",
-                description:"You are in free fall, 700 meters above the floor of the ravine.",
+                name:"700 metros",
+                description:"Estás en caída libre, a 700 metros del fondo del barranco.",
                 objects:[
                         "power_pack",
                 ],
@@ -404,8 +404,8 @@ var locations = {
                 ],
         },
         Meters600: {
-                name:"600 Meters",
-                description:"You are in free fall, 600 meters above the floor of the ravine.",
+                name:"600 metros",
+                description:"Estás en caída libre, a 600 metros del fondo del barranco.",
                 objects:[
                         "power_pack",
                 ],
@@ -416,8 +416,8 @@ var locations = {
                 ],
         },
         Meters500: {
-                name:"500 Meters",
-                description:"You are in free fall, 500 meters above the floor of the ravine.",
+                name:"500 metros",
+                description:"Estás en caída libre, a 500 metros del fondo del barranco.",
                 objects:[
                         "power_pack",
                 ],
@@ -428,8 +428,8 @@ var locations = {
                 ],
         },
         Meters400: {
-                name:"400 Meters",
-                description:"You are in free fall, 400 meters above the floor of the ravine.",
+                name:"400 metros",
+                description:"Estás en caída libre, a 400 metros del fondo del barranco.",
                 objects:[
                         "power_pack",
                 ],
@@ -440,8 +440,8 @@ var locations = {
                 ],
         },
         Meters300: {
-                name:"300 Meters",
-                description:"You are in free fall, 300 meters above the floor of the ravine.",
+                name:"300 metros",
+                description:"Estás en caída libre, a 300 metros del fondo del barranco.",
                 objects:[
                         "power_pack",
                 ],
@@ -452,8 +452,8 @@ var locations = {
                 ],
         },
         Meters200: {
-                name:"200 Meters",
-                description:"You are in free fall, 200 meters above the floor of the ravine.",
+                name:"200 metros",
+                description:"Estás en caída libre, a 200 metros del fondo del barranco.",
                 objects:[
                         "power_pack",
                 ],
@@ -464,8 +464,8 @@ var locations = {
                 ],
         },
         Meters100: {
-                name:"100 Meters",
-                description:"You are in free fall, 100 meters above the floor of the ravine.",
+                name:"100 metros",
+                description:"Estás en caída libre, a 100 metros del fondo del barranco.",
                 objects:[
                         "power_pack",
                 ],
@@ -476,18 +476,18 @@ var locations = {
                 ],
         },
         CanyonFloor: {
-                name:"Canyon Floor",
+                name:"Fondo del cañón",
                 objects:[
                         "probe",
                 ],
-				short_description:"You are on the canyon floor.",
+                short_description:"Estás en el fondo del barranco.",
 				settings:true,
                 on_enter:[
                         function() {
 						    if (objects.power_pack.velocity <= 10)
 							{
 								insert_message_plex(current_location, "Your elbow jets fire.  You feel as though a large, invisible cloud has formed underneath you, cushioning your fall.  Your feet touch down and the rest of your body softly follows. What a ride!<br><br>PLEX>> <plex>","\"Time to climb. We should probably get a move on.\"","\"Dear God! What's that grayish humanoid being behind you?!\"<br><br>Horrified, you spin around, but find nothing.<br><br>PLEX>> \"Made you look.\"","\"If and when you survive all the ways this planet will kill you, you'll still have prolonged social isolation to look forward to.\"");
-								add_message(current_location, "You stand at the bottom of a thousand foot ravine.  Your instincts tell you this is ideal location to gather data.<br><br>Looking at the cliff face from below you can see a series of ridges and handholds.  It will be arduous, but in order to get back out, you will have to climb up.");
+								add_message(current_location, "Estás en el fondo de un barranco de mil metros. Tus instintos te dicen que es un lugar ideal para recoger datos.<br><br>Desde abajo distinguís una serie de salientes y puntos de apoyo en la pared. Va a ser difícil, pero para salir vas a tener que subir.");
 							}
 							else
 							{
@@ -508,10 +508,10 @@ var locations = {
         },
         
         BasaltFormations: {
-                name:"Basalt Formations",
+                name:"Formaciones de basalto",
 				transition:"You trek east and find yourself in front of a vast and strange-looking landscape of black, interlocking, hexagonal basalt columns. The jointing of the extrusive igneous rock was most likely formed by the contraction of cooling lava sometime ago.<br><br> But the rocks are nowhere near cold.<br><br> As you look closer, you realize there is steam coming up from the joints of the columns.  There are also multiple massive columns of flat, sheer basalt pillars rising up from the ground. <br><br>You feel that the probe won't gather optimal data at the base of these massive structures, but contemplate the value of placing it here against the dangers of ascending the pillars.",
-                description:"The basalt pillars tower above you.  You can climb them by going up, or you can return to the Landing Pod to the west.",
-                short_description:"You are at the base of the basalt pillars. You can go west or climb up.",
+                description:"Las columnas de basalto se elevan sobre vos. Podés escalarlas hacia arriba o volver a la cápsula de aterrizaje por el oeste.",
+                short_description:"Estás en la base de las columnas de basalto. Podés ir al oeste o trepar.",
                 objects:[
                         "probe",
                 ],
@@ -529,9 +529,9 @@ var locations = {
         },
 
         BasaltRidge1_1: {
-                name:"First Basalt Pillar",
-                description:"You have slipped almost halfway down the pillar when you notice a small ledge off to the right.",
-				short_description:"Almost halfway down the pillar. You need to break your fall somehow.",
+                name:"Primera columna de basalto",
+                description:"Resbalaste casi hasta la mitad de la columna cuando notás un pequeño saliente a la derecha.",
+				short_description:"Estás casi a mitad de la columna. Tenés que frenar la caída de alguna manera.",
                 commands:[
                         Go("right", "BasaltBase2"),
                         Cmd(function(){
@@ -542,9 +542,9 @@ var locations = {
         },
         
         BasaltRidge1_2: {
-                name:"First Basalt Pillar",
-                description:"You continue to slide, trying not to think about the drop down to the ground if you slip.",
-				short_description:"Sliding down the first basalt pillar. You need to break your fall somehow.",
+                name:"Primera columna de basalto",
+                description:"Seguís deslizándote, tratando de no pensar en la caída hasta el suelo si resbalás.",
+				short_description:"Deslizándote por la primera columna de basalto. Tenés que frenar la caída de alguna manera.",
                 commands:[
                         Cmd(function(){
                             if (objects.gloves.do_step(1))
@@ -554,9 +554,9 @@ var locations = {
         },
         
         BasaltRidge1_3: {
-                name:"First Basalt Pillar",
-                description:"As you continue to slide down the pillar, you notice a ledge you can stand on to your left.",
-				short_description:"Sliding down the first basalt pillar. You need to break your fall somehow.",
+                name:"Primera columna de basalto",
+                description:"Mientras seguís deslizándote por la columna, notás un saliente a la izquierda donde podrías apoyarte.",
+				short_description:"Deslizándote por la primera columna de basalto. Tenés que frenar la caída de alguna manera.",
                 commands:[
                        Go("left", "BasaltLedge1_3"),
                        Cmd(function(){
@@ -567,9 +567,9 @@ var locations = {
         },
         
         BasaltRidge1_4: {
-                name:"First Basalt Pillar",
-                description:"As you start to pick up speed, you notice a ledge you can stand on to your left.",
-				short_description:"Sliding down the first basalt pillar. You need to break your fall somehow.",
+                name:"Primera columna de basalto",
+                description:"Cuando empezás a ganar velocidad, notás un saliente a la izquierda donde podrías apoyarte.",
+				short_description:"Deslizándote por la primera columna de basalto. Tenés que frenar la caída de alguna manera.",
                 commands:[
                         Go("left", "BasaltLedge1_4"),
                         Cmd(function(){
@@ -584,9 +584,9 @@ var locations = {
         
         BasaltRidge1_5: {
                transition:"Nothing you do keeps you from sliding down the pillar.",
-               name:"First Basalt Pillar",
-                description:"You are sliding down from the top of the first basalt pillar. You need to break your fall somehow.",
-				short_description:"Sliding down the first basalt pillar. You need to break your fall somehow.",
+               name:"Primera columna de basalto",
+                description:"Te deslizás desde la cima de la primera columna de basalto. Tenés que frenar la caída de alguna manera.",
+				short_description:"Deslizándote por la primera columna de basalto. Tenés que frenar la caída de alguna manera.",
                 commands:[
                         Cmd(function(){
                             if (objects.gloves.do_step(1))
@@ -600,9 +600,9 @@ var locations = {
         
         BasaltRidge1_6: {
                 transition:"You attempt to scramble to the top of the pillar, but the flat, slick surface makes it impossible to completely ascend.  To make things worse, the heat of the pillar is beginning to affect your gloves as you start to slide backwards.  You need to find a platform or crevice of some sort to break your fall.",
-                name:"First Basalt Pillar",
-                description:"You are almost at the top of the first basalt pillar, but are starting to slide back down. You need to break your fall somehow.",
-				short_description:"You are almost at the top of the first basalt pillar, sliding backwards. You need to break your fall somehow.",
+                name:"Primera columna de basalto",
+                description:"Estás casi en la cima de la primera columna de basalto, pero empezás a deslizarte hacia abajo. Tenés que frenar la caída de alguna manera.",
+				short_description:"You are almost at the top of the first basalt pillar, sliding backwards. Tenés que frenar la caída de alguna manera.",
                 commands:[
                         Cmd(function(){
                             if (objects.gloves.do_step(1))
@@ -613,9 +613,9 @@ var locations = {
  
         BasaltLedge1_4: {
                 transition:"You shove over to the left and stop your downward motion and move to a reasonably flat ledge.  Whether or not it is reasonably sturdy, you are about to find out.",
-                name:"Pillar Ledge",
-                description:"You are balancing on a ledge.  You can wait to let your gloves cool off, or move to the right back to the descending ledge.",
-				short_description:"Pillar ledge.",
+                name:"Saliente de la columna",
+                description:"Estás haciendo equilibrio sobre un saliente. Podés esperar para que se enfríen los guantes o moverte a la derecha, de regreso al saliente descendente.",
+				short_description:"Saliente de la columna.",
                 objects:[
                         "ledge",
                 ],
@@ -631,9 +631,9 @@ var locations = {
  
         BasaltLedge1_3: {
                 transition:"You shove over to the left and stop your downward motion and move to a reasonably flat ledge.  Whether or not it is reasonably sturdy, you are about to find out.",
-                name:"Pillar Ledge",
-                description:"You are balancing on a ledge.  You can wait to let your gloves cool off, or move to the right back to the descending ledge.",
-				short_description:"Pillar ledge.",
+                name:"Saliente de la columna",
+                description:"Estás haciendo equilibrio sobre un saliente. Podés esperar para que se enfríen los guantes o moverte a la derecha, de regreso al saliente descendente.",
+				short_description:"Saliente de la columna.",
                 objects:[
                         "ledge",
                 ],
@@ -648,10 +648,10 @@ var locations = {
         },
 
         BasaltBase2: {
-                name:"Second Pillar Base",
+                name:"Base de la segunda columna",
                 transition:"You make the leap to the right and land on a firm ledge. Peering around the formation, you realize you can step over into a small clearing where another giant pillar thrusts up towards the very top of the formation.  Excellent. While the first pillar was too tall, you get a sense you can reach the top of this one.",
                 description:"You find yourself at the base of a second basalt pillar.  You can return to the first pillar to the left, or once again sprint up.",
-                short_description:"You stand at the base of the second basalt pillar.",
+                short_description:"Estás en la base de la segunda columna de basalto.",
                 objects:[
                         "probe",
                 ],
@@ -669,9 +669,9 @@ var locations = {
         },
 
         BasaltRidge2_1: {
-                name:"Second Basalt Pillar",
+                name:"Segunda columna de basalto",
                 description:"You are still high on the second pillar, but picking up speed as you slide down. Out of the corner of your eye, you spot a ledge off to the right.",
-				short_description:"Sliding down the second basalt pillar. You need to find a way to break your fall.",
+				short_description:"Deslizándote por la segunda columna de basalto. Tenés que encontrar la forma de frenar la caída.",
                 commands:[
                         Go("right", "BasaltBase3"),
                         Cmd(function(){
@@ -682,9 +682,9 @@ var locations = {
         },
         
         BasaltRidge2_2: {
-                name:"Second Basalt Pillar",
-                description:"You continue to slide down the pillar.",
-				short_description:"Sliding down the second basalt pillar. You need to find a way to break your fall.",
+                name:"Segunda columna de basalto",
+                description:"Seguís deslizándote por la columna.",
+				short_description:"Deslizándote por la segunda columna de basalto. Tenés que encontrar la forma de frenar la caída.",
                 commands:[
                        Cmd(function(){
                             if (objects.gloves.do_step(1))
@@ -694,9 +694,9 @@ var locations = {
         },
         
         BasaltRidge2_3: {
-                name:"Second Basalt Pillar",
+                name:"Segunda columna de basalto",
                 description:"As you continue to slide down, you notice a ledge you can stand on to your left.",
-				short_description:"Sliding down the second basalt pillar. You need to find a way to break your fall.",
+				short_description:"Deslizándote por la segunda columna de basalto. Tenés que encontrar la forma de frenar la caída.",
                 commands:[
                        Go("left", "BasaltLedge2_3"),
                        Cmd(function(){
@@ -707,9 +707,9 @@ var locations = {
         },
         
         BasaltRidge2_4: {
-                name:"Second Basalt Pillar",
-                description:"You continue to slide down the pillar.",
-				short_description:"Sliding down the second basalt pillar. You need to find a way to break your fall.",
+                name:"Segunda columna de basalto",
+                description:"Seguís deslizándote por la columna.",
+				short_description:"Deslizándote por la segunda columna de basalto. Tenés que encontrar la forma de frenar la caída.",
                 commands:[
                         Cmd(function(){
                             if (objects.gloves.do_step(1))
@@ -723,8 +723,8 @@ var locations = {
         
         BasaltRidge2_5: {
                transition:"Nothing you do keeps you from sliding down the pillar.",
-               name:"Second Basalt Pillar",
-                description:"You are sliding down from the top of the second basalt pillar. You need to find a way to break your fall.",
+               name:"Segunda columna de basalto",
+                description:"Te deslizás desde la cima de la segunda columna de basalto. Tenés que encontrar la forma de frenar la caída.",
 				short_description:"Sliding down from the top of the second basalt pillar. You need to find a way to break your fall.",
                 commands:[
                         Cmd(function(){
@@ -736,9 +736,9 @@ var locations = {
         
         BasaltRidge2_6: {
                 transition:"You give it all you have and sprint towards the top of the pillar, but don't quite make it before you once again find yourself sliding back down.",
-                name:"Second Basalt Pillar",
+                name:"Segunda columna de basalto",
                 description:"You are near the top of the second basalt pillar, starting to slide back down. You need to find a way to break your fall.",
-				short_description:"You are sliding down from the top of the second basalt pillar. You need to find a way to break your fall.",
+				short_description:"Te deslizás desde la cima de la segunda columna de basalto. Tenés que encontrar la forma de frenar la caída.",
                 commands:[
                         Cmd(function(){
                             if (objects.gloves.do_step(1))
@@ -749,9 +749,9 @@ var locations = {
  
         BasaltLedge2_3: {
                 transition:"You shove over to the left again.  You take a moment on the ledge to let your gloves cool. In the meantime, you pull your arms wide to give yourself a much needed stretch. Just you do, you feel a jolt beneath your feet. Glancing down, you watch as the rock underneath you begins to fracture and pull apart. In a matter of milliseconds, the front of the ledge breaks away. Instinctually, you step back and thrust your weight onto your back foot while the front foot that was on the ledge now dangles in mid-air. You flail arms, desperate to find your balance. And after a harrowing moment, you're able to steady yourself. If you were able to wipe sweat off your brow, you would.",
-                name:"Pillar Ledge",
-                description:"You are balancing on a ledge.  You can wait to let your gloves cool off, or move to the right back to the descending ledge.",
-				short_description:"Pillar ledge.",
+                name:"Saliente de la columna",
+                description:"Estás haciendo equilibrio sobre un saliente. Podés esperar para que se enfríen los guantes o moverte a la derecha, de regreso al saliente descendente.",
+				short_description:"Saliente de la columna.",
                 objects:[
                         "ledge",
                 ],
@@ -766,7 +766,7 @@ var locations = {
         },
  
         BasaltBase3: {
-                name:"Third Pillar Base",
+                name:"Base de la tercera columna",
                 transition:"You make the leap to the right and land on a solid ledge. You are able to squeeze between the rocks and find yourself in a large clearing, high up on the formation.",
                 description:"A few smaller pillars continue to stretch upwards from here.  Based on exposure to the plain and the sky, this looks like an ideal place to plant a probe. You can return to the second pillar to the left.",
                 short_description:"You in a clearing near the top of the basalt formation. You can go left.",
@@ -783,75 +783,75 @@ var locations = {
                ],
         },
  
-        Mudpool1: {
-                name:"Mudpool",
+        Lodazal1: {
+                name:"Lodazal",
 				transition:"You set off through the sludge. With every step, your feet sink deeper and deeper into the mud, causing you to exert a great deal of energy as well as air.",
-//              short_description:"Mudpool",
+//              short_description:"Lodazal",
 				commands:[
 						Cmd(function(){
 							locations.SouthBank.mudpool_end();
 						},["relax","lie down","float"],function(){ return true; }),
                         Cmd(function(){
-                            go_to("Mudpool2");
+                            go_to("Lodazal2");
                         },[""],function(){ return true; }),
                ],
         },
-        Mudpool2: {
-                name:"Mudpool",
+        Lodazal2: {
+                name:"Lodazal",
 				transition:"Exhausted, you stop to catch your breath. And before you know it, you're up to your thighs in mud.",
-//              short_description:"Mudpool",
+//              short_description:"Lodazal",
                 commands:[
 						Cmd(function(){
 							locations.SouthBank.mudpool_end();
 						},["relax","lie down","float"],function(){ return true; }),
                         Cmd(function(){
-                            go_to("Mudpool3");
+                            go_to("Lodazal3");
                         },[""],function(){ return true; }),
                ],
         },
-        Mudpool3: {
-                name:"Mudpool",
+        Lodazal3: {
+                name:"Lodazal",
                 transition:"You do your best to wriggle yourself free, but all you do is sink deeper and deeper until the mud is up past your waist.",
-//				short_description:"Mudpool",
+//				short_description:"Lodazal",
                 commands:[
 						Cmd(function(){
 							locations.SouthBank.mudpool_end();
 						},["relax","lie down","float"],function(){ return true; }),
                         Cmd(function(){
-                            go_to("Mudpool4");
+                            go_to("Lodazal4");
                         },[""],function(){ return true; }),
                ],
         },
-        Mudpool4: {
-                name:"Mudpool",
+        Lodazal4: {
+                name:"Lodazal",
                 transition:"\"What do I do? What do I do?!\"  You quickly respond to yourself, \"Think! Think!\"",
-//              short_description:"Mudpool",
+//              short_description:"Lodazal",
 				commands:[
 						Cmd(function(){
 							locations.SouthBank.mudpool_end();
 						},["relax","lie down","float"],function(){ return true; }),
                         Cmd(function(){
-                            go_to("Mudpool5");
+                            go_to("Lodazal5");
                         },[""],function(){ return true; }),
                ],
         },
-        Mudpool5: {
-                name:"Mudpool",
+        Lodazal5: {
+                name:"Lodazal",
                 transition:"Panic clouds your mind. Your visor fogs up as you hyperventilate.",
-//              short_description:"Mudpool",
+//              short_description:"Lodazal",
 				commands:[
 						Cmd(function(){
 							locations.SouthBank.mudpool_end();
 						},["relax","lie down","float"],function(){ return true; }),
                         Cmd(function(){
-                            go_to("Mudpool6");
+                            go_to("Lodazal6");
                         },[""],function(){ return true; }),
                ],
         },
-        Mudpool6: {
-                name:"Mudpool",
+        Lodazal6: {
+                name:"Lodazal",
                 transition:"Energy and oxygen expended, you recognize that fighting the mud is only causing you to sink deeper.  The only thing that can save you now is to <i>relax</i>.",
-//              short_description:"Mudpool",
+//              short_description:"Lodazal",
 				commands:[
                         Cmd(function(){
 							locations.SouthBank.mudpool_end();
@@ -863,7 +863,7 @@ var locations = {
                ],
         },
         FarBank: {
-                name:"Far Bank",
+                name:"Orilla lejana",
                 objects:[
                         "probe",
                 ],
@@ -876,7 +876,7 @@ var locations = {
                ],
         },
         NorthBank: {
-                name:"North Bank",
+                name:"Orilla norte",
                 objects:[
                         "probe",
                 ],
@@ -890,18 +890,18 @@ var locations = {
         SouthBank: {
                 name:"South Bank",
 				transition:"You follow the edge of the perilous mudflat, keeping it safely to your east, as you trek south, looking for a way to cross.",
-                description:"You are on the south bank of the mudflat.  The mudpool separates you from PLEX and your hike back to the Landing Pod, but the stretch east across the mud here is narrower than anywhere else.  This seems like the best place to attempt to cross back across the mud.  The beach where you landed after jumping across the mud can be reached to the north.",
+                description:"You are on the south bank of the mudflat.  The mudpool separates you from PLEX and your hike back to the Cápsula de aterrizaje, but the stretch east across the mud here is narrower than anywhere else.  This seems like the best place to attempt to cross back across the mud.  The beach where you landed after jumping across the mud can be reached to the north.",
 				short_description:"South bank of mudflats. You can go north or east.",
                 objects:[
                         "probe",
                 ],                
 				mudpool_end: function(){
     					go_to("ShipExterior"),
-						insert_message_plex("You lean back into the mud and lie there for an extended period of time. This creates a larger footprint in the mud, relieving the pressure on your legs, and allows the natural buoyancy in your suit to lift you out of the mud.<br><br>Gradually, you pull your legs free. You roll yourself onto your side and slowly crawl yourself out of the hole and onto the more stable ground where PLEX is waiting.<br><br>PLEX>> <plex>","Looked like fun from here. I'll follow you back.<br><br>You grab a handful of mud off your space suit and hurl it at PLEX.<br><br>PLEX>> \"Not funny.\"<br><br>You head back toward the Landing Pod and consider your next move.","What do you get when you cross a robot and a tractor? A trans-farmer.<br><br>You grab a handful of mud off your space suit and hurl it at PLEX.<br><br>PLEX>> \"Not funny.\"<br><br>You head back toward the Landing Pod and consider your next move.","\"There is a good chance that the mud you're covered in contains several microscopic alien life forms, most of which will evade your immune system and ravage your body from the inside. Be sure to wash your hands.\"<br><br>You grab a handful of mud off your space suit and hurl it at PLEX.<br><br>PLEX>> \"Not funny.\"<br><br>You head back toward the Landing Pod and consider your next move.");
+						insert_message_plex("You lean back into the mud and lie there for an extended period of time. This creates a larger footprint in the mud, relieving the pressure on your legs, and allows the natural buoyancy in your suit to lift you out of the mud.<br><br>Gradually, you pull your legs free. You roll yourself onto your side and slowly crawl yourself out of the hole and onto the more stable ground where PLEX is waiting.<br><br>PLEX>> <plex>","Looked like fun from here. I'll follow you back.<br><br>You grab a handful of mud off your space suit and hurl it at PLEX.<br><br>PLEX>> \"Not funny.\"<br><br>You head back toward the Cápsula de aterrizaje and consider your next move.","What do you get when you cross a robot and a tractor? A trans-farmer.<br><br>You grab a handful of mud off your space suit and hurl it at PLEX.<br><br>PLEX>> \"Not funny.\"<br><br>You head back toward the Cápsula de aterrizaje and consider your next move.","\"There is a good chance that the mud you're covered in contains several microscopic alien life forms, most of which will evade your immune system and ravage your body from the inside. Be sure to wash your hands.\"<br><br>You grab a handful of mud off your space suit and hurl it at PLEX.<br><br>PLEX>> \"Not funny.\"<br><br>You head back toward the Cápsula de aterrizaje and consider your next move.");
                 },
                 commands:[
                         Go("north", "FarBank"),
-                        Go("east", "Mudpool1"),
+                        Go("east", "Lodazal1"),
                ],
         },
         RockPuzzle1: {
@@ -990,7 +990,7 @@ var locations = {
         },
 
         CanyonMaze: {
-                name:"Canyon Maze Entrance",
+                name:"Laberinto del cañón Entrance",
                 objects:[
                         "probe",
                         "red_crystal",
@@ -1008,7 +1008,7 @@ var locations = {
         },
 
         CanyonMaze1: {
-                name:"Canyon Maze",
+                name:"Laberinto del cañón",
                 objects:[
                         "probe",
                         "clear_crystal",
@@ -1026,7 +1026,7 @@ var locations = {
                ],
         },
         CanyonMaze2: {
-                name:"Canyon Maze",
+                name:"Laberinto del cañón",
                 objects:[
                         "probe",
                 ],
@@ -1041,7 +1041,7 @@ var locations = {
                ],
         },
         CanyonMaze3: {
-                name:"Canyon Maze",
+                name:"Laberinto del cañón",
                 objects:[
                         "probe",
                 ],
@@ -1056,7 +1056,7 @@ var locations = {
                ],
         },
         CanyonMaze4: {
-                name:"Canyon Maze",
+                name:"Laberinto del cañón",
                 objects:[
                         "probe",
                 ],
@@ -1071,7 +1071,7 @@ var locations = {
                ],
         },
         CanyonMaze5: {
-                name:"Canyon Maze",
+                name:"Laberinto del cañón",
                 objects:[
                         "probe",
                 ],
@@ -1086,7 +1086,7 @@ var locations = {
                ],
         },
         CanyonMaze6: {
-                name:"Canyon Maze",
+                name:"Laberinto del cañón",
                 objects:[
                         "probe",
                 ],
@@ -1119,9 +1119,9 @@ var locations = {
 
          ShipExteriorEarthquake: {
                 name:"Ship Interior",
-				transition:"You make your way back to the Landing Pod. You're exhausted and hungry. But the oxygen situation on board makes you more than eager to know the information the probes have gathered about this planet.<br><br>The presence of the mudflats means there is some form of liquid. But the fact that you haven't been able to find a body of water in your immediate area troubles you. Obviously, there is a lot more to this planet you haven't been to or seen, but you won't have the resources to go far.<br><br>If you're lucky, the probes will discover high levels of oxygen in the air and you'll be able to send back the thumbs up.  Using extended periods of Cryo-Sleep, you can wait close enough to a decade for Professor Brand's rescue party to get to you. If it takes any longer than that, though, your choices will be limited to either to sleep into entirety or wake up and suffocate in the sarcophagus-like environment of your Landing Pod.<br><br>The notion of just how close you are to death immediately switches your mind into self-preservation mode.  If the data suggests this planet is nothing more than a dead-end, what could you do to get off it? How could you be saved?<br><br>You tell PLEX you want to return to probe sites in one hour to collect the first series of data.  In the meantime, you order PLEX to model out a theoretical set of data that would show your world is indeed a promising place for humans to call home.<br><br>This confuses PLEX.<br><br>PLEX>> \"Doctor, I'm not sure why you need the theoretical data. If the data we recover from the probes shows promising trends, we can send the signal.\"<br><br>You grow impatient, \"That's a big call to make. We need to be absolutely sure before we do it. So I want to compare the data from the probes against a theoretical set to see how well it matches up.\"<br><br>PLEX>> \"But I can make those calculations and assessments for you.\"<br><br>You spit out your frustration, \"Just do what I say, PLEX!\"<br><br>PLEX scissor-walks towards the entrance of the pod. You feel bad for losing your cool, but not that bad. At the end of the day, PLEX is still a robot.<br><br>You take a look around at your planet. Maybe miles and miles away there are rolling green hills, white sandy beaches, and a big beautiful ocean.<br><br>You imagine yourself climbing to the top of that mesa to the north and seeing all those things on the other side. It's a beautiful thought no matter how far-fetched.<br><br>RUMBLE....<br><br>The ground beneath you starts to shake violently.   The landscape begins to ripple like water.  Cracks open. You hear rocks split.<br><br>You're experiencing a massive earthquake.<br><br>You turn to the Landing Pod and see PLEX galloping out toward you.<br><br>PLEX>> \"Grab hold, Dr!\"<br><br>Before you realize it, PLEX gathers you up and speeds you inside the Landing Pod.<br><br>Just as you both sweep inside, the pod lists down, causing your body to fall from PLEX's hold.<br><br>You tumble to the ground and somersault helplessly towards the sloping end of the pod, slamming up against the Cryo-Bed.<br><br>Darkness, again.<br><br><br><br>Fragments of your life on Earth flare out of the blackness like a fireworks show. You see faces of parents, old friends, colleagues. They're all in different places and different times, but they all keep saying the same thing: WARNING. ENVIRONMENTAL MALFUNCTION. WARNING.  ENVIRONMENTAL MALFUNCTION.<br><br>Your eyes snap open. You are looking at the ceiling of the Landing Pod until PLEX bends down into your view.<br><br>PLEX>> \"Glad you're awake. We have a situation, Doctor, that needs your immediate attention.\"<br><br>You realize you still have your helmet on and that the visor is smashed open. \"What happened?\"<br><br>PLEX>> \"We've experienced an earthquake and a section of the ground beneath the Pod has collapsed. I lost hold of you when the Pod dropped down and you must have been knocked unconscious. But all your vitals check out fine.\"<br><br>Your memory of the earthquake floods back in. But you are immediately distracted by the Pod's alert system: WARNING. ENVIRONMENTAL MALFUNCTION. WARNING.  ENVIRONMENTAL MALFUNCTION.<br><br>You look to PLEX,\"What's the malfunction?\"<br><br>PLEX>> \"The Environmental Systems suffered more damage during the quake.\"<br><br>\"Don't tell me the solid fuel oxygen generator's gone, now too?\"<br><br>PLEX>> \"No, the SFOG is up and running.  Oxygen is not the problem. The C02 scrubber is the problem. There's going to be a rapid build-up of CO2 very soon and you will experience brain asphyxia.\"<br><br>You anticipate PLEX's joke about you already having brain asphyxia, but it doesn't come. His humor settings are way down. There must be a problem.<br><br>\"Can we replace the scrubber?\" you ask.<br><br>PLEX>> \"Yes, we need to, but our scrubber unit has a circular filtration hole and the only spare scrubbers I can find are from the Ranger. And those scrubbers have square adapters. So you need to assemble a makeshift adaptor.\"<br><br>You chuckle at the absurdity of it all.\"You mean, I've got to somehow figure out how to get a square peg into a round hole?\"<br><br>PLEX>> \"And quickly. Before you black out.\"<br><br>You get to your feet. Too bad you didn't study engineering.<br><br>You look to PLEX, \"Any advice on how to pull this off?\"<br><br>PLEX seems like he has a plan.<br><br>PLEX>> \"When the stuff hits the fan, it's best to go old school.\"<br><br>A grin emerges on your face. You know exactly what PLEX is suggesting. Apollo 13.",
+				transition:"You make your way back to the Cápsula de aterrizaje. You're exhausted and hungry. But the oxygen situation on board makes you more than eager to know the information the probes have gathered about this planet.<br><br>The presence of the mudflats means there is some form of liquid. But the fact that you haven't been able to find a body of water in your immediate area troubles you. Obviously, there is a lot more to this planet you haven't been to or seen, but you won't have the resources to go far.<br><br>If you're lucky, the probes will discover high levels of oxygen in the air and you'll be able to send back the thumbs up.  Using extended periods of Cryo-Sleep, you can wait close enough to a decade for Professor Brand's rescue party to get to you. If it takes any longer than that, though, your choices will be limited to either to sleep into entirety or wake up and suffocate in the sarcophagus-like environment of your Cápsula de aterrizaje.<br><br>The notion of just how close you are to death immediately switches your mind into self-preservation mode.  If the data suggests this planet is nothing more than a dead-end, what could you do to get off it? How could you be saved?<br><br>You tell PLEX you want to return to probe sites in one hour to collect the first series of data.  In the meantime, you order PLEX to model out a theoretical set of data that would show your world is indeed a promising place for humans to call home.<br><br>This confuses PLEX.<br><br>PLEX>> \"Doctor, I'm not sure why you need the theoretical data. If the data we recover from the probes shows promising trends, we can send the signal.\"<br><br>You grow impatient, \"That's a big call to make. We need to be absolutely sure before we do it. So I want to compare the data from the probes against a theoretical set to see how well it matches up.\"<br><br>PLEX>> \"But I can make those calculations and assessments for you.\"<br><br>You spit out your frustration, \"Just do what I say, PLEX!\"<br><br>PLEX scissor-walks towards the entrance of the pod. You feel bad for losing your cool, but not that bad. At the end of the day, PLEX is still a robot.<br><br>You take a look around at your planet. Maybe miles and miles away there are rolling green hills, white sandy beaches, and a big beautiful ocean.<br><br>You imagine yourself climbing to the top of that mesa to the north and seeing all those things on the other side. It's a beautiful thought no matter how far-fetched.<br><br>RUMBLE....<br><br>The ground beneath you starts to shake violently.   The landscape begins to ripple like water.  Cracks open. You hear rocks split.<br><br>You're experiencing a massive earthquake.<br><br>You turn to the Cápsula de aterrizaje and see PLEX galloping out toward you.<br><br>PLEX>> \"Grab hold, Dr!\"<br><br>Before you realize it, PLEX gathers you up and speeds you inside the Cápsula de aterrizaje.<br><br>Just as you both sweep inside, the pod lists down, causing your body to fall from PLEX's hold.<br><br>You tumble to the ground and somersault helplessly towards the sloping end of the pod, slamming up against the Cryo-Bed.<br><br>Darkness, again.<br><br><br><br>Fragments of your life on Earth flare out of the blackness like a fireworks show. You see faces of parents, old friends, colleagues. They're all in different places and different times, but they all keep saying the same thing: WARNING. ENVIRONMENTAL MALFUNCTION. WARNING.  ENVIRONMENTAL MALFUNCTION.<br><br>Your eyes snap open. You are looking at the ceiling of the Cápsula de aterrizaje until PLEX bends down into your view.<br><br>PLEX>> \"Glad you're awake. We have a situation, Doctor, that needs your immediate attention.\"<br><br>You realize you still have your helmet on and that the visor is smashed open. \"What happened?\"<br><br>PLEX>> \"We've experienced an earthquake and a section of the ground beneath the Pod has collapsed. I lost hold of you when the Pod dropped down and you must have been knocked unconscious. But all your vitals check out fine.\"<br><br>Your memory of the earthquake floods back in. But you are immediately distracted by the Pod's alert system: WARNING. ENVIRONMENTAL MALFUNCTION. WARNING.  ENVIRONMENTAL MALFUNCTION.<br><br>You look to PLEX,\"What's the malfunction?\"<br><br>PLEX>> \"The Environmental Systems suffered more damage during the quake.\"<br><br>\"Don't tell me the solid fuel oxygen generator's gone, now too?\"<br><br>PLEX>> \"No, the SFOG is up and running.  Oxygen is not the problem. The C02 scrubber is the problem. There's going to be a rapid build-up of CO2 very soon and you will experience brain asphyxia.\"<br><br>You anticipate PLEX's joke about you already having brain asphyxia, but it doesn't come. His humor settings are way down. There must be a problem.<br><br>\"Can we replace the scrubber?\" you ask.<br><br>PLEX>> \"Yes, we need to, but our scrubber unit has a circular filtration hole and the only spare scrubbers I can find are from the Ranger. And those scrubbers have square adapters. So you need to assemble a makeshift adaptor.\"<br><br>You chuckle at the absurdity of it all.\"You mean, I've got to somehow figure out how to get a square peg into a round hole?\"<br><br>PLEX>> \"And quickly. Before you black out.\"<br><br>You get to your feet. Too bad you didn't study engineering.<br><br>You look to PLEX, \"Any advice on how to pull this off?\"<br><br>PLEX seems like he has a plan.<br><br>PLEX>> \"When the stuff hits the fan, it's best to go old school.\"<br><br>A grin emerges on your face. You know exactly what PLEX is suggesting. Apollo 13.",
                 description:"",
-                short_description:"You are inside the Landing Pod. You need to address the buildup of CO2 in the pod.",
+                short_description:"You are inside the Cápsula de aterrizaje. You need to address the buildup of CO2 in the pod.",
                 on_enter:[
                         function() {
                             setup_any_key();
@@ -1144,18 +1144,18 @@ var locations = {
 //
 
          Cryodeck2: {
-                name:"Cryo Deck",
+                name:"Cubierta criogénica",
                 objects:[
                         "co2_scrubber",
                 ],
 				transition:"Recognizing you need to fix the scrubber, and soon, you dump a crate containing all the system manuals on top of the closed Cryo-Bed and sift through the volumes, looking for the one you need. Finally, you find environmental systems repair manual.",
-                description:"You are on the Cryo Deck, now serving as a makeshift workshop.",
-				short_description:"You are on the Cryo Deck. There is a manual.",
+                description:"You are on the Cubierta criogénica, now serving as a makeshift workshop.",
+				short_description:"You are on the Cubierta criogénica. There is a manual.",
 				settings:true,
                 commands:[
                         Cmd(function()
 						{
-                            go_to("Airlock2");
+                            go_to("Esclusa2");
                         },["go south"],function(){ return objects.co2_scrubber.step5; }),
                         Cmd(function()
 						{
@@ -1165,9 +1165,9 @@ var locations = {
         },
       
          ControlConsole2: {
-                name:"Control Console",
+                name:"Consola de control",
 				transition:"In the control console, the communications module catches your eye.  You stare at the prompt to send the signal back to Earth. You have no idea the data the probes have collected outside, but you could send the theoretical data you had PLEX put together to make Professor Brand and company believe that this place was promising.<br><br> You glance over at PLEX. It would never allow you to do that.  PLEX is the only obstacle standing in your way. But you could bypass him by uttering BERMONDSEY.  This would give you manual access to PLEX's settings. You'd then be able to shut him down.  And you'd be able to save yourself.<br><br> Save yourself. That rings in your ears. And it doesn't feel right.<br><br> But why are you even considering this now, though?  For all you know, those probes outside will detect oxygen in the atmosphere. And then you'll be able to send the thumbs up for real.<br><br>",
-                description:"The control console stretches out in front of you, but none of the controls hold your interest.  You can return to the Cryo Deck to the south.",
+                description:"The control console stretches out in front of you, but none of the controls hold your interest.  You can return to the Cubierta criogénica to the south.",
 				short_description:"You return to the control console. There is an exit south.",
 				settings:true,
                 commands:[
@@ -1175,10 +1175,10 @@ var locations = {
                 ],
         },
 
-        Airlock2: {
-                name:"Airlock",
+        Esclusa2: {
+                name:"Esclusa",
 				transition:"You tell PLEX you want to get back outside to check on the probes. PLEX tells you it's nearly been an hour since you planted the probes so the initial data would be ready.<br><br> You replace the visor on your space helmet and prepare to step outside to recover the probes.<br><br><font color=\"#ffffff\">New Task: Retrieve Data From Probes</font>",
-                description:"You are in the airlock.  You can exit to the south, and return to the Cryo Deck to the north.",
+                description:"You are in the airlock.  You can exit to the south, and return to the Cubierta criogénica to the north.",
 				short_description:"You stand inside the airlock. You can go north or south.",
 				objects:[                        
                         "oxygen",
@@ -1201,10 +1201,10 @@ var locations = {
 //
 
         ShipExterior2: {
-                name:"Ship Exterior",
+                name:"Exterior de la nave",
 				transition:"You exit the pod and you automatically feel through your space suit and cool garments that the planet has somehow got hotter. <br><br> The fact that the planet is experiencing tectonic activity is a good thing. Plate Tectonics generate a magnetic field that protects the planet from solar winds that could damage the atmosphere. But more importantly, many believe a planet can only experience tectonic activity if its rocky surface is weakened. And a molecule like H20 could do the trick.<br><br> PLEX steps outside of the Pod.<br><br>PLEX>> \"If you retrieve the hard drives from each of the probes, I can analyze all the data.\"<br><br> You just hope the probes are still there.<br><br>",
-                description:"You are standing outside the Landing Pod.  Vistas stretch out in all compass directions, but the landscape is different enough to require visual reconnaissance prior to setting out to explore.  You can also enter the Landing Pod from here.",
-				short_description:"You're back at your Landing Pod. You can go in any direction, or enter the landing pod.",
+                description:"You are standing outside the Cápsula de aterrizaje.  Vistas stretch out in all compass directions, but the landscape is different enough to require visual reconnaissance prior to setting out to explore.  You can also enter the Cápsula de aterrizaje from here.",
+				short_description:"You're back at your Cápsula de aterrizaje. You can go in any direction, or enter the landing pod.",
                 objects:[
                         "bino",
                 ],
@@ -1229,9 +1229,9 @@ var locations = {
 						{
 							objects.oxygen.started = false;
                             if (objects.probe.count == 4)//objects.probe.location_e == "" && objects.probe.location_w == "" && objects.probe.location_n == "" && objects.probe.location_s == "")
-								go_to("Airlock3");
+								go_to("Esclusa3");
 							else
-								go_to("Airlock2");
+								go_to("Esclusa2");
                         },["back","enter"],function(){ return true; }),
                         Cmd(function()
 						{
@@ -1260,7 +1260,7 @@ var locations = {
                             }
 							if (!objects.bino.south_examined)
 							{
-								add_message(current_location, "You need to examine south exit first.");
+								add_message(current_location, "Primero tenés que examinar la salida sur.");
 								return;
 							}
                             // locations.ShipExterior2.drop_bino();
@@ -1278,7 +1278,7 @@ var locations = {
                             }
 							if (!objects.bino.west_examined)
 							{
-								add_message(current_location, "You need to examine west exit first.");
+								add_message(current_location, "Primero tenés que examinar la salida oeste.");
 								return;
 							}
                             // locations.ShipExterior2.drop_bino();
@@ -1296,7 +1296,7 @@ var locations = {
                             }
 							if (!objects.bino.east_examined)
 							{
-								add_message(current_location, "You need to examine east exit first.");
+								add_message(current_location, "Primero tenés que examinar la salida este.");
 								return;
 							}
                             // locations.ShipExterior2.drop_bino();
@@ -1310,7 +1310,7 @@ var locations = {
 
         Riverbed_2: {
                 name:"Top of Ravine",
-                description:"You are standing at what used to be a cliff overlooking an enormous ravine.  The earthquake transformed the landscape, uprooting the ravine floor to be within a few dozen meters from where you stand, the cliff edge crumbling down into an easy slope of rocks and boulders.  You can climb down, or return to the Landing Pod to the north.",
+                description:"You are standing at what used to be a cliff overlooking an enormous ravine.  The earthquake transformed the landscape, uprooting the ravine floor to be within a few dozen meters from where you stand, the cliff edge crumbling down into an easy slope of rocks and boulders.  You can climb down, or return to the Cápsula de aterrizaje to the north.",
 				short_description:"You stand on the cliff top of the ravine. You can go north or climb down.",
                 objects:[
                         "probe",
@@ -1337,7 +1337,7 @@ var locations = {
         Mudflats_2: {
                 name:"Mudflats",
 				transition:"You work your way west to the mudflats. When you arrive, you see an enormous fissure that has opened up. Mud is pouring in.",
-                description:"The mudflats are hardly recognizable from your previous visit.  You can return to the Landing Pod by going east or continue on west.",
+                description:"The mudflats are hardly recognizable from your previous visit.  You can return to the Cápsula de aterrizaje by going east or continue on west.",
 				short_description:"The mudflats stretch out to your west. You can also return east.",
                 objects:[
                         "probe",
@@ -1360,9 +1360,9 @@ var locations = {
                 ],
         },
         BasaltFormations_2: {
-                name:"Basalt Formations",
+                name:"Formaciones de basalto",
 				transition:"The once massive basalt formations have crumbled into enormous crystalline boulders, beautiful in their own way despite the urgency you feel in your mission.  After searching through the rubble for over an hour, you find the location where the quake carried the probe.",
-                description:"You stand at the base of a large hill of basalt boulders.  You can return to the Landing Pod by going east.",
+                description:"You stand at the base of a large hill of basalt boulders.  You can return to the Cápsula de aterrizaje by going east.",
 				short_description:"You stand in front of a small mountain of basalt boulders. You can return west.",
                 objects:[
                         "probe",
@@ -1372,8 +1372,8 @@ var locations = {
                 ],
         },
         CanyonMaze_2: {
-                name:"Canyon Maze",
-                description:"You are standing at the entry to the limestone maze.  Only now do realize how powerful that quake was. Several of the obelisks, which probably have been standing erect for ages, have toppled over.  Your return to the Landing Pod is to the south, and you can enter the maze to the east.",
+                name:"Laberinto del cañón",
+                description:"You are standing at the entry to the limestone maze.  Only now do realize how powerful that quake was. Several of the obelisks, which probably have been standing erect for ages, have toppled over.  Your return to the Cápsula de aterrizaje is to the south, and you can enter the maze to the east.",
 				short_description:"The limestone maze entrance towers above you. You can go east or south.",
                 objects:[
                         "probe",
@@ -1400,7 +1400,7 @@ var locations = {
                 ],
         },
         CanyonMaze1_2: {
-                name:"Canyon Maze",
+                name:"Laberinto del cañón",
                 description:"You are in a canyon maze clearing.  Exits lead in all four directions.",
 				short_description:"Canyon maze clearing.  Exits lead in all four directions.",
                 objects:[
@@ -1440,7 +1440,7 @@ var locations = {
                 ],
         },
         CanyonMaze2_2: {
-                name:"Canyon Maze",
+                name:"Laberinto del cañón",
                 description:"You are in a canyon maze clearing.  Exits lead in all four directions.",
 				short_description:"Canyon maze clearing.  Exits lead in all four directions.",
                 objects:[
@@ -1470,7 +1470,7 @@ var locations = {
                 ],
         },
         CanyonMaze3_2: {
-                name:"Canyon Maze",
+                name:"Laberinto del cañón",
                 description:"You are in a canyon maze clearing.  Exits lead in all four directions.",
 				short_description:"Canyon maze clearing.  Exits lead in all four directions.",
                 objects:[
@@ -1500,7 +1500,7 @@ var locations = {
                 ],
         },
         CanyonMaze4_2: {
-                name:"Canyon Maze",
+                name:"Laberinto del cañón",
                 description:"You are in a canyon maze clearing.  Exits lead in all four directions.",
 				short_description:"Canyon maze clearing.  Exits lead in all four directions.",
                 objects:[
@@ -1530,7 +1530,7 @@ var locations = {
                 ],
         },
         CanyonMaze5_2: {
-                name:"Canyon Maze",
+                name:"Laberinto del cañón",
                 description:"You are in a canyon maze clearing.  Exits lead in all four directions.",
 				short_description:"Canyon maze clearing.  Exits lead in all four directions.",
                 objects:[
@@ -1560,7 +1560,7 @@ var locations = {
                 ],
         },
         CanyonMaze6_2: {
-                name:"Canyon Maze",
+                name:"Laberinto del cañón",
                 description:"You are in a canyon maze clearing.  Exits lead in all four directions.",
 				short_description:"Canyon maze clearing.  Exits lead in all four directions.",
                 objects:[
@@ -1611,10 +1611,10 @@ var locations = {
 //
 
          Cryodeck3: {
-                name:"Cryo Deck",
+                name:"Cubierta criogénica",
 				transition:"",
-                description:"You are on the Cryo Deck. You sweep all the manuals off of the top of the closed Cryo-Bed and carefully lay out the memory modules you retrieved from the probes.",
-				short_description:"You are on the Cryo Deck.",
+                description:"You are on the Cubierta criogénica. You sweep all the manuals off of the top of the closed Cryo-Bed and carefully lay out the memory modules you retrieved from the probes.",
+				short_description:"You are on the Cubierta criogénica.",
 				settings:true,
 				question1:false,
 				question2:false,
@@ -1644,7 +1644,7 @@ var locations = {
                 },
                 commands:[
                         Go("north", "ControlConsole3"),
-                        Go("south", "Airlock3"),
+                        Go("south", "Esclusa3"),
                         Cmd(function()
 						{
 							locations.Cryodeck3.question1 = true;
@@ -1682,7 +1682,7 @@ var locations = {
         },
       
          ControlConsole3: {
-                name:"Control Console",
+                name:"Consola de control",
 				transition:"You sit down at the computer and bring up Communications Systems. Your mind races.  At this very moment, you have zero chance of survival. That is, if you don't press that return key and send the thumbs back to Earth.<br><br> If you they came for you, what would you say? What lie would you tell? Could you live with it? <br><br> Do you really want to do this?",
                 description:"You are at the control console.  You can use communications to send the thumbs up, or you can return to the rest of the ship to the south.",
 				short_description:"You sit at the control console. You can go south from here.",
@@ -1695,11 +1695,11 @@ var locations = {
                 ],
         },
 
-        Airlock3: {
-                name:"Airlock",
+        Esclusa3: {
+                name:"Esclusa",
 				transition:"You move to the airlock, contemplating whether your last moments alive should be waking or asleep.",
-                description:"Leaving the Landing Pod is meaningless.  You can return to the rest of the Landing Pod to the north.",
-				short_description:"Airlock. You can go north.",
+                description:"Leaving the Cápsula de aterrizaje is meaningless.  You can return to the rest of the Cápsula de aterrizaje to the north.",
+				short_description:"Esclusa. You can go north.",
                 settings:true,
 				commands:[
                         Go("north", "Cryodeck3"),
@@ -1711,19 +1711,19 @@ var locations = {
 //
 
          Cryodeck4: {
-                name:"Cryo Deck",
-				transition:"You drift through a timeless, visceral array of thoughts and dreams and memories.  Until....<br><br>PLEX>> \"Doctor. Doctor, can you hear me?\"<br><br> Your eyes snap open. Your sight is blurry. It takes you a moment to comprehend. You're still alive?<br><br> You sit up. Cough out water.<br><br> You're awake. Why?<br><br>PLEX>> \"Doctor?\"<br><br> You recognize the voice.<br><br> \"Yes, PLEX. What's happened? Why am I-\"<br><br>PLEX seems anxious.<br><br>PLEX>> \"Dr, I've discovered what is happening to this planet and I thought you might want to see it for yourself.\"<br><br> Your adrenaline spikes. \"Has the situation changed?\"<br><br>PLEX>> \"No, this planet is dying. But what you are about to see will be the most amazing thing a human being will ever witness.\"<br><br> Your eyesight focuses. PLEX is standing at your side.<br><br> \"How long have I been under.\"<br><br>PLEX>> \"A little more than a month.\"<br><br> You try to calculate what that means in Earth years, but you're distracted by the forces outside pommelling the Landing Pod.  <br><br> What's happening out there? What does PLEX want me to see?<br><br>You nod to PLEX. \"Shall we?\"<br><br>",
+                name:"Cubierta criogénica",
+				transition:"You drift through a timeless, visceral array of thoughts and dreams and memories.  Until....<br><br>PLEX>> \"Doctor. Doctor, can you hear me?\"<br><br> Your eyes snap open. Your sight is blurry. It takes you a moment to comprehend. You're still alive?<br><br> You sit up. Cough out water.<br><br> You're awake. Why?<br><br>PLEX>> \"Doctor?\"<br><br> You recognize the voice.<br><br> \"Yes, PLEX. What's happened? Why am I-\"<br><br>PLEX seems anxious.<br><br>PLEX>> \"Dr, I've discovered what is happening to this planet and I thought you might want to see it for yourself.\"<br><br> Your adrenaline spikes. \"Has the situation changed?\"<br><br>PLEX>> \"No, this planet is dying. But what you are about to see will be the most amazing thing a human being will ever witness.\"<br><br> Your eyesight focuses. PLEX is standing at your side.<br><br> \"How long have I been under.\"<br><br>PLEX>> \"A little more than a month.\"<br><br> You try to calculate what that means in Earth years, but you're distracted by the forces outside pommelling the Cápsula de aterrizaje.  <br><br> What's happening out there? What does PLEX want me to see?<br><br>You nod to PLEX. \"Shall we?\"<br><br>",
                 description:"You are on the familiar Cryo-Deck.  Systems are dark, but you can still make out the airlock to your south.",
-				short_description:"You are on the Cryo Deck. You can go south.",
+				short_description:"You are on the Cubierta criogénica. You can go south.",
                 settings:true,
 				commands:[
                         Go("north", "ControlConsole4"),
-                        Go("south", "Airlock4"),
+                        Go("south", "Esclusa4"),
                 ],
         },
       
          ControlConsole4: {
-                name:"Control Console",
+                name:"Consola de control",
                 description:"Nothing interests you here relative to the opportunity to see what PLEX is describing.",
 				settings:true,
                 commands:[
@@ -1731,11 +1731,11 @@ var locations = {
                 ],
         },
 
-        Airlock4: {
-                name:"Airlock",
+        Esclusa4: {
+                name:"Esclusa",
 				transition:"You suit up for what you consider might be the last time.",
                 description:"You are at the airlock.  The cryo bed is to your north, but something compels you to continue outside to the south.",
-				short_description:"Airlock. You can go north or south.",
+				short_description:"Esclusa. You can go north or south.",
 				settings:true,
                 commands:[
                         Go("north", "Cryodeck4"),
@@ -1743,10 +1743,10 @@ var locations = {
                 ],
         },
         ShipExterior4: {
-                name:"Ship Exterior",
-				transition:"You exit the Landing Pod. It's pitch black.  Even though it is the dead of night, it is extremely hot. Strong winds rock the Landing Pod about.<br><br> PLEX extends his gait to prevent itself from tipping over.<br><br> It's too dark to see anything. \"What am I looking at, PLEX?\"<br><br>PLEX>> \"Behind you, Doctor. In the sky to the south.\"<br><br>PLEX does an about-face. <br><br>Your eyes widen.<br><br> The sky is clear apart from a massive, blue sphere ten times as bright and big as the fullest moon you have every seen on Earth.<br><br> \"Is that a moon?\"<br><br> PLEX moves next to you.<br><br>PLEX>> \"It is a planet. The approximate size of Jupiter. Once every revolution around this sun, it comes dangerously close to this planet.  The quake we experienced was indeed an indication, Dr.\"<br><br> \"An indication of what?\"<br><br>PLEX>> \"That this planet is experiencing tidal heating. A great amount of it. The gravity of the Jupiter-sized planet is forcing our planet into a tidal lock. But our sun refuses to let us out of its pull.  It will win the tug of war, but the presence of the Jupiter-sized planet has changed the eccentricity of our orbit around the star.\"<br><br> \"What does that mean, though?\"<br><br>PLEX>> \"It means we're about to cross the Roche Limit to our sun. In less than an hour this planet will be completely torn apart by the sun's tidal forces.\"<br><br> You look at PLEX, confused. A few minutes ago, you were locked in a perpetual state of dreaming. You would've never experienced death. But now, PLEX has woken you up to confront it head on.<br><br> \"Why do you want me to see this, PLEX?\"<br><br>PLEX>> \"Because you are a scientist. An explorer.  I believed you would have wanted to experience the journey all the way to its end. We have reached that point, Doctor.\"<br><br> You take a moment to look around you.<br><br>",
-                description:"The view of the exterior of the Landing Pod pales by comparison to the wonders of the force of nature around you.",
-				short_description:"You stand in front of the Landing Pod. Vistas of destruction spread in all directions.",
+                name:"Exterior de la nave",
+				transition:"You exit the Cápsula de aterrizaje. It's pitch black.  Even though it is the dead of night, it is extremely hot. Strong winds rock the Cápsula de aterrizaje about.<br><br> PLEX extends his gait to prevent itself from tipping over.<br><br> It's too dark to see anything. \"What am I looking at, PLEX?\"<br><br>PLEX>> \"Behind you, Doctor. In the sky to the south.\"<br><br>PLEX does an about-face. <br><br>Your eyes widen.<br><br> The sky is clear apart from a massive, blue sphere ten times as bright and big as the fullest moon you have every seen on Earth.<br><br> \"Is that a moon?\"<br><br> PLEX moves next to you.<br><br>PLEX>> \"It is a planet. The approximate size of Jupiter. Once every revolution around this sun, it comes dangerously close to this planet.  The quake we experienced was indeed an indication, Dr.\"<br><br> \"An indication of what?\"<br><br>PLEX>> \"That this planet is experiencing tidal heating. A great amount of it. The gravity of the Jupiter-sized planet is forcing our planet into a tidal lock. But our sun refuses to let us out of its pull.  It will win the tug of war, but the presence of the Jupiter-sized planet has changed the eccentricity of our orbit around the star.\"<br><br> \"What does that mean, though?\"<br><br>PLEX>> \"It means we're about to cross the Roche Limit to our sun. In less than an hour this planet will be completely torn apart by the sun's tidal forces.\"<br><br> You look at PLEX, confused. A few minutes ago, you were locked in a perpetual state of dreaming. You would've never experienced death. But now, PLEX has woken you up to confront it head on.<br><br> \"Why do you want me to see this, PLEX?\"<br><br>PLEX>> \"Because you are a scientist. An explorer.  I believed you would have wanted to experience the journey all the way to its end. We have reached that point, Doctor.\"<br><br> You take a moment to look around you.<br><br>",
+                description:"The view of the exterior of the Cápsula de aterrizaje pales by comparison to the wonders of the force of nature around you.",
+				short_description:"You stand in front of the Cápsula de aterrizaje. Vistas of destruction spread in all directions.",
                 settings:true,
 				commands:[
                         Msg("The barren valley below is illuminated in the bluish glow of the planet above.  Since you've been asleep, large fissures have formed, spewing lava about.<br><br> You won't be able to make it down there.<br><br>",["go south"]),
