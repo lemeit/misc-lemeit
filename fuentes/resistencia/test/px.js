@@ -1,0 +1,20 @@
+const {chromium}=require('playwright');
+(async()=>{
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await b.newPage({viewport:{width:430,height:860}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file:///home/claude/app/resistencia.html');
+await p.waitForTimeout(800);
+await p.evaluate(()=>{window.RG.fresh();document.getElementById('goPlay').click();});
+await p.waitForTimeout(1500);
+const say=async c=>{await p.fill('#in',c);await p.press('#in','Enter');await p.waitForTimeout(900);};
+await p.click('#log');await p.waitForTimeout(400);
+await p.screenshot({path:'px1.png'});
+await p.click('#gfont');await p.waitForTimeout(300);
+await say('mirar');await p.click('#log');
+await p.screenshot({path:'px2.png'});
+await p.click('#gfont');await p.click('#gfont');await p.waitForTimeout(300);
+await say('n');await p.click('#log');await p.waitForTimeout(1500);
+await p.screenshot({path:'px3.png'});
+console.log('ERR',JSON.stringify(errs),await p.evaluate(()=>localStorage.getItem('res_gfont')));
+await b.close();})();

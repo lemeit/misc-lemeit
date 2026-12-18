@@ -1,0 +1,7 @@
+# Material con derechos de autor de terceros: no se sube a GitHub
+_referencia/
+
+# Basura de Windows y editores
+Thumbs.db
+.DS_Store
+*.bak

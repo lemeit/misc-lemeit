@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b0e">
+<title>resistencIA · Aventura de texto</title>
+<meta name="claude:search" content="Tráiler animado, aventura de texto y mapa de resistencIA, una ficción interactiva en español inspirada en El Eternauta. Una IA corta la luz y las comunicaciones de Saladillo, Buenos Aires, y una nieve tóxica cae de drones. Se mira la secuencia con fotos del pueblo, se juega escribiendo órdenes y se explora un croquis de Saladillo y un mapa regional. Parecido a una novela interactiva o juego de parser clásico.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,600;0,800;1,600&family=Caveat:wght@600;700&family=Cinzel:wght@600;800&family=Special+Elite&family=Orbitron:wght@600;800&family=Press+Start+2P&family=Silkscreen&family=Courier+Prime&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--ttl:'Bodoni Moda','Didot','Libre Baskerville',Georgia,serif;--bg:#070b0e;--fg:#d9e4df;--dim:#7d8f89;--acc:#8fe3ff;--amb:#ffc566;--grn:#9bf0b5;--mag:#ff8fd1;--bad:#ff8a8a;--tabs:46px}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,'Iowan Old Style','Palatino Linotype',serif;overflow:hidden}
+button{font-family:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#tabs{position:fixed;top:0;left:0;right:0;z-index:20;height:calc(var(--tabs) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 10px 0;display:flex;align-items:center;gap:6px;background:linear-gradient(#070b0eee,#070b0e99);}
+@media(max-width:560px){#tabs .logo{display:none}#tabs{gap:4px;padding-left:6px;padding-right:6px}#tabs button{padding:7px 8px;font-size:12px}}
+#tabs .logo{font:600 13px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:var(--fg);margin-right:auto;white-space:nowrap}
+.ia{color:var(--acc);text-shadow:0 0 12px #8fe3ffaa}
+#tabs button{background:#0d1a20;color:var(--fg);border:1px solid #223038;border-radius:999px;padding:7px 10px;font:13px ui-monospace,Menlo,Consolas,monospace;cursor:pointer}
+#tabs button.on{background:var(--acc);color:#04222c;border-color:var(--acc)}
+.view{position:fixed;left:0;right:0;bottom:0;top:calc(var(--tabs) + env(safe-area-inset-top));display:none}
+.view.on{display:block}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:2}
+#v-portada{z-index:1;background:#000;overflow:hidden}
+#v-jugar,#v-mapa{z-index:3}
+</style>
+<canvas id="snow"></canvas>
+<button id="spk" aria-label="Sonido" title="Sonido"><svg viewBox="0 0 16 12" shape-rendering="crispEdges" width="28" height="21"><path class="sb" d="M1 4h3V3h1V2h1v8H5V9H4V8H1z"/><g class="on"><path d="M8 4h1v4H8zM10 3h1v6h-1zM12 2h1v8h-1z"/></g><g class="off"><path d="M9 4h1v1H9zM10 5h1v1h-1zM11 6h1v1h-1zM12 7h1v1h-1zM12 4h1v1h-1zM10 6h1v0zM9 7h1v1H9zM11 5h1v0z"/></g></svg></button>
+<div id="tabs">
+  <span class="logo">resistenc<span class="ia">IA</span></span>
+  <button data-v="portada" class="on">Tráiler</button>
+  <button data-v="jugar">Jugar</button>
+  <button data-v="mapa">Mapa</button>
+  <button id="tbHelp" type="button">Ayuda</button>
+  <button id="tbCred" type="button">Créditos</button>
+</div>
+
+<style>
+#credits,#help{position:fixed;inset:0;z-index:40;background:rgba(5,9,12,.96);display:none;overflow:auto;padding:calc(var(--tabs) + 18px) 18px 40px}
+#credits.on,#help.on{display:block}
+#credits .in,#help .in{max-width:34em;margin:0 auto;font:15px/1.6 Georgia,serif;color:#dbe8e2}
+#credits h2,#help h2{font:600 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin:0 0 14px}
+#credits h3,#help h3{font:600 12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--amb);margin:20px 0 4px}
+#credits p,#help p{margin:0 0 6px}#credits a,#help a{color:var(--acc)}#help code{font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--grn)}#help li{margin:0 0 4px}#help details{border-bottom:1px solid #1d2a30;padding:7px 0}#help summary{cursor:pointer;color:#eef6f3;font:600 14px Georgia,serif}#help details p{margin:6px 0 2px;color:#c3d3cd}
+#credits button,#help button{margin-top:22px;background:var(--acc);color:#04222c;border:0;border-radius:999px;padding:9px 18px;font:13px ui-monospace,Menlo,Consolas,monospace;cursor:pointer}
+</style>
+<div id="help"><div class="in"><h2>Ayuda · cómo se juega</h2>
+<h3>De qué se trata</h3>
+<p>resistenc<span class="ia">IA</span> es una aventura de texto: leés lo que pasa y escribís qué hacés. No hay mapa ni opciones para tocar: vos decidís con órdenes cortas en español. La historia avanza según lo que hagas y a quién ayudes. Nadie se salva solo.</p>
+<h3>Cómo se usa</h3>
+<ul>
+<li>Escribí una orden en el cuadro de abajo y tocá <b>↵</b> (o Enter).</li>
+<li>Los botones rápidos (N, S, E, O, ↑, ↓, Mirar, Inventario, Esperar, Pista, Ayuda) hacen lo mismo sin escribir.</li>
+<li>Tocá el texto mientras se escribe para verlo completo de una vez.</li>
+<li>Con las flechas ↑ ↓ del teclado recuperás las órdenes que ya escribiste.</li>
+</ul>
+<h3>Órdenes útiles</h3>
+<ul>
+<li><code>MIRAR</code> · <code>MIRAR VENTANA</code> · <code>LEER CUADERNO</code></li>
+<li><code>IR NORTE</code> o solo <code>N</code>, <code>S</code>, <code>E</code>, <code>O</code>, <code>ARRIBA</code>, <code>ABAJO</code></li>
+<li><code>AGARRAR LINTERNA</code> · <code>DEJAR CINTA</code> · <code>INVENTARIO</code> (<code>I</code>)</li>
+<li><code>ABRIR MUEBLE</code> · <code>ABRIR AUTO</code></li>
+<li><code>PONERSE TRAJE</code> · <code>SACARSE BOTAS</code></li>
+<li><code>USAR CINTA CON TRAJE</code> · <code>SELLAR PUERTA CON CINTA</code></li>
+<li><code>ENCENDER LINTERNA</code> · <code>APAGAR RADIO</code> · <code>SINTONIZAR 7000</code> · <code>ESCUCHAR</code></li>
+<li><code>HABLAR CON RAÚL</code> · <code>DAR CAPAS A RAÚL</code></li>
+<li><code>ESCONDERSE</code> · <code>ESPERAR</code> (<code>Z</code>)</li>
+</ul>
+<h3>Si te trabás</h3>
+<ul>
+<li><code>PISTA</code>: te orienta sobre el próximo paso.</li>
+<li><code>DESHACER</code>: vuelve un paso atrás (sirve si te equivocaste o morís).</li>
+<li><code>REINICIAR</code>: borra la partida y vuelve a la portada para empezar de cero.</li>
+</ul>
+<h3>Preguntas frecuentes</h3>
+<details><summary>¿Qué es una aventura de texto?</summary><p>Un género de ficción interactiva anterior a los gráficos: la historia se cuenta con texto y vos la hacés avanzar escribiendo órdenes. Clásicos como Zork la hicieron famosa. resistencIA sigue esa tradición, ambientada en el Saladillo real.</p></details>
+<details><summary>¿Cómo empiezo?</summary><p>Tocá <b>Jugar</b> (o "empezar a jugar" en la portada), leé la introducción y escribí tu primera orden en el cuadro de abajo. Si no sabés por dónde, escribí <code>MIRAR</code>.</p></details>
+<details><summary>¿Cuál es el objetivo?</summary><p>Llevar la historia hasta su desenlace: cuidar a los tuyos, leer bien cada lugar, usar lo que encontrás y resolver los problemas que aparecen para seguir adelante. Nadie se salva solo.</p></details>
+<details><summary>Me olvidé qué hay en este lugar</summary><p>Escribí <code>MIRAR</code> (o tocá el botón Mirar): te describe el lugar, las salidas y los objetos que podés usar. <code>INVENTARIO</code> (<code>I</code>) muestra lo que llevás encima.</p></details>
+<details><summary>Estoy trabado, ¿hay una pista?</summary><p>Sí: escribí <code>PISTA</code> y te orienta sobre el próximo paso. Mirar con atención los objetos del lugar (<code>MIRAR VENTANA</code>, <code>LEER CUADERNO</code>) también suele destrabarte.</p></details>
+<details><summary>¿Tengo que escribir frases largas?</summary><p>No. Órdenes cortas: un verbo y, si hace falta, un objeto. <code>MIRAR VENTANA</code>, <code>AGARRAR LINTERNA</code>, <code>IR NORTE</code>.</p></details>
+<details><summary>El juego no entiende lo que escribo</summary><p>Probá con otro verbo o con menos palabras (<code>ABRIR</code>, <code>USAR</code>, <code>SELLAR</code>, <code>DAR</code>, <code>HABLAR CON</code>). Escribí <code>MIRAR</code> para ver qué hay en el lugar: lo que aparece nombrado es lo que podés usar. Si seguís trabado, <code>PISTA</code>.</p></details>
+<details><summary>¿Cómo me muevo?</summary><p>Con <code>N</code>, <code>S</code>, <code>E</code>, <code>O</code>, <code>ARRIBA</code> y <code>ABAJO</code>, o con los botones de abajo. Cada lugar dice las salidas que tiene.</p></details>
+<details><summary>¿Puedo morir o quedarme sin salida?</summary><p>Sí, en esta historia las decisiones pesan. Si pasa, escribí <code>DESHACER</code> para volver un paso o <code>REINICIAR</code> para empezar de cero.</p></details>
+<details><summary>¿Se guarda mi partida?</summary><p>Sí, sola, en este navegador y dispositivo. Para borrarla, <code>REINICIAR</code>.</p></details>
+<details><summary>¿Cuánto dura?</summary><p>Este prototipo cubre el Acto I, en la casa y sus alrededores. Es una versión de prueba: puede haber cosas sin terminar.</p></details>
+<details><summary>¿Hay un final bueno?</summary><p>Hay más de un final, y cambian según lo que hagas y a quién ayudes. Nadie se salva solo.</p></details>
+<details><summary>No escucho nada</summary><p>Tocá el parlante de arriba a la derecha para activar el sonido. En el celular, revisá que no esté en silencio.</p></details>
+<details><summary>¿Para qué sirve el Mapa?</summary><p>Muestra los lugares reales de Saladillo que aparecen en la historia. Tocá un punto para ver su ficha.</p></details>
+<h3>La partida</h3>
+<p>El juego se guarda solo en este navegador. Si cerrás y volvés, retomás donde lo dejaste. En otro celular o navegador empezás de cero. Hay más de un final: probá volver a jugar tomando otras decisiones.</p>
+<button id="helpClose" type="button">cerrar</button></div></div>
+<div id="credits"><div class="in"><h2>Créditos y referencias</h2>
+<p>resistenc<span class="ia">IA</span> es una obra de ficción interactiva (una aventura de texto) sin fines de lucro, hecha como homenaje.</p>
+<h3>Obra que la inspira</h3>
+<p><i>El Eternauta</i>, historieta de Héctor Germán Oesterheld (guion) y Francisco Solano López (dibujo), publicada por primera vez en 1957. resistencIA es una historia nueva y derivada, con otro protagonista, otra época y otro lugar, que parte de la misma idea: una nevada que mata y un grupo que se salva trabajando junto. No es una obra oficial ni cuenta con el aval de sus titulares de derechos, que conservan todos sus derechos sobre la obra original.</p>
+<p>También dialoga con la serie <i>El Eternauta</i> (Netflix, 2025), con dirección y guion de Bruno Stagnaro. De la serie provienen dos frases que este juego retoma como homenaje: «Lo viejo funciona», que dice el personaje de Favalli, y el lema «Nadie se salva solo». La idea de fondo, el héroe colectivo, es de Oesterheld, que la planteó en el prólogo de la edición de 1975. resistencIA no está afiliada a Netflix ni a sus productoras, y no usa imágenes, textos ni música de la serie.</p>
+<h3>La nevada en Saladillo</h3>
+<p>Extiende libremente la idea de <a href="https://ahorasaladillo-diariodigital.com.ar/saladillo-tenido-de-blanco-valentino-mendez-estreno-su-cortometraje-la-nevada-mortal-en-el-pueblo/" target="_blank" rel="noopener">«La nevada mortal en el pueblo»</a>, cortometraje de Valentino Méndez, que imaginó la nevada tóxica en Saladillo. Es un homenaje con enlace: no reproduce imágenes ni textos del corto.</p>
+<h3>Formato</h3>
+<p>Una aventura de texto (también llamada ficción interactiva) cuenta su historia y se juega casi sólo con palabras: leés lo que pasa y escribís órdenes cortas, como «abrir puerta» o «agarrar linterna», para explorar, resolver puzles y llegar al final. Es un género que nació en los años 70, con clásicos como <i>Colossal Cave Adventure</i> y <i>Zork</i>, y se juega en solitario. No es lo mismo que los relatos de opciones, donde se elige entre alternativas ya listadas, ni que los MUD, que son mundos de texto compartidos en línea. resistencIA sigue la tradición clásica y toma como referencia de formato el <i>Interstellar Text Adventure</i>.</p>
+<h3>Mapas y datos</h3>
+<p>Calles, rutas y algunos sitios: © colaboradores de OpenStreetMap, bajo licencia ODbL (openstreetmap.org/copyright).</p>
+<h3>Nombres</h3>
+<p>Los personajes y los comercios son ficticios. Las instituciones y lugares públicos de Saladillo se mencionan como parte del entorno real.</p>
+<h3>Versión</h3>
+<p>0.9 · 14 de diciembre de 2026. Prototipo del Acto I.</p>
+<button id="credClose">Cerrar</button></div></div>
+<style>
+#endcard .tag{font:italic 14px/1.4 Georgia,serif;color:#b9c9c3;margin-top:2px}
+#endcard .btns{display:none!important}
+#endcard .btn{background:none;border:0;border-radius:0;color:#e4f1ec;padding:6px 4px;font:17px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;cursor:pointer}
+#endcard .btn:before{content:'> ';color:var(--acc)}
+#endcard .btn:hover,#endcard .btn:focus-visible{color:var(--acc);outline:0}
+#endcard #goPlay:after{content:'\258C';margin-left:3px;color:var(--acc);animation:blk 1s steps(1) infinite}
+#endcard .mini{display:flex;gap:10px;align-items:center;margin-top:16px;color:#5f746d;font:13px ui-monospace,monospace}
+#endcard .btn.alt{color:#7f948d;font-size:13px;padding:2px 2px}
+#endcard .btn.alt:before{content:''}
+@keyframes blk{50%{opacity:0}}
+#stage.menu>*:not(#endcard){display:none!important}
+#stage.menu #endcard{background:#000}
+#v-portada.menu #tctl{display:none}
+</style>
+<!-- ============ TRÁILER ============ -->
+<style>
+#stage.f1{--ttl:'Cinzel','Trajan Pro',Georgia,serif}
+#stage.f2{--ttl:'Special Elite','Courier New',monospace}
+#stage.f3{--ttl:'Orbitron','Eurostile',sans-serif}
+#stage.f4{--ttl:'Press Start 2P','Courier New',monospace}
+#stage.f5{--ttl:'VT323','Courier New',monospace}
+#stage.f1 .cap,#stage.f2 .cap,#stage.f3 .cap,#stage.f4 .cap,#stage.f5 .cap,#stage[class*=f] #endcard h1{font-style:normal}
+#stage.f1 .cap{font-weight:600;letter-spacing:.08em}
+#stage.f3 .cap{font-weight:600;letter-spacing:.12em;font-size:clamp(19px,5.2vw,38px)}
+#stage.f4 .cap{font-size:clamp(14px,3.8vw,26px);line-height:1.6;letter-spacing:.02em}
+#stage.f4 .cap.k{font-size:clamp(12px,3.3vw,22px)}
+#stage.f4 #endcard h1{font-size:clamp(20px,6.4vw,44px);letter-spacing:0}
+@media (max-width:820px){#stage.f4 .cap{font-size:clamp(18px,5.2vw,26px);line-height:1.55}#stage.f4 .cap.k{font-size:clamp(16px,4.6vw,22px)}#stage.f4 .cap small{font-size:.5em;letter-spacing:.16em;line-height:1.5}#stage.f4 #endcard h1{font-size:clamp(24px,7.4vw,44px)}}
+#stage.f5 .cap{font-size:clamp(30px,8.6vw,58px);letter-spacing:.06em}
+#stage.f5 .cap.k{font-size:clamp(24px,6.6vw,44px)}
+#stage.f3 #endcard h1{font-size:clamp(24px,7.4vw,54px)}
+#tunebtn,#fontbtn{background:#0d1a20;color:var(--fg);border:1px solid #223038;border-radius:999px;padding:7px 11px;font:13px ui-monospace,Menlo,Consolas,monospace;cursor:pointer}
+</style>
+
+<style>
+#v-portada.on{display:flex;flex-direction:column}
+#stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#000}
+.sl{position:absolute;inset:-4%;opacity:0;will-change:transform,opacity}
+.sl img{width:100%;height:100%;object-fit:cover;display:block;position:relative}
+.sl .bgf{position:absolute;inset:0;background-size:cover;background-position:center;background-color:#05080c;filter:brightness(.6) saturate(1.1)}
+.mob #scan{display:none}
+.mob .cap,.mob .cap.k{text-shadow:0 1px 2px #000,0 0 9px #000}
+.mob .cap small{text-shadow:0 1px 2px #000,0 0 8px #000}
+.mob .cap .ia{text-shadow:0 0 3px #5fd6ff,0 0 14px #1fb3f0}
+#truco,#cover{position:absolute;inset:0;pointer-events:none;opacity:0}
+#truco svg{width:100%;height:100%;display:block}
+#tint{position:absolute;inset:0;background:#0a2a44;mix-blend-mode:multiply;opacity:0;pointer-events:none}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#000c 100%)}
+#blk{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+#scan{position:absolute;inset:0;pointer-events:none;opacity:.18;background:repeating-linear-gradient(#0000 0 2px,#0006 2px 3px)}
+#capshade{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(0,0,0,.55) 45%,rgba(0,0,0,.82));pointer-events:none}
+#caps{position:absolute;left:0;right:0;bottom:15%;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.cap{position:absolute;left:5%;right:5%;bottom:0;text-align:center;opacity:0;font-family:var(--ttl);font-weight:600;font-style:italic;letter-spacing:.04em;font-size:clamp(24px,6.6vw,48px);line-height:1.18;color:#fff;text-shadow:0 1px 2px #000,0 0 6px #000,0 2px 14px #000d,0 0 28px #000a}
+.cap small{display:block;margin-top:.9em;font-size:.36em;font-style:normal;font-weight:700;text-transform:uppercase;letter-spacing:.38em;color:#ffd98f;text-shadow:0 1px 2px #000,0 0 8px #000,0 0 18px #000c}
+.cap .ia{color:#a6ecff;text-shadow:0 0 3px #5fd6ff,0 0 16px #1fb3f0,0 0 40px #0b6f9a}
+.cap.k{font-size:clamp(19px,5.2vw,38px);font-style:normal;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#fff;text-shadow:0 1px 2px #000,0 0 6px #000,0 2px 14px #000d,0 0 28px #000a}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap.top{bottom:auto;top:-70vh}
+#tmap{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 45%,#0c1a22,#05090c);pointer-events:none}
+#tmap svg{position:absolute;left:50%;top:44%;width:min(92vw,62vh);height:min(92vw,62vh);transform:translate(-50%,-50%)}
+#tmapcap{position:absolute;left:6%;right:6%;bottom:11%;text-align:center;z-index:3;pointer-events:none}
+#tmapcap .cap{color:#fff}
+#tmapcap .cap small{font-size:.6em;color:#ffd98f;letter-spacing:.18em}
+@media (max-width:820px){#stage.f4 #tmapcap .cap small{font-size:.62em}}
+#endcard{background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.82) 0,rgba(0,0,0,.7) 55%,rgba(0,0,0,.25) 100%);position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;pointer-events:none;text-align:center;padding:0 6%}
+#endcard.live{pointer-events:auto}
+#endcard h1{margin:0;font-family:var(--ttl);font-weight:800;text-transform:none;font-size:clamp(30px,9.4vw,68px);line-height:1;letter-spacing:.04em;color:#fff1da;text-shadow:0 0 2px #0009,0 0 18px #e8b04a66,0 0 46px #b3261b88}
+#endcard h1 .ia{color:#a6ecff;text-shadow:0 0 3px #5fd6ff,0 0 16px #1fb3f0,0 0 40px #0b6f9a}
+#endcard .sub{font:clamp(13px,3.6vw,20px) ui-monospace,Menlo,Consolas,monospace;letter-spacing:.34em;text-transform:uppercase;color:var(--amb)}
+#endcard .credit{font:14px/1.5 Georgia,serif;color:#dbe8e2;max-width:30em}#endcard .credit a{color:var(--acc)}
+#endcard .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.btn{background:var(--acc);color:#04222c;border:0;border-radius:12px;padding:13px 22px;font:600 16px ui-monospace,Menlo,Consolas,monospace;cursor:pointer}
+.btn.alt{background:#0d1a20cc;color:var(--fg);border:1px solid #2c4650}
+#v-portada.on{display:block;overflow-y:auto;scroll-snap-type:y proximity;scroll-behavior:smooth}
+#first{height:100%;display:flex;flex-direction:column;scroll-snap-align:start}
+#pmenu{min-height:100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;background:#000;border-top:1px solid #12202a}
+.pmin{padding:40px 20px;text-align:center;max-width:30em}
+.pmt{font:700 clamp(28px,8vw,44px) Georgia,'Times New Roman',serif;letter-spacing:.02em;color:#fdf1dd;text-shadow:0 0 14px #f5b46a55}
+.pmt .ia{color:#a6ecff;text-shadow:0 0 3px #5fd6ff,0 0 16px #1fb3f0}
+.pms{font:13px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.34em;text-transform:uppercase;color:var(--amb);margin-top:4px}
+.pml{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:30px}
+.pml button{background:none;border:0;color:#e4f1ec;padding:8px 6px;font:17px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;cursor:pointer}
+.pml button:before{content:'> ';color:var(--acc)}
+.pml button:hover,.pml button:focus-visible{color:var(--acc);outline:0}
+.pml button.sel:after{content:'\258C';margin-left:3px;color:var(--acc);animation:blk 1s steps(1) infinite}.pml button.sel{color:var(--acc)}
+.pml button:nth-child(n+2){font-size:14px;color:#8aa09a}
+.pmf{margin-top:34px;font:italic 13px Georgia,serif;color:#5f746d}
+#dn{padding:7px 12px}
+#spk{position:fixed;z-index:30;top:calc(var(--tabs) + env(safe-area-inset-top) + 8px);right:10px;width:40px;height:32px;padding:0;background:#02080acc;border:1px solid #2c4650;border-radius:3px;color:#7fe0ff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#spk svg{fill:currentColor}
+#spk .off{display:none;fill:#ff7a6b}#spk.mute .on{display:none}#spk.mute .off{display:block}#spk.mute{color:#6d8189}
+#spk:hover{border-color:var(--acc)}
+#soundhint{right:52px!important;top:calc(var(--tabs) + 14px)!important;position:fixed!important}
+#tctl{position:relative;flex:0 0 auto;z-index:6;padding:8px 12px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#04090c;border-top:1px solid #1a2a31}
+#tctl button{background:#0d1a20cc;color:var(--fg);border:1px solid #2c4650;border-radius:999px;padding:7px 10px;font:13px ui-monospace,Menlo,Consolas,monospace;cursor:pointer;white-space:nowrap}
+#bar{min-width:40px;flex:1;height:4px;border-radius:2px;background:#ffffff26;cursor:pointer;position:relative;min-width:40px}
+#bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc);border-radius:2px}
+#soundhint{position:absolute;top:10px;right:12px;z-index:6;font:12px ui-monospace,monospace;color:var(--dim);pointer-events:none;transition:opacity .6s}
+</style>
+<section id="v-portada" class="view on">
+ <div id="first">
+  <div id="stage">
+    <canvas id="sky"></canvas>
+    <div id="slides"></div>
+    <div id="truco"></div>
+    <div id="tint"></div>
+    <div id="cover"></div>
+    <div id="tmap"><div id="tmsal"></div><div id="tmreg"></div></div>
+    <div id="scan"></div><div id="vig"></div><div id="blk"></div>
+    <div id="capshade"></div><div id="caps"></div>
+    <div id="tmapcap"><div class="cap" id="tmc1"></div><div class="cap" id="tmc2"></div></div>
+    <div id="endcard"><h1>resistenc<span class="ia">IA</span></h1><div class="sub">Inteligencia colectiva</div>
+      <div class="tag">una aventura de texto inspirada en <i>El Eternauta</i>, de Oesterheld</div>
+      <div class="btns"><button class="btn" id="goPlay">empezar a jugar</button><button class="btn" id="again">ver de nuevo</button><div class="mini"><button class="btn alt" id="goMap">mapa</button><span>·</span><button class="btn alt" id="goCred">créditos</button></div></div></div>
+    <div id="soundhint">🔈 tocá la pantalla para activar el sonido</div>
+  </div>
+  <div id="tctl"><button id="pp" aria-label="Pausar">❚❚</button><div id="bar" aria-label="Avance"><i></i></div><button id="skip">Saltar ▶▶</button><button id="dn" aria-label="Ver el menú">↓</button></div>
+ </div>
+ <div id="pmenu"><div class="pmin"><div class="pmt">resistenc<span class="ia">IA</span></div><div class="pms">Inteligencia colectiva</div>
+  <div class="pml"><button id="pmPlay" class="sel">empezar a jugar</button><button id="pmCont" style="display:none">continuar partida</button><button id="pmMap">mapa del pueblo</button><button id="pmCred">créditos y reconocimientos</button></div>
+  <div class="pmf">Lo nuevo puede fallar. Lo viejo siempre funciona.</div></div></div>
+</section>
+
+<!-- ============ JUEGO ============ -->
+<style>
+#v-jugar #app{height:100%;display:flex;flex-direction:column;max-width:760px;margin:0 auto;padding:0 14px env(safe-area-inset-bottom)}
+#v-jugar header{padding:8px 0;border-bottom:1px solid #1d2a30}
+#v-jugar header b{font:600 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:var(--fg)}
+#v-jugar header p{margin:3px 0 0;color:var(--dim);font-size:13px}
+#v-jugar{--gf:'VT323','Courier New',ui-monospace,monospace;--gs:21px;--gl:1.35;--gc:19px}
+#v-jugar.gf1{--gf:'Press Start 2P','Courier New',monospace;--gs:12px;--gl:1.9;--gc:11px}
+#v-jugar.gf2{--gf:'Silkscreen','Courier New',monospace;--gs:15px;--gl:1.6;--gc:14px}
+#v-jugar.gf3{--gf:'Courier Prime','Courier New',Courier,monospace;--gs:17px;--gl:1.5;--gc:16px}
+#v-jugar header{display:flex;align-items:center;gap:10px;padding-right:56px}
+#v-jugar header>div{flex:1;min-width:0}
+#gfont{flex:0 0 auto;background:#0d1a20;color:var(--fg);border:1px solid #223038;border-radius:999px;padding:6px 11px;font:12px ui-monospace,Menlo,Consolas,monospace;cursor:pointer}
+#scene{flex:0 0 auto;margin:8px 0 0;border:2px solid #1d3a44;background:#05090b;line-height:0;aspect-ratio:128/48;max-height:24vh;align-self:center;width:100%;display:none}
+#scene canvas{width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+#log{flex:1;overflow-y:auto;padding:12px 0;font-family:var(--gf);font-size:var(--gs);line-height:var(--gl);letter-spacing:.02em;-webkit-overflow-scrolling:touch}
+#log p{margin:0 0 .8em;white-space:pre-wrap}
+#log h2{font:600 13px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:1.4em 0 .4em;padding-top:.6em;border-top:1px solid #16232a}
+.cmd{color:var(--acc);font-family:var(--gf);font-size:var(--gc);opacity:.9}
+.items{color:#cfe0a6}.sys{color:var(--dim);font-size:18px}.dead{color:var(--bad)}.good{color:var(--grn)}
+.big{font:600 24px/1.3 ui-monospace,Menlo,Consolas,monospace;color:#eef6f3;letter-spacing:.16em}
+#quick{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+#quick::-webkit-scrollbar{display:none}
+#quick button{flex:0 0 auto;background:#0d1a20;color:var(--fg);border:1px solid #223038;border-radius:999px;padding:8px 14px;font:14px ui-monospace,Menlo,Consolas,monospace}
+#quick button:active{background:#17303b}
+#f{display:flex;gap:8px;padding:4px 0 12px}
+#in{flex:1;min-width:0;font-family:var(--gf);font-size:max(16px,var(--gc));background:#0d1419;color:var(--fg);border:1px solid #223038;border-radius:10px;padding:12px}
+#in:focus{outline:none;border-color:var(--acc)}
+#f button{background:var(--acc);color:#04222c;border:0;border-radius:10px;padding:0 16px;font:600 18px ui-monospace,monospace}
+</style>
+<section id="v-jugar" class="view">
+  <div id="app">
+    <header><div><b>resistenc<span class="ia">IA</span></b><p>Aventura de texto</p></div><button id="gfont" type="button" aria-label="Cambiar la fuente del texto">Aa</button></header>
+    <div id="scene"><canvas id="sc" width="128" height="48"></canvas></div>
+    <main id="log" aria-live="polite"></main>
+    <div id="quick"></div>
+    <form id="f" autocomplete="off">
+      <input id="in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="¿Qué hacés?  (AYUDA)" aria-label="Escribí una orden">
+      <button type="submit" aria-label="Enviar">↵</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ MAPA ============ -->
+<style>
+#v-mapa{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#mw{max-width:640px;margin:0 auto;padding:10px 14px calc(24px + env(safe-area-inset-bottom))}
+#mw h2{font:600 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:6px 0}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{background:#0d1a20;color:var(--fg);border:1px solid #223038;border-radius:999px;padding:6px 12px;font:12.5px ui-monospace,Menlo,Consolas,monospace;cursor:pointer}
+.chip.on{background:var(--acc);color:#04222c;border-color:var(--acc)}
+.chip[data-a="1"].on{background:var(--acc)}.chip[data-a="2"].on{background:var(--grn)}.chip[data-a="3"].on{background:var(--amb)}.chip[data-a="4"].on{background:var(--mag)}
+#mapbox{background:#d5ddc6;border:1px solid #6b7a5c;border-radius:10px;padding:0;overflow:hidden;box-shadow:0 8px 28px #0008}
+#mapbox svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
+#card{margin-top:10px;border:1px solid #1d2a30;border-radius:12px;padding:12px;background:#0b1317;font-size:15px;line-height:1.5}
+#card img{width:100%;max-height:220px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block}
+#card b{font:600 15px ui-monospace,monospace;color:var(--fg)}
+#card .tag{font:12px ui-monospace,monospace;letter-spacing:.1em;color:var(--dim)}
+.note{font-size:13px;color:var(--dim);line-height:1.45;margin:8px 0}
+#pos{width:100%;height:120px;margin-top:6px;background:#0d1419;color:var(--fg);border:1px solid #223038;border-radius:8px;font:11px ui-monospace,monospace;padding:8px;display:none}
+.n text{font-family:'Caveat','Kalam','Comic Sans MS',cursive;font-weight:700;font-size:var(--fs,2.9px);fill:#151515;paint-order:stroke;stroke:#f3eedb;stroke-width:.55px;stroke-linejoin:round;pointer-events:none}
+.n.dim{opacity:.18}
+.dn text{display:none}.zoomed .dn text{display:block}
+.n{cursor:pointer}.editing .n{cursor:grab}.editing .n path{stroke-dasharray:1 .6}
+</style>
+<section id="v-mapa" class="view">
+  <div id="mw">
+    <div class="row" id="mtabs"><button class="chip on" data-m="sal">Saladillo</button><button class="chip" data-m="reg">Región</button></div>
+    <div class="row" id="achips"></div>
+    <div id="mapbox"><div id="msal"></div><div id="mreg" style="display:none"></div></div>
+    <div id="card"><span class="tag">Tocá un punto del mapa</span></div>
+    <div class="row" id="zrow"><button class="chip" id="zin">＋ Acercar</button><button class="chip" id="zout">－ Alejar</button></div>
+    <div class="row" id="edrow"><button class="chip" id="ed">✎ Mover puntos</button><button class="chip" id="cp" style="display:none">Copiar posiciones</button><button class="chip" id="rs" style="display:none">Restablecer</button></div>
+    <textarea id="pos" readonly></textarea>
+    <p class="note" id="mnote"></p>
+  </div>
+</section>
+
+<script>
+var PH=/*@@PHOTOS@@*/{};
+</script>
+<script>
+(function(){'use strict';
+/*@@ENGINE@@*/
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);};
+var NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+function ease(x){x=clamp(x,0,1);return x*x*(3-2*x);}
+function seg(T,a,b){return clamp((T-a)/(b-a),0,1);}
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+
+/* ---------- datos del mapa ---------- */
+var ACT={1:'#8fe3ff',2:'#9bf0b5',3:'#ffc566',4:'#ff8fd1'};
+var ACTN={1:'Acto I · La caída',2:'Acto II · El barrio',3:'Acto III · El centro',4:'Acto IV · La ruta'};
+var C0=[-35.6352,-59.7819392];
+var KX=Math.cos(35.635*Math.PI/180)*111320,KY=110570;
+var NODES=[
+ {id:'casa',n:'Tu casa',a:1,ll:[-35.629,-59.770],lp:'t',t:'Donde empieza todo: el living, el equipo de radio y la ventana a la calle. Sin internet, sin luz. Ubicación aproximada, a propósito.',proto:1},
+ {id:'raul',n:'Don Raúl',a:1,ll:[-35.6294,-59.7708],lp:'b',t:'El vecino de al lado: radioaficionado veterano, con Cami, su nieta. Solos son blancos fáciles; con vos, son red.',proto:1},
+ {id:'plaza',n:'Plaza principal',a:1,ll:[-35.6352,-59.7819392],lp:'t',ph:['plaza1','plaza2'],t:'El cruce más expuesto del recorrido. Con luz o con señal, los drones te encuentran. Hay que esconderse y esperar.',proto:1},
+ {id:'industrial',n:'El Industrial',a:1,ll:[-35.6440393,-59.7832092],lp:'r',ph:['industrial'],t:'EEST N°1 «Gral. Savio». Tiene generador propio y un taller con equipos: ahí se arma el refugio y una voz por radio los espera.',proto:1},
+ {id:'almacen',n:'Almacén «Don Facundo»',a:2,ll:[-35.628548,-59.771319],lp:'l',t:'Nombre ficticio. Acto II. Comida, velas y alguien que escuchó algo raro por la radio.'},
+ {id:'farmacia',n:'Farmacia «San Roque»',a:2,ll:[-35.62871,-59.7688777],lp:'b',t:'Nombre ficticio. Acto II. Máscaras, filtros, tela. Y una decisión: guardar o compartir.'},
+ {id:'estacion',n:'Estación (museo)',a:3,ll:[-35.634861,-59.7846695],lp:'t',ph:['estacion1','estacion2'],t:'Acto III. El viejo edificio rosado, abandonado como estación y hoy museo. Su telégrafo podría andar sin red eléctrica moderna.'},
+ {id:'coop',n:'Cooperativa eléctrica',a:3,ll:[-35.6391498,-59.7836176],lp:'l',t:'Acto III. De acá se corta o se vuelve a dar la luz. (Nombre a confirmar)'},
+ {id:'terminal',n:'Terminal',a:3,ll:[-35.6350162,-59.7771867],lp:'t',ph:['terminal'],t:'Acto III. La terminal de ómnibus, y pegada la antena. Por acá pasaba el movimiento del pueblo.'},
+ {id:'antena',n:'La antena',a:3,ll:[-35.635118,-59.776881],lp:'b',ph:['antena'],t:'Acto III. La antena más alta de Saladillo, la «de la terminal». Fue de Entel, después de Telefónica y hoy es de Personal. Subir es llegar más lejos… y ser visible para los drones.'},
+ {id:'bomberos',n:'Bomberos voluntarios',a:3,ll:[-35.6355725,-59.7769676],lp:'t',t:'Acto III. Cuartel con sirena y camiones. Av. Rivadavia 2852. Ubicación tomada de OpenStreetMap.'},
+ {id:'comisaria',n:'Comisaría',a:3,ll:[-35.640017,-59.77795],lp:'r',t:'Acto III. Orden y armas… y también un lugar al que la gente va a buscar respuestas.'},
+ {id:'hospital',n:'Hospital Posadas',a:3,ll:[-35.6382811,-59.7709019],lp:'r',ph:['hospital'],t:'Acto III. Hospital Zonal General Dr. Alejandro Posadas. Necesita energía y alguien que sepa de comunicaciones. Ubicación tomada de OpenStreetMap (Francisco Emparanza 2753).'},
+ {id:'radio',n:'Radio Club LU9DZZ',a:3,ll:[-35.6363,-59.7730],lp:'b',ph:['radio2','radio1','lab1','lab2'],t:'Acto III. Radio Club Saladillo, LU9DZZ, locator GF04CI. Una antena grande y un laboratorio con equipos y un mapa de prefijos: el corazón de la red hacia otros pueblos.'}
+];
+var DENSE=['estacion','terminal','antena','bomberos','hospital','comisaria','coop','almacen','farmacia','raul'];
+var EXITS=[
+ {id:'r205',txt:'↑ Ruta 205 · a Lobos (N)',x:3,y:5,anc:'start'},
+ {id:'r205b',txt:'↙ Ruta 205 · hacia el sudoeste',x:3,y:89,anc:'start'},
+ {id:'r51a',txt:'↙ Ruta 51 · a 25 de Mayo (sale al oeste)',x:3,y:93,anc:'start'},
+ {id:'r51b',txt:'↓ Ruta 51 · a Gral. Alvear (S)',x:97,y:97,anc:'end'}
+];
+var MPU=55;
+NODES.forEach(function(n){n.x=Math.round((50+(n.ll[1]-C0[1])*KX/MPU)*10)/10;n.y=Math.round((50-(n.ll[0]-C0[0])*KY/MPU)*10)/10;});
+var LO={plaza:[-9,5],bomberos:[-9,-6],estacion:[-11,-7],coop:[-8,3],comisaria:[4,6],industrial:[5,4],terminal:[-5,-9],antena:[3,-9],hospital:[4,6],radio:[5,-5],casa:[4,-6],raul:[-5,5],almacen:[-6,-5],farmacia:[5,5]};
+NODES.forEach(function(n){n.lo=LO[n.id]||[4,-5];});
+var KM={sal:C0,mayo:[-35.4279435,-60.2024832],alv:[-36.0221279,-60.0118509],lobos:[-35.1853942,-59.1067447]};
+var REG=[{id:'sal',n:'Saladillo',c:'#8fe3ff'},{id:'mayo',n:'25 de Mayo',c:'#ffc566'},{id:'alv',n:'General Alvear',c:'#9bf0b5'},{id:'lobos',n:'Lobos (opcional)',c:'#9aa8ad'}];
+function kmXY(id){var k=Math.cos(35.6*Math.PI/180);return [(KM[id][1]-KM.sal[1])*111.32*k,-(KM[id][0]-KM.sal[0])*110.57];}
+function dist(a,b){var p=kmXY(a),q=kmXY(b);return Math.round(Math.hypot(p[0]-q[0],p[1]-q[1]));}
+var DEF={};NODES.forEach(function(n){DEF[n.id]=[n.x,n.y];});
+(function(){var o={};try{o=JSON.parse(lsGet('resistencia_pos3')||'{}');}catch(e){}NODES.forEach(function(n){if(o[n.id]){n.x=o[n.id][0];n.y=o[n.id][1];}});})();
+function nodeById(id){for(var i=0;i<NODES.length;i++)if(NODES[i].id===id)return NODES[i];}
+function rng(seed){var a=seed*9301%233280||7;return function(){a=(a*9301+49297)%233280;return a/233280;};}
+function ringPath(rx,ry,seed){var r=rng(seed),n=44,pts=[],i;
+  for(i=0;i<=n+5;i++){var t=i/n*6.2832+.4,k=.9+.16*(i/n)+(r()-.5)*.07;pts.push([Math.cos(t)*rx*k,Math.sin(t)*ry*k]);}
+  return 'M'+pts.map(function(p){return p[0].toFixed(2)+' '+p[1].toFixed(2);}).join(' L');}
+var ST={"major": "M68.0 40.3 66.2 42.4 64.5 44.2 62.8 46.1 61.1 48.0 59.4 49.9 57.8 51.7 56.0 53.7 54.3 55.6M57.5 31.1 58.0 31.5 59.4 32.7 59.5 32.9 60.9 34.1 61.1 34.1M59.5 32.5 58.1 31.3 57.7 30.9M56.4 29.4 56.2 29.4 56.0 29.3 55.8 29.3 55.5 29.1M55.5 29.1 55.7 29.3 55.8 29.6 55.9 29.8 55.9 30.0M51.2 39.0 52.5 40.3M55.9 57.0 57.3 58.3 58.7 59.5 60.1 60.8 61.5 62.1 63.0 63.4M61.1 65.5 59.6 64.2M76.8 48.2 75.0 50.2 74.1 51.1 73.3 52.0M43.8 70.4 45.5 68.5 47.2 66.6M61.0 51.4 62.8 49.5M52.5 40.3 50.8 42.2 49.1 44.1 47.5 45.9 45.7 47.9 43.9 49.9 42.2 51.8 40.5 53.6 38.7 55.6M31.9 63.3 32.2 63.1 33.7 61.4 35.4 59.5 37.1 57.6 38.9 55.7 40.6 53.7 42.3 51.9 44.0 50.0 45.8 48.0 47.6 46.0 49.3 44.2 51.0 42.3 52.7 40.4M68.0 40.3 68.1 40.6 69.5 41.8 69.6 41.9M69.6 41.6 68.3 40.4 68.0 40.3M65.2 37.8 64.7 37.4 63.8 36.5 62.4 35.3 61.7 34.6 61.5 34.4 61.1 34.1M46.8 52.5 46.7 52.3 46.6 52.1 46.6 51.8 46.6 51.7 46.7 51.5 46.8 51.3 47.1 50.9 47.6 50.4 47.8 50.3 48.1 50.3 48.4 50.3 48.6 50.5M56.9 61.5 55.7 60.5 55.4 60.3 54.0 59.0M40.4 71.0 38.9 69.6 37.5 68.4 36.0 67.0 34.7 65.9 34.4 65.6 34.2 65.4 33.3 64.6 31.9 63.3M56.0 71.1 54.6 69.8 53.2 68.5 51.7 67.3M59.3 53.2 59.4 53.0 60.9 51.3M63.5 22.5 63.8 22.8 64.9 23.8 66.4 25.1 67.9 26.5 68.3 26.9 69.2 27.7 69.9 28.3 70.6 29.0 71.4 29.6 72.1 30.2 73.5 31.5 74.9 32.8M72.2 30.1 71.7 29.7 71.5 29.5 70.8 28.8 70.1 28.2 69.4 27.6 68.4 26.7 68.0 26.3 66.5 25.0 65.0 23.7 64.0 22.7 63.5 22.5M43.1 45.6 43.2 45.7M71.6 71.1 74.0 73.3 77.4 76.4 81.0 79.6 83.1 81.5 88.8 86.7 91.7 89.4 94.5 91.8 100.2 97.0 105.8 102.2 111.6 107.5M68.6 68.5 70.1 69.8 71.6 71.1M48.8 64.6 48.7 64.7 47.1 66.5 45.4 68.4 43.7 70.3 42.0 72.2M19.0 -3.7 22.2 -0.9 24.5 1.2 27.9 4.3 29.4 5.6 30.8 6.9 32.2 8.2 33.7 9.5 39.4 14.6 42.2 17.1 45.2 19.8 51.0 25.0 52.4 26.3 53.8 27.6M40.4 71.0 39.6 71.9 38.7 72.9 37.0 74.8 35.2 76.7 33.5 78.6 29.4 83.2 26.6 86.2 25.2 87.8 24.0 89.0 22.9 90.3 21.5 91.8 19.7 93.8 17.5 96.3 15.8 98.2 14.7 99.4 13.0 101.3 9.5 105.2 6.1 108.9 2.4 112.9 1.3 114.2 -0.4 116.0 -0.6 116.2 -2.1 117.8M40.4 71.0 42.2 69.0 43.9 67.1 45.6 65.2 47.3 63.4M47.3 63.4 47.4 63.6 48.7 64.7 48.8 64.9 49.1 64.9M48.8 64.6 50.5 62.7M52.7 40.4 54.4 38.5 56.1 36.6 57.8 34.7 59.5 32.9 59.5 32.5M58.3 45.5 59.6 46.8 61.1 48.0 62.6 49.4M68.1 57.8 66.4 59.6 64.7 61.5 63.0 63.4M78.4 63.6 76.9 62.2 75.4 60.9M41.7 58.2 40.8 57.4 40.2 56.9 38.9 55.7 38.7 55.6M54.3 55.6 52.4 57.6 50.8 59.5 49.1 61.4 47.3 63.4M48.6 50.5 50.0 51.7 51.5 53.1 52.8 54.3 54.3 55.6M55.9 57.0 57.6 55.1 59.3 53.2M49.0 64.7 50.7 62.8M48.8 64.6 47.5 63.5 47.3 63.4M52.4 57.6 51.0 56.3 49.6 55.1 48.2 53.8 46.8 52.5M61.1 65.5 59.4 67.3 57.7 69.2 56.0 71.1M63.0 63.4 61.2 65.4 61.1 65.5M76.8 48.2 76.6 47.9 75.3 46.8 74.0 45.5 72.5 44.3 71.0 42.8 70.9 42.8 69.6 41.6M69.6 41.9 70.7 42.9 71.0 43.1 72.4 44.4 73.8 45.7 75.2 46.9 76.5 48.1 76.8 48.2M81.7 60.0 81.4 60.2 80.1 61.5 78.6 63.3 78.4 63.6M78.4 63.6 78.7 63.4 80.3 61.7 81.5 60.3 81.7 60.0M41.9 72.4 42.1 72.3 43.8 70.4M50.0 38.0 50.2 38.2 50.3 38.3 51.2 39.0M52.7 40.4 54.3 41.8M74.9 32.8 73.8 34.0 73.2 34.7 73.0 34.9 72.4 35.5 71.5 36.5 70.7 37.4 69.8 38.4 68.0 40.3M64.1 50.8 65.6 52.1 67.0 53.3 68.4 54.6 69.8 55.9M69.8 55.9 71.3 57.2 72.7 58.4 74.1 59.7M63.0 63.4 64.4 64.7 65.8 65.9 67.2 67.2M42.0 72.2 41.9 72.4M42.0 72.2 40.6 71.0 40.4 71.0M49.1 64.9 49.0 64.7 48.8 64.6M29.0 60.7 28.5 60.2 27.6 59.4 26.2 58.1 24.1 56.3 24.0 56.2 23.9 55.9M35.9 53.1 35.4 52.7 35.3 52.5M47.3 63.4 45.8 62.0M31.9 63.3 30.5 62.0 29.0 60.7M40.4 71.0 40.5 71.2 41.9 72.4M47.2 66.6 48.8 64.9 49.0 64.7M51.7 67.3 50.3 66.0 49.1 64.9M61.2 65.4 59.7 64.1M54.0 59.0 52.4 57.6M52.3 60.9 54.0 59.0M54.3 55.6 55.9 57.0M67.2 67.2 68.6 68.5M74.1 59.7 75.4 60.9M73.3 52.0 71.6 53.9 69.8 55.9 68.1 57.8M81.8 59.8 81.7 60.0M59.3 53.2 59.5 53.1 61.0 51.4M75.0 32.6 73.6 31.4 72.2 30.1M68.0 40.3 66.6 39.1 65.2 37.8M61.1 34.1 61.0 33.9 59.5 32.5M59.5 32.5 59.4 32.7 57.6 34.6 56.0 36.5 54.3 38.4 52.5 40.3M52.5 40.3 52.7 40.4M54.3 41.8 54.5 42.0 55.5 42.9 56.9 44.2 58.3 45.5M45.8 62.0 44.5 60.8 43.0 59.4 41.7 58.2M38.7 55.6 37.0 57.5 35.3 59.4 33.6 61.2 32.0 63.0 31.9 63.3M38.7 55.6 37.3 54.3 35.9 53.1M42.1 72.3 42.0 72.2M82.0 59.6 81.8 59.8M75.0 32.6 74.9 32.8M66.1 45.7 67.8 43.9M66.0 45.6 67.7 43.8M67.7 43.8 69.5 41.8 69.6 41.6M67.8 43.9 69.6 41.9 69.6 41.6M64.3 47.5 64.6 47.2 66.0 45.6M64.4 47.6 66.1 45.7M62.6 49.4 62.8 49.5M62.6 49.4 64.3 47.5M62.8 49.5 64.4 47.6M62.8 49.5 64.1 50.8M60.9 51.3 62.6 49.4M59.6 64.2 58.2 63.0 56.8 61.7M59.7 64.1 58.3 62.8 56.9 61.5M56.8 61.7 55.6 60.6 55.4 60.3M50.7 62.8 52.2 61.1 52.3 60.9M50.5 62.7 52.1 61.0 52.3 60.9M43.2 45.7 43.5 45.9 44.3 46.6 45.7 47.9 45.8 48.0M35.1 52.5 35.3 52.5M35.3 52.5 35.2 52.4M53.8 27.6 55.2 28.8 55.5 29.1M56.9 30.8 57.1 30.9 57.3 30.9 57.5 31.1M57.7 30.9 57.6 30.8 57.5 30.6 57.4 30.2M45.8 48.0 46.0 48.1 46.5 48.5 47.1 49.0 47.3 49.2 47.6 49.6 48.0 50.0M48.0 50.0 48.4 50.3 ", "mid": "M85.3 55.9 83.9 54.6 82.4 53.3 81.0 52.0 79.6 50.8 78.2 49.5 76.8 48.2M6.5 -1.4 15.2 6.7 21.0 11.9 26.8 17.1 29.6 19.6 32.5 22.3 38.2 27.4 44.1 32.7 45.5 34.0 46.9 35.3 48.3 36.5 49.1 37.2 49.4 37.4M37.2 40.2 38.6 41.5 40.1 42.8 41.5 44.1 42.4 44.9M69.7 73.1 68.3 71.8 66.8 70.5 65.4 69.2 64.0 67.9 62.6 66.7 61.2 65.4M64.6 78.8 63.1 77.5 61.7 76.3 60.2 75.0 58.8 73.7M71.6 71.1 69.7 73.1 69.6 73.2 68.0 75.0 66.3 76.9 64.6 78.8 62.8 80.8 61.1 82.6 59.5 84.5 57.6 86.5M57.6 86.5 56.1 85.1 54.7 83.8 53.3 82.6 51.9 81.3 50.6 80.1 49.1 78.8 47.6 77.4 46.2 76.2 46.1 76.1 45.2 75.3M41.9 72.4 43.4 73.7 44.7 75.0 44.9 75.2 45.2 75.3M71.5 2.1 64.7 9.8 62.9 11.7 61.2 13.6 59.7 15.3 57.9 17.4 56.1 19.3 56.0 19.5 54.5 21.2 52.8 23.1 51.0 25.0 49.2 27.0 47.5 28.9 45.8 30.8 44.1 32.7 42.9 34.0 42.3 34.6 41.8 35.1 40.6 36.5 39.0 38.3 37.2 40.2 35.4 42.1 33.6 44.1 31.6 46.3 30.2 47.9 26.7 51.7 23.9 54.8 23.8 55.1M59.5 32.5 61.2 30.7 62.9 28.8 64.6 27.0 65.5 26.1 66.4 25.1 66.5 25.0M49.1 78.8 49.4 78.6 51.0 76.9 52.7 75.0 54.3 73.1M56.0 71.1 55.8 71.2 54.2 73.0 52.5 74.9 50.8 76.7 49.3 78.5 49.1 78.8M45.2 75.3 45.1 75.0 44.8 74.8 43.5 73.6 42.1 72.3M56.0 71.1 56.1 71.3 57.4 72.5 58.6 73.6 58.8 73.7M58.8 73.7 58.7 73.5 57.5 72.4 56.2 71.2 56.0 71.1M89.4 28.4 90.0 27.7 90.7 26.9 91.1 26.6 91.4 26.2M78.5 46.2 80.2 44.3 81.9 42.5 83.6 40.5M49.1 78.8 47.3 80.8 45.7 82.6 43.9 84.5 42.2 86.4M80.8 37.9 83.2 35.3 84.4 33.9 85.7 32.5 87.5 30.5 87.7 30.3 88.3 29.6 89.0 28.9 89.4 28.4M80.8 37.9 82.2 39.2 83.6 40.5 85.2 41.9 86.6 43.1 87.9 44.4 89.2 45.6 92.1 48.3M34.6 51.8 33.1 50.5 30.2 47.9M63.5 22.5 62.2 21.2 60.8 20.0 60.6 19.8 59.4 18.7 57.9 17.4M0.3 34.8 3.2 37.4 6.0 40.0 7.8 41.6 11.8 45.1 17.5 50.3 19.0 51.6 20.3 52.8 22.7 55.1 22.9 55.3M58.9 4.5 61.7 7.1 64.7 9.8 67.4 12.2 69.8 14.3 70.4 14.9 75.2 19.2 76.2 20.1M61.1 65.5 62.5 66.8 63.9 68.1 65.3 69.3 66.7 70.6 68.2 71.9 69.6 73.2M92.1 48.3 99.1 40.6 105.9 33.1M82.0 59.6 82.3 59.2 83.5 57.9 85.3 55.9 87.3 53.6 88.7 52.0 90.1 50.4 90.4 50.1 90.5 49.9 92.1 48.3M77.5 35.1 78.7 36.2 80.0 37.3 80.7 37.9 80.8 37.9M74.9 32.8 76.3 34.0 77.5 35.1M35.9 53.1 35.4 53.6 34.2 54.9 32.5 56.8 30.8 58.7 29.0 60.7M54.3 73.1 55.9 71.3 56.0 71.1M79.1 28.2 78.4 29.0 77.9 29.5 76.7 30.8 75.0 32.6M80.8 37.9 80.8 37.8 80.1 37.2 78.9 36.1 77.6 35.0 76.4 33.9M76.4 33.9 75.0 32.6M50.7 94.1 52.4 92.3 54.1 90.4 55.9 88.4 57.6 86.5M29.0 60.7 27.2 62.6 25.5 64.5 23.8 66.4 22.1 68.3M76.2 20.1 77.6 21.3 79.0 22.6 80.4 23.8 81.9 25.1 83.2 26.3 83.4 26.5 84.8 27.8 86.2 29.0M86.2 29.0 87.7 30.3M81.9 25.1 80.1 27.0 79.1 28.2M87.7 30.3 89.2 31.7 90.6 32.9 92.0 34.2 93.4 35.5 99.1 40.6M78.4 63.6 76.7 65.5 74.9 67.4 73.3 69.2 71.6 71.1M85.2 21.4 83.6 23.2 81.9 25.1M16.3 63.2 18.1 61.2 19.2 59.9 19.7 59.4 22.3 56.7 22.4 56.6 22.5 56.5 22.5 56.2M42.5 44.9 42.6 45.0M78.5 46.2 78.3 46.3 76.9 47.9 76.8 48.2 77.1 48.0 78.5 46.4 78.5 46.2 ", "minor": "M49.2 27.0 50.6 28.3 52.1 29.6 53.4 30.8 54.5 31.8M52.9 33.7 51.7 32.7 50.4 31.4 48.9 30.1 47.5 28.9 45.6 27.1 41.7 23.6M45.8 30.8 47.2 32.1 48.6 33.4 50.0 34.6 51.1 35.6M53.8 44.8 53.1 44.2 52.8 43.9 52.6 43.8 51.0 42.3 50.8 42.2M34.8 31.2 40.6 36.5 42.1 37.8 43.5 39.0 44.9 40.3 45.9 41.2M39.0 38.3 40.4 39.6 41.8 40.9 43.2 42.1 44.3 43.1M35.4 42.1 36.9 43.4 38.3 44.8 39.7 46.0 41.0 47.3 42.5 48.6 43.9 49.9 44.0 50.0M33.6 44.1 35.1 45.4 36.5 46.7 38.0 47.9 39.2 49.0M73.3 69.2 71.8 67.9 70.3 66.6 68.9 65.3 67.6 64.1 66.2 62.8 64.7 61.5 63.3 60.2 61.9 58.9 60.4 57.6 59.0 56.4 57.6 55.1 56.0 53.7 54.6 52.3 53.3 51.2 51.8 49.8 50.4 48.6M56.3 50.4 57.8 51.7 59.3 53.2 60.7 54.5 62.2 55.8 63.6 57.1 65.0 58.3 66.4 59.6 67.8 60.9 69.2 62.2 70.6 63.5 72.0 64.7 73.5 66.0 74.9 67.4M44.3 53.8 45.1 54.4M66.3 76.9 64.8 75.6 63.4 74.3 62.0 73.0 60.6 71.8 59.2 70.5 57.7 69.2 56.3 67.9 54.9 66.6 53.4 65.3 52.0 64.1 50.7 62.8M32.8 53.7 34.2 54.9 35.6 56.2 37.0 57.5 37.1 57.6 38.5 58.8M61.1 82.6 59.7 81.3 58.2 80.0M43.8 70.4 45.2 71.7 46.6 72.9 48.0 74.2 49.4 75.5 50.8 76.7 51.0 76.9 52.3 78.1 53.7 79.3 55.1 80.6 56.6 81.8M36.5 63.9 36.0 63.5 35.1 62.6 33.7 61.4 33.6 61.2 32.2 60.0 30.8 58.7 29.4 57.5 28.0 56.2M54.7 83.8 56.6 81.8 58.2 80.0 59.9 78.2 61.7 76.3 63.4 74.3 65.1 72.4 66.7 70.6 66.8 70.5 68.6 68.5M83.9 54.6 82.0 56.6 80.3 58.4 78.7 60.3 76.9 62.2 75.1 64.2 73.5 66.0 71.8 67.9 70.1 69.8 68.3 71.8 68.2 71.9 66.5 73.7 64.8 75.6 63.1 77.5M59.7 81.3 58.0 83.1 56.1 85.1M67.2 67.2 65.4 69.2 65.3 69.3 63.7 71.1 62.0 73.0 60.2 75.0 58.5 76.9 56.8 78.7 55.1 80.6 53.3 82.6M51.9 81.3 53.7 79.3 55.4 77.4 57.1 75.6 58.8 73.7 60.6 71.8 62.3 69.9 63.9 68.1 64.0 67.9 65.8 65.9 67.6 64.1 69.2 62.2 70.9 60.4 72.7 58.4 74.4 56.5 76.1 54.6 77.8 52.8 79.6 50.8M78.2 49.5 76.4 51.5 74.7 53.3 73.1 55.2 71.3 57.2 69.5 59.1 67.8 60.9 66.2 62.8 64.4 64.7 62.6 66.7 62.5 66.8 60.9 68.6 59.2 70.5 57.5 72.4 57.4 72.5 55.7 74.3 54.0 76.2 52.3 78.1 50.5 80.0M47.6 77.4 49.4 75.5 51.1 73.6 52.8 71.7 54.6 69.8 56.3 67.9 58.0 66.0 59.6 64.2M53.8 44.8 52.2 46.6 52.1 46.7 51.8 47.0 50.4 48.6 48.6 50.5 47.8 51.5 46.8 52.5 45.1 54.4 43.4 56.2 41.7 58.2M64.1 50.8 62.4 52.7 60.7 54.5 59.0 56.4 57.3 58.3 55.4 60.3 53.8 62.2 52.0 64.1 50.3 66.0 48.6 67.9 46.9 69.8 45.2 71.7 43.5 73.6 43.4 73.7M55.0 49.2 53.3 51.2 51.5 53.1 49.6 55.1 48.0 57.0 46.2 58.8 44.5 60.8 42.8 62.6 41.1 64.5 39.3 66.4 37.5 68.4M45.8 62.0 47.6 60.0 49.3 58.2 51.0 56.3 52.8 54.3 54.6 52.3 56.3 50.4M73.8 45.7 72.9 46.7 72.1 47.6 71.2 48.5 70.4 49.4 68.7 51.3 67.0 53.3 65.2 55.2 63.6 57.1 61.9 58.9 60.1 60.8 58.3 62.8 58.2 63.0 56.6 64.7 54.9 66.6 53.2 68.5 51.4 70.4 49.7 72.3 48.0 74.2 46.2 76.2M56.9 61.5 58.7 59.5 60.4 57.6 62.2 55.8 63.9 54.0 65.6 52.1 67.3 50.0 69.0 48.2 70.7 46.3 72.4 44.4M111.6 107.5 104.7 115.2M47.2 66.6 48.6 67.9 50.0 69.1 51.4 70.4 52.8 71.7 54.2 73.0 54.3 73.1M38.3 62.0 37.6 61.4 36.8 60.7 35.4 59.5 35.3 59.4 33.9 58.1 32.5 56.8 31.2 55.6 30.1 54.7 29.7 54.4 29.5 54.2 26.7 51.7M37.8 65.0 39.5 63.1 41.3 61.2 43.0 59.4 44.8 57.4 46.5 55.6 48.2 53.8 50.0 51.7 51.8 49.8 53.6 47.8 55.2 46.1 56.9 44.2 58.6 42.3 60.3 40.4 61.9 38.5 63.8 36.5M59.7 81.3 61.3 79.5 63.1 77.5M59.9 78.2 60.2 78.5 61.3 79.5 62.8 80.8 67.2 84.7 68.7 86.0M42.0 55.0 40.2 56.9 38.5 58.8 36.8 60.7 35.1 62.6 33.3 64.6M22.1 68.3 18.4 72.3 15.1 75.9 11.6 79.7 10.3 81.2 8.3 83.5 1.5 90.9 0.0 92.6 -1.3 94.0 -2.7 95.6 -4.0 97.1 -5.4 98.6M55.5 29.1 55.5 29.5 55.5 29.7 55.5 30.3 55.5 30.6 55.4 30.8 55.3 31.0 54.8 31.5 54.7 31.7 54.5 31.8 54.3 32.0 53.7 32.8 52.9 33.6 52.9 33.7 52.5 34.0 52.0 34.6 51.3 35.4 51.1 35.6 50.8 35.9 50.1 36.7 49.8 37.0 49.4 37.4 49.0 37.8 48.6 38.4 47.6 39.4 47.2 39.9 45.9 41.2 45.3 42.0 44.3 43.1 43.0 44.5 42.7 44.8M62.2 21.2 60.4 23.2 60.3 23.3 58.7 25.0 57.0 26.9 56.1 27.8 55.6 28.4 55.2 28.8 53.4 30.8 51.7 32.7 50.0 34.6 48.3 36.5 46.5 38.4 44.9 40.3 43.2 42.1 41.5 44.1 39.7 46.0 38.0 47.9 36.2 49.9M33.1 50.5 34.8 48.7 36.5 46.7 38.3 44.8 40.1 42.8 41.8 40.9 43.5 39.0 45.2 37.2 46.9 35.3 48.6 33.4 50.4 31.4 52.1 29.6 53.8 27.6M109.5 -5.3 102.6 2.3 95.6 10.0 88.7 17.6 85.2 21.4M43.1 45.8 43.2 45.7M44.3 46.6 42.5 48.6 40.8 50.5 39.1 52.4 37.3 54.3 35.6 56.2 33.9 58.1 32.2 60.0 30.5 62.0M58.2 80.0 56.8 78.7 55.4 77.4 54.0 76.2 52.7 75.0 52.5 74.9 51.1 73.6 49.7 72.3 48.3 71.0 46.9 69.8 45.5 68.5 45.4 68.4 43.9 67.1 42.4 65.7 41.1 64.5 40.9 64.3 39.5 63.1 38.3 62.0M99.1 40.6 104.9 45.9M63.6 32.8 64.2 33.3 65.6 34.6 67.0 35.8 68.4 37.1 69.8 38.4 71.3 39.7 72.7 40.9 74.3 42.4 75.7 43.6 77.1 44.9 78.5 46.2M83.6 28.4 82.4 29.6 81.8 30.3 81.2 31.0 80.6 31.7 80.0 32.4M80.5 29.4 80.0 29.9 79.3 30.6 79.2 30.7 78.7 31.3 76.4 33.9M39.2 83.7 32.4 91.3 31.1 92.7 30.1 93.9 29.1 95.1 28.2 96.1 28.0 96.3 26.8 97.6 25.4 99.0 18.7 106.4 11.9 114.1M85.9 52.3 87.3 53.6M80.0 32.4 77.6 35.0 77.5 35.1M39.9 77.5 38.2 79.4 36.5 81.3 29.7 88.8 28.5 90.0 28.3 90.2 28.2 90.2 28.0 90.3 27.0 90.6 26.7 90.7 26.3 90.9 26.2 91.1 25.1 92.4 24.6 92.9 24.5 93.1 24.4 93.3 24.3 93.9 24.2 94.3 24.1 94.5 23.9 95.0 23.7 95.2 22.6 96.4M82.4 32.1 81.2 31.0 80.0 29.9M88.0 27.2 89.4 28.4 90.8 29.8 92.2 31.1 93.7 32.4 95.1 33.6M62.4 35.3 64.2 33.3 65.8 31.5 66.7 30.6 67.5 29.6 68.3 28.7M47.1 50.9 47.8 51.5M85.9 52.3 85.6 52.6 83.9 54.6M84.4 33.9 83.7 33.3 82.4 32.1M85.0 31.9 83.7 33.3 82.4 34.6M71.1 25.7 71.8 26.3 72.5 27.0 73.2 27.6 73.9 28.2M82.4 34.6 80.1 37.2 80.0 37.3M39.9 77.5 41.3 78.7 42.7 79.9M22.5 58.4 23.0 58.9 24.3 60.1 25.8 61.4 27.2 62.6M38.9 69.6 37.2 71.6 35.5 73.5 33.9 75.2M66.6 39.1 68.4 37.1 70.0 35.2 70.9 34.2M73.9 28.2 75.3 29.5 76.7 30.8M37.5 68.4 35.8 70.3 34.2 72.0 34.1 72.1M81.8 45.7 83.4 43.9 85.2 41.9M85.7 32.5 85.0 31.9 83.7 30.8M84.8 27.8 86.6 25.9 88.2 24.1 91.7 20.3M43.4 73.7 41.6 75.6 40.8 76.5 39.9 77.5M83.4 26.5 85.1 24.6 86.8 22.8M25.5 64.5 24.1 63.2 22.7 62.0 21.2 60.8 19.7 59.4M65.2 35.0 65.6 34.6 66.5 33.5 67.1 33.2 67.4 32.9M44.3 78.1 43.0 76.8 41.6 75.6M86.2 29.0 88.0 27.2 88.8 26.3 89.7 25.3M74.2 25.1 75.9 23.2 77.6 21.3M42.7 79.9 44.2 81.2 45.7 82.6 47.1 83.9 48.4 85.2 49.8 86.5 51.2 87.7 52.6 89.0 54.1 90.4 57.1 93.1 59.8 95.4M46.7 41.8 47.8 42.8 49.1 44.1 49.3 44.2M72.8 23.8 74.5 21.9 76.2 20.1M58.1 31.3 58.8 30.6 59.8 29.4 61.5 27.5 63.2 25.7 64.9 23.8 65.0 23.7M61.2 30.7 60.6 30.2 59.8 29.4 58.8 28.5 58.4 28.2M41.9 72.4 40.2 74.3 39.4 75.2 38.5 76.2 36.8 78.1M41.6 75.6 40.2 74.3 38.7 72.9 37.2 71.6 35.8 70.3M69.6 41.6 71.3 39.7 74.0 36.8 74.4 36.3M68.3 28.7 69.0 29.3 69.7 30.0 70.4 30.6 71.2 31.2 71.4 31.4 73.8 34.0 76.3 36.4 77.3 37.4 77.6 37.7M30.1 54.7 32.8 53.7 32.9 53.6 33.1 53.6 33.8 53.3 34.4 53.0 34.9 52.7M34.1 72.1 35.5 73.5 37.0 74.8 38.5 76.2 39.9 77.5M79.6 50.8 83.1 46.9 84.7 45.1 86.6 43.1 88.3 41.2 90.0 39.3 91.6 37.5 93.2 35.7M69.5 33.0 68.6 34.0 67.0 35.8 65.2 37.8M79.0 39.9 80.5 41.2 81.9 42.5 83.4 43.9 84.7 45.1 85.0 45.3 86.2 46.3 87.5 47.5 90.4 50.1M72.8 23.8 73.5 24.4 74.2 25.1 74.9 25.7 75.6 26.4 77.0 27.7 78.4 29.0M52.8 23.1 54.2 24.3 55.6 25.6 57.0 26.9 58.2 28.0 58.4 28.2M82.1 22.0 82.3 22.0 83.6 23.2 85.1 24.6 86.6 25.9 88.0 27.2M29.7 54.4 28.0 56.2 26.2 58.1 24.3 60.1 22.7 62.0 21.0 63.9 19.3 65.8 15.8 69.5M78.7 36.2 78.9 36.1 81.2 33.5 82.4 32.1 83.7 30.8M69.7 30.0 70.6 29.0 70.8 28.8 72.5 27.0 74.2 25.1M44.7 75.0 43.0 76.8 41.3 78.7 39.6 80.6 37.9 82.5M44.3 78.1 45.8 79.4 47.3 80.8 48.8 82.1 50.1 83.3 51.5 84.6 52.9 85.8 54.3 87.1 55.9 88.4 58.8 91.2 61.0 93.1M68.3 28.7 69.2 27.7 69.4 27.6 71.1 25.7 71.3 25.4 71.8 24.9 72.8 23.8M46.1 76.1 44.3 78.1 42.7 79.9 40.9 81.8 39.2 83.7M75.2 46.9 75.3 46.8 77.1 44.9 78.8 43.0 80.5 41.2 82.2 39.2M74.5 21.9 75.9 23.2 77.3 24.5 78.7 25.7 80.1 27.0M83.2 35.3 82.4 34.6 81.2 33.5 80.0 32.4 78.7 31.3M85.2 21.4 86.8 22.8 88.2 24.1 89.0 24.8 89.7 25.3 91.1 26.6M47.6 77.4 45.8 79.4 44.2 81.2 42.4 83.1 40.6 85.1M80.8 37.9 79.5 39.4 79.0 39.9 78.5 40.4 77.4 41.8 75.7 43.6 74.0 45.5 73.8 45.7M20.7 67.0 22.4 65.2 24.1 63.2 25.8 61.4 27.6 59.4 29.4 57.5 31.2 55.6 32.8 53.7M78.5 40.4 77.0 39.2 75.3 37.9 74.0 36.8 72.4 35.5 70.9 34.2 69.5 33.0 68.1 31.8 66.7 30.6 66.0 30.0M61.7 34.6 62.3 33.9 62.6 33.8 62.9 33.6 63.0 33.2 63.1 33.1 63.4 32.8 63.6 32.8M62.9 28.8 61.5 27.5 60.5 26.6 60.1 26.3 59.9 26.0 58.7 25.0 57.4 23.7 55.9 22.5M50.7 94.1 49.2 92.8 47.8 91.5 46.4 90.2 45.0 89.0 43.7 87.8 42.2 86.4 40.6 85.1 39.2 83.7 37.9 82.5 36.5 81.3 33.5 78.6 30.6 76.0 27.8 73.5M83.1 46.9 81.8 45.7 80.2 44.3 78.8 43.0 77.4 41.8 76.0 40.5 74.3 39.0M57.9 29.6 58.8 28.5 59.1 28.1 59.3 28.0 59.6 27.6 59.9 27.3 60.5 26.6 60.8 26.3 61.2 25.7 61.2 25.5 61.0 25.3M77.5 35.1 76.5 36.2 76.3 36.4 76.1 36.7 75.9 37.0 75.5 37.5 75.3 37.9 74.3 39.0 72.7 40.9 71.0 42.8 71.0 43.1M72.2 30.1 73.9 28.2 75.6 26.4 77.3 24.5 79.0 22.6M73.5 31.5 73.6 31.4 75.3 29.5 77.0 27.7 78.7 25.7 80.4 23.8 82.0 22.1 82.1 22.0M83.7 30.8 82.4 29.6 81.2 28.5M35.2 76.7 36.8 78.1 38.2 79.4 39.6 80.6 40.9 81.8 42.4 83.1 43.9 84.5 45.4 85.8 46.7 87.1 48.1 88.3 49.6 89.6 51.0 90.9 52.4 92.3 55.3 95.0 58.0 97.4M72.4 44.4 72.5 44.3 74.3 42.4 76.0 40.5 76.9 39.5 77.0 39.2M51.9 81.3 50.1 83.3M28.2 -7.6 27.3 -6.6 26.7 -6.0 22.2 -0.9 15.2 6.7 8.4 14.2 1.4 21.8M14.8 116.8 11.9 114.1 6.1 108.9 4.7 107.5 3.3 106.3 1.8 104.9 0.8 104.0 0.3 103.6 0.0 103.3 -0.2 103.1 -2.8 100.9 -5.4 98.6 -11.2 93.5M71.5 2.1 77.3 7.3 82.1 11.7 83.0 12.4 88.7 17.6 91.7 20.3 92.5 21.0 94.5 22.8 100.2 28.0 105.9 33.1 111.7 38.4M107.1 89.5 101.3 84.3 99.8 83.0 97.2 80.6 95.6 79.1 89.9 74.0 84.2 68.9 78.4 63.6M104.7 115.2 98.8 109.8 93.1 104.7 87.4 99.5 81.8 94.4 79.9 92.7 76.1 89.2 70.4 84.1 69.0 82.8 64.6 78.8M-9.6 114.9 -8.7 113.9 -8.5 113.7 -7.9 112.9 -7.4 112.2 -6.2 110.8 -3.3 107.7 0.3 103.6 3.7 99.8 7.2 96.1 8.9 94.2 11.8 91.0 14.0 88.6 17.4 85.0 18.5 83.8 20.9 81.1 24.8 76.8 27.8 73.5 34.7 65.9M27.9 4.3 28.2 3.9 29.7 2.3 31.4 0.4 32.5 -0.8 33.1 -1.4 33.3 -1.7 34.0 -2.5 34.8 -3.4M-9.0 68.0 -2.4 60.7M56.0 19.5 57.4 20.8 58.9 22.1 60.3 23.3 60.9 23.9 60.9 24.0 60.9 24.3 60.9 24.4 60.9 24.6 61.2 24.9M34.2 65.4 32.4 67.3 30.7 69.3 29.0 71.1 27.3 72.9 22.3 78.4 20.4 80.6 13.4 88.1 6.6 95.6 5.2 97.2 3.8 98.7 2.4 100.2 1.1 101.7 -0.2 103.1 -10.3 114.2M20.3 52.8 17.0 56.3 16.9 56.4 16.9 57.0M8.9 94.2 14.7 99.4M91.9 117.3 98.8 109.8 105.8 102.2M59.4 18.7 57.6 20.6 57.4 20.8 55.9 22.5 54.2 24.3 52.4 26.3 50.6 28.3 48.9 30.1 47.2 32.1 45.5 34.0 43.8 35.9 42.1 37.8 40.4 39.6 38.6 41.5 36.9 43.4 35.1 45.4M24.7 84.5 22.4 87.0M11.8 91.0 17.5 96.3M31.2 104.2 33.6 101.5 34.6 100.4 34.8 100.3 38.2 96.5 41.6 92.7 45.0 89.0 46.7 87.1 48.4 85.2 50.1 83.3M23.7 83.6 30.6 76.0M-10.0 80.6 1.5 90.9 4.1 93.3 6.6 95.6 6.8 95.8 7.2 96.1 8.6 97.4 10.0 98.7 11.5 100.0 13.0 101.3 18.7 106.4 30.3 116.7M64.6 20.1 65.2 20.7M23.0 83.0 20.8 85.5 20.5 85.5M14.0 54.2 15.4 55.5M-9.0 68.0 -3.2 73.1 -0.3 75.8 2.5 78.3 5.5 81.0 8.3 83.5 13.4 88.1 13.7 88.3 14.0 88.6 15.5 90.0 17.8 92.1 19.7 93.8 21.1 95.1 22.6 96.4 25.4 99.0 28.3 101.4 29.8 102.9 31.2 104.2 37.0 109.2 38.6 110.6 40.0 111.9 41.4 113.2 43.0 114.6M-7.7 55.2 -5.5 57.2 -2.6 59.8 -1.8 60.5 9.4 70.8 10.3 71.6 15.1 75.9 16.2 76.9 16.8 77.4 17.0 77.5 20.4 80.6 20.6 80.8 20.9 81.1 23.0 83.0 23.7 83.6 24.7 84.5 26.6 86.2 29.7 88.8 32.4 91.3 35.3 93.9 36.7 95.2 38.2 96.5 39.6 97.8 41.0 99.1 42.4 100.4 43.9 101.7 49.8 107.0 55.4 112.1 61.1 117.3M3.3 106.3 6.7 102.5 10.0 98.7M1.8 104.9 5.2 101.2 8.6 97.4M19.0 51.6 15.4 55.5 14.2 56.9 14.1 57.2 14.2 57.5M69.8 14.3 68.0 16.4 65.1 19.5 64.6 20.0M25.4 -7.1 26.7 -6.0 29.6 -3.4 31.7 -1.5 32.5 -0.8M98.0 53.5 100.6 50.7 104.9 45.9 111.7 38.4M37.0 2.8 35.7 4.2 34.0 6.2 32.2 8.2M37.0 5.6 37.0 5.7 37.0 5.8 35.5 7.4 33.7 9.5M34.0 -2.5 31.1 -5.1 29.8 -6.2 28.2 -7.6M4.7 107.5 8.1 103.8 11.5 100.0M35.6 1.6 34.3 3.0 32.6 4.9 30.8 6.9M102.6 2.3 108.4 7.5M95.6 10.0 101.4 15.2 107.1 20.3M86.1 112.1 93.1 104.7 100.2 97.0 107.1 89.5 108.7 87.6M34.2 0.3 32.9 1.7 31.2 3.6 29.4 5.6M-7.7 55.2 -0.8 47.7 0.8 45.7 2.6 43.8 4.1 42.1 6.0 40.0 8.5 37.3 10.4 35.1 12.9 32.3 19.9 24.6 26.8 17.1M26.2 -0.8 29.7 2.3 31.2 3.6 32.6 4.9 34.0 6.2 35.5 7.4M3.7 99.8 5.2 101.2 6.7 102.5 8.1 103.8 9.5 105.2M26.1 40.8 24.4 42.7 21.2 46.2 17.5 50.3 14.0 54.2 10.6 57.9M30.3 116.7 37.0 109.2 39.9 106.0 40.1 105.8 43.9 101.7 47.3 97.9 50.7 94.1M27.9 -2.5 28.0 -2.5 31.4 0.4 32.9 1.7 34.3 3.0 35.7 4.2 36.9 5.3 37.0 5.4 37.0 5.6M28.1 38.7 31.4 35.0 34.8 31.2 38.2 27.4 41.7 23.6 43.3 21.8 45.2 19.8 48.6 15.9 50.2 14.1 52.1 12.1 53.8 10.2 55.4 8.4 57.1 6.5 58.9 4.5M57.6 86.5 62.0 90.4 63.5 91.8 64.7 92.8 64.8 92.9 66.4 94.4 69.2 96.9 71.0 98.5 72.8 100.1 73.0 100.3 74.9 102.1 80.5 107.1 86.1 112.1 91.9 117.3M2.5 78.3 4.4 76.3 4.6 76.0 6.2 74.3 9.4 70.8 16.3 63.2M37.2 40.2 31.4 35.0 25.7 29.8 24.2 28.5 19.9 24.6 14.2 19.5 8.4 14.2M78.5 -5.4 83.5 -1.0 84.1 -0.4M56.6 99.4 59.4 102.1 60.7 103.2 62.2 104.5 68.0 109.7 73.6 114.8M73.6 114.8 80.5 107.1 87.4 99.5 91.0 95.5 94.5 91.8 97.7 88.3 99.5 86.2 101.3 84.3M43.0 114.6 46.1 111.1 49.8 107.0 56.6 99.4 58.3 97.6 60.0 95.6 61.7 93.8 63.5 91.8 66.9 87.9 68.7 86.0 70.4 84.1 73.9 80.2 75.7 78.3 77.4 76.4 79.1 74.5 84.2 68.9 87.6 65.1 87.7 65.0 91.1 61.1 93.8 58.1 94.6 57.4 94.8 57.3 95.0 57.4 95.9 58.2M68.0 109.7 74.9 102.1 78.4 98.2 81.8 94.4 88.8 86.7 92.0 83.2 93.8 81.2 95.6 79.1 96.4 78.2 97.8 76.7 99.0 75.4 100.2 74.0 101.6 72.5 102.6 71.4 107.4 66.1 107.7 65.7 109.4 63.8M4.9 52.8 11.8 45.1 14.2 42.5 18.6 37.5 22.1 33.6 23.8 31.8 25.7 29.8 32.5 22.3 37.6 16.7 39.4 14.6 40.7 13.2 42.8 10.9 44.5 9.0 46.3 7.0M89.9 74.0 85.0 79.4 83.1 81.5 76.1 89.2 69.2 96.9 67.3 98.9 65.7 100.7 65.0 101.5 63.9 102.6 62.2 104.5 60.8 106.1 58.8 108.3 55.4 112.1M-6.6 42.4 -0.8 47.7 4.9 52.8 10.6 57.9 10.8 58.2 16.3 63.2M85.3 55.9 91.1 61.1 93.3 63.1 96.8 66.2 102.6 71.4 104.1 72.8 105.4 74.0M57.6 34.6 57.8 34.7 59.3 36.2 59.6 36.4 60.6 37.3 61.9 38.5 63.4 39.9 64.8 41.1 66.2 42.4 67.7 43.8M48.6 15.9 54.5 21.2 55.9 22.5M50.6 80.1 48.8 82.1 47.1 83.9 45.4 85.8 43.7 87.8M29.9 65.5 31.9 63.3M42.7 55.5 44.3 53.8M53.1 44.2 51.5 45.9 51.5 46.0 51.5 46.2 52.1 46.7M74.9 25.7 73.2 27.6 71.5 29.5 71.4 29.6 70.4 30.6M69.0 29.3 69.9 28.3 70.1 28.2 71.8 26.3 73.5 24.4M45.1 54.4 46.5 55.6 48.0 57.0 49.3 58.2 50.8 59.5 52.3 60.9 53.8 62.2 55.1 63.4 56.6 64.7 58.0 66.0 59.4 67.3 60.9 68.6 62.3 69.9 63.7 71.1 65.1 72.4 66.5 73.7 68.0 75.0M57.9 17.4 54.9 14.7 52.1 12.1 46.3 7.0 34.8 -3.4M92.1 48.3 95.1 50.9 96.4 52.1 98.0 53.5 103.7 58.6 109.4 63.8M77.9 29.5 79.2 30.7M76.2 20.1 83.0 12.4M65.0 30.8 65.8 31.5 67.2 32.8 67.4 32.9 68.6 34.0 70.0 35.2 71.4 36.4 71.5 36.5M16.7 57.0 16.9 57.4 16.9 57.5 19.2 59.9M15.8 98.2 15.4 97.9 15.2 97.7 13.3 95.9M24.0 89.0 26.3 90.9M26.7 90.7 27.6 91.6 28.8 92.7 30.1 93.9M28.0 90.3 25.2 87.8M28.3 90.2 31.1 92.7M32.4 67.3 31.2 66.3M40.8 76.5 39.4 75.2M41.8 35.1 41.0 34.4 40.1 33.6M71.2 48.5 72.7 49.8 74.1 51.1M72.9 46.7 74.3 47.9M65.5 26.1 66.1 26.6M68.0 26.3 67.9 26.5 67.2 27.2M79.1 28.2 80.5 29.4M83.5 -1.0 86.4 -4.1M86.4 -4.1 87.0 -3.5M57.9 29.6 57.7 30.0 57.6 30.3 57.7 30.5 57.8 30.6 58.0 30.6 58.8 30.6M25.1 92.4 22.9 90.3M53.3 82.6 51.5 84.6 49.8 86.5 48.1 88.3 46.4 90.2M54.7 83.8 52.9 85.8 51.2 87.7 49.6 89.6 47.8 91.5M56.1 85.1 54.3 87.1 52.6 89.0 51.0 90.9 49.2 92.8M68.6 104.6 72.8 100.1M71.0 98.5 66.7 103.1M73.0 100.3 76.4 96.5 79.9 92.7M69.0 82.8 67.2 84.7 65.5 86.6 62.0 90.4M66.9 87.9 65.5 86.6 61.1 82.6M75.7 78.3 77.6 79.9 78.5 80.7 78.8 81.0 79.1 81.0 79.4 81.0 79.6 81.1M54.3 41.8 56.0 39.9 57.7 38.0 59.3 36.2 61.1 34.1M19.0 62.2 19.5 62.7 21.0 63.9 22.4 65.2 23.8 66.4M23.8 69.8 20.2 73.9 19.0 75.4 17.0 77.5M19.0 75.4 22.3 78.4M-7.5 14.0 6.5 -1.4M71.5 2.1 78.5 -5.4M91.4 26.2 94.5 22.8 101.4 15.2 108.4 7.5M-7.9 13.8 -7.5 14.0M43.3 21.8 40.4 19.2 37.6 16.7M42.2 17.1 40.4 19.2 39.0 20.9M40.7 13.2 37.9 10.6M40.1 8.5 42.8 10.9M-3.3 107.7 2.4 112.9M23.9 95.0 24.0 95.2 25.4 96.3 26.8 97.6 27.6 98.4 29.6 100.1 31.0 101.4 31.0 101.5M28.8 92.7 26.8 94.8 25.4 96.3M28.2 96.1 26.8 94.8 26.3 94.3 25.7 93.8 25.5 93.8 25.2 93.7 24.5 93.1M38.5 58.8 38.9 59.2M56.6 81.8 58.0 83.1 59.5 84.5M57.2 41.0 58.6 42.3 60.0 43.6 61.4 44.8 62.8 46.1 64.3 47.5M47.6 39.4 46.5 38.4 45.2 37.2 43.8 35.9 42.3 34.6M39.2 49.0 39.5 49.4 40.8 50.5 42.2 51.8 42.3 51.9M69.5 33.0 70.3 32.2 71.2 31.2 72.1 30.2 72.2 30.1M34.8 48.7 36.2 49.9 37.0 50.6M73.3 52.0 71.8 50.7 70.4 49.4 69.0 48.2 67.6 47.0 66.1 45.7M61.2 13.6 58.3 11.0 55.4 8.4M61.7 7.1 60.0 9.0 58.3 11.0 56.7 12.7 54.9 14.7M57.1 6.5 60.0 9.0 62.9 11.7M45.6 27.1 47.0 25.6M42.9 34.0 40.8 32.1M26.2 26.3 24.2 28.5 22.4 30.5 20.8 32.2 20.8 32.4M22.4 30.5 23.8 31.8M31.6 46.3 28.9 43.9 28.7 43.6 28.7 43.4 28.7 43.2 28.6 43.0 28.5 42.9 26.1 40.8 22.8 37.7M10.4 35.1 12.0 36.5 13.9 38.1 13.9 38.3M8.5 37.3 10.0 38.7 12.1 40.5 14.2 42.5M12.0 36.5 10.0 38.7M23.3 51.5 26.9 47.7 27.0 47.5M22.8 47.7 21.2 46.2M-1.5 36.9 1.3 39.4 4.1 42.1M1.3 39.4 3.2 37.4M0.8 45.7 -4.9 40.5M14.5 68.3 17.8 64.5 19.5 62.7 21.2 60.8 23.0 58.9M18.4 72.3 20.2 73.9 21.8 75.4M15.5 90.0 16.7 88.6 18.8 86.2M-2.8 100.9 -1.4 99.4 -0.1 98.0 1.3 96.4 2.6 94.9 4.1 93.3M5.2 97.2 2.6 94.9 0.0 92.6M-1.3 94.0 1.3 96.4 3.8 98.7M-2.7 95.6 -0.1 98.0 2.4 100.2M-4.0 97.1 -1.4 99.4 1.1 101.7M24.2 94.3 23.2 93.4 23.0 93.2 22.2 92.5 21.5 91.8M23.0 93.2 21.1 95.1M35.3 93.9 33.5 95.9 31.9 97.6M29.1 95.1 31.9 97.6 32.4 98.1 33.3 99.0 34.8 100.3M33.3 99.0 35.0 97.2 36.7 95.2M33.5 95.9 35.0 97.2M66.4 94.4 64.5 96.4 62.9 98.2 61.1 100.2 59.4 102.1 58.0 103.6 56.0 105.8M63.9 102.6 61.7 100.7 61.1 100.2M61.7 93.8 64.5 96.4 67.3 98.9M62.9 98.2 65.7 100.7M53.5 97.0 55.3 95.0 57.1 93.1 58.8 91.2M78.4 98.2 76.4 96.5 75.4 95.7M91.7 89.4 88.4 93.0M93.8 81.2 95.4 82.6 96.3 83.4M92.0 83.2 93.6 84.6 96.1 86.9 97.7 88.3M96.1 86.9 98.0 84.9 99.8 83.0M97.2 80.6 95.4 82.6 93.6 84.6M96.0 84.0 96.6 84.5 96.7 84.5 96.8 84.5 97.2 84.2 97.4 83.9 97.5 83.7 97.4 83.6 96.9 83.1 96.7 83.1 96.6 83.1 96.3 83.4 96.0 83.7 96.0 83.9 96.0 84.0M100.1 81.3 100.3 81.2 101.5 80.0 102.7 78.7 103.9 77.4 105.2 75.9 105.2 75.8M102.7 78.7 99.0 75.4M97.8 76.7 101.5 80.0M100.2 74.0 103.9 77.4M110.1 68.8 110.0 68.9 105.4 74.0M108.9 67.4 104.1 72.8M85.6 52.6 84.9 52.0 84.3 51.6M84.9 52.0 83.9 53.1M80.6 29.3 81.8 30.3M79.3 30.6 80.6 31.7M91.4 26.2 92.3 27.0 92.9 27.5 94.3 28.8 95.8 30.1 97.0 31.2 97.1 31.4M94.3 28.8 93.6 29.5 92.9 30.3 92.2 31.1 91.2 32.2 90.6 32.9M92.9 27.5 92.2 28.2 91.5 29.1 90.8 29.8 90.5 30.2 89.8 30.9 89.2 31.7M95.8 30.1 95.1 30.8 94.4 31.6 93.7 32.4 93.3 32.8 92.7 33.5 92.0 34.2M90.7 26.9 92.2 28.2 93.6 29.5 95.1 30.8 96.5 32.1M90.0 27.7 91.5 29.1 92.9 30.3 94.4 31.6 95.8 32.9M88.3 29.6 89.8 30.9 90.9 31.9 91.2 32.2 92.7 33.5 94.1 34.7M89.0 28.9 90.5 30.2M93.3 32.8 94.7 34.0M79.1 74.5 81.6 76.7M101.2 84.2 102.2 83.2M108.7 87.6 107.1 86.3M28.0 96.3 30.7 98.8 33.6 101.5M97.6 48.2 97.8 48.2 98.8 49.2 100.6 50.7M107.1 20.3 100.2 28.0M33.8 75.3 33.7 75.2 32.8 74.3M27.9 -2.5 27.8 -2.5 26.2 -0.8 24.5 1.2M61.2 24.9 60.5 25.5 59.9 26.0 59.6 26.3 59.3 26.7 58.7 27.3 58.2 28.0 57.4 28.9M29.6 -3.4 30.3 -4.2 31.1 -5.1M29.1 -5.3 29.4 -5.0 30.3 -4.2 33.3 -1.7M67.2 32.8 67.6 32.3 68.1 31.8M64.0 22.7 63.8 22.8 63.5 23.2 62.9 24.0 62.4 24.5 62.0 24.2M87.5 47.5 89.2 45.6M18.1 61.2 16.9 60.1 15.6 58.9M25.0 70.9 26.7 69.1 28.3 67.3M26.7 69.1 29.0 71.1M-11.2 93.5 -10.9 93.0 -8.0 89.9 -8.0 89.7M28.4 67.3 30.7 69.3M73.9 80.2 74.7 81.0 75.0 81.2 75.2 81.4 75.2 81.5 75.2 81.8M78.8 82.0 79.6 81.1 80.8 79.8 81.0 79.6M96.8 66.2 100.1 62.5 100.3 62.3 100.4 62.3 101.4 63.0M37.8 65.0 39.3 66.4 40.7 67.7 42.2 69.0 43.7 70.3 43.8 70.4M36.0 67.0 37.8 65.0M36.5 63.9 37.8 65.0M51.2 39.0 49.5 40.9 47.8 42.8 46.1 44.6 44.3 46.6M58.0 31.5 56.3 33.4 54.6 35.2 52.9 37.1M52.6 43.8 54.3 41.8M71.0 43.1 69.2 45.1 67.6 47.0 65.9 48.8 64.1 50.8M81.0 52.0 79.2 54.0 77.5 55.9 75.8 57.7 74.1 59.7M74.1 59.7 72.3 61.6 70.6 63.5 68.9 65.3 67.2 67.2M39.5 49.4 38.1 50.6 37.7 51.1 37.3 51.5 35.9 53.1M38.9 69.6 40.7 67.7 42.4 65.7 44.2 63.8 45.8 62.0M58.0 48.6 59.6 46.8 61.4 44.8 63.1 43.0 64.8 41.1 66.6 39.1M40.0 60.1 41.3 61.2 42.8 62.6 44.2 63.8 45.6 65.2 47.1 66.5 47.2 66.6M54.3 73.1 55.7 74.3 57.1 75.6 58.5 76.9 59.9 78.2M44.7 75.0 44.8 74.8 46.6 72.9 48.3 71.0 50.0 69.1 51.7 67.3M51.7 67.3 53.4 65.3 55.1 63.4 56.8 61.7M75.4 60.9 77.2 59.0 78.9 57.1 80.6 55.3 82.4 53.3M68.6 68.5 70.3 66.6 72.0 64.7 73.7 62.9 75.4 60.9M81.8 59.8 80.3 58.4 78.9 57.1 77.5 55.9 76.1 54.6 74.7 53.3 73.3 52.0M76.7 65.5 75.1 64.2 73.7 62.9 72.3 61.6 70.9 60.4 69.5 59.1 68.1 57.8M68.1 57.8 66.6 56.5 65.2 55.2 63.9 54.0 62.4 52.7 61.0 51.4M83.2 26.3 83.1 26.5 81.2 28.5 80.6 29.3 80.5 29.4M76.4 33.9 76.3 34.0M65.2 37.8 63.4 39.9 61.7 41.7 60.0 43.6 58.3 45.5M58.3 45.5 56.7 47.5 55.0 49.2M52.2 46.6 53.6 47.8 55.0 49.2M56.3 50.4 57.2 49.5 57.5 49.1 58.0 48.6M55.0 49.2 56.3 50.4M61.0 51.4 60.9 51.3M62.4 35.3 60.6 37.3 58.9 39.2 57.2 41.0 55.5 42.9 53.8 44.8M58.0 48.6 56.7 47.5 55.2 46.1 53.8 44.8M41.7 58.2 40.0 60.1 38.3 62.0 36.5 63.9 34.7 65.9M75.5 37.5 74.4 36.3 73.0 34.9M66.1 45.7 66.0 45.6M66.0 45.6 64.5 44.2 63.1 43.0 61.7 41.7 60.3 40.4 58.9 39.2M67.7 43.8 67.8 43.9M67.8 43.9 69.2 45.1 70.7 46.3 72.1 47.6 73.5 48.9 75.0 50.2 76.4 51.5 77.8 52.8 79.2 54.0 80.6 55.3 82.0 56.6 83.5 57.9M64.3 47.5 64.4 47.6M64.4 47.6 65.5 48.5 65.9 48.8 67.3 50.0 68.7 51.3 70.2 52.5 71.6 53.9 73.1 55.2 74.4 56.5 75.8 57.7 77.2 59.0 78.7 60.3 80.1 61.5 80.3 61.7M60.9 51.3 59.4 49.9 58.5 49.1 58.0 48.6M59.6 64.2 59.7 64.1M59.7 64.1 61.5 62.1 63.3 60.2 65.0 58.3 66.6 56.5 68.4 54.6 70.2 52.5 71.8 50.7 72.7 49.8 73.5 48.9 74.3 47.9 75.2 46.9M56.8 61.7 56.9 61.5M50.7 62.8 50.5 62.7M50.5 62.7 49.1 61.4 47.6 60.0 46.2 58.8 44.8 57.4 43.4 56.2 42.7 55.5 42.5 55.4 42.0 55.0 40.7 53.8 40.6 53.7 40.5 53.6 39.1 52.4 37.7 51.1M94.5 37.2 93.0 38.8 92.2 39.7 91.4 40.6 90.5 41.6 89.7 42.5 87.9 44.4 86.2 46.3M97.1 31.4 96.5 32.1 95.8 32.9 95.1 33.6 94.7 34.0 94.1 34.7 93.4 35.5M89.0 24.8 92.5 21.0M95.1 50.9 97.5 48.3 97.6 48.2M53.8 10.2 56.7 12.7 59.7 15.3M67.4 12.2 60.6 19.8M20.8 32.4 22.1 33.6M-7.5 14.0 -5.7 15.4 1.4 21.8 7.3 27.2 12.9 32.3 18.6 37.5 24.4 42.7 30.2 47.9M13.9 38.4 12.1 40.5M21.2 49.8 23.1 51.5 23.3 51.5M24.8 45.7 24.6 45.8 22.8 47.7 21.2 49.6 21.1 49.8M27.0 47.5 25.0 45.7 24.9 45.7M16.3 63.2 17.8 64.5 19.3 65.8 20.7 67.0 22.1 68.3 23.8 69.8 25.0 70.9 27.3 72.9M20.5 85.5 18.5 83.8M17.8 92.1 19.0 90.7 21.1 88.3M19.0 90.7 17.8 89.7 16.7 88.6M21.1 88.2 18.8 86.2 17.4 85.0M25.7 93.8 25.9 93.5 26.6 92.6 27.1 92.1 27.6 91.6M41.6 92.7 43.0 94.0 44.4 95.3 45.8 96.6 47.3 97.9M44.1 92.9 43.0 94.0 39.6 97.8 38.1 99.4 36.0 101.7M34.6 100.4 36.0 101.7 37.4 103.0 38.1 103.6M39.5 100.7 39.4 100.9 37.4 103.0M38.1 99.4 39.4 100.5 39.5 100.7M41.0 99.1 44.4 95.3 45.4 94.2M46.8 95.5 45.8 96.6 42.4 100.4M40.1 105.8 41.7 107.2 43.1 108.5 44.5 109.7 46.1 111.1M42.8 105.9 41.7 107.2 38.6 110.6M44.2 107.2 43.1 108.5 40.0 111.9M45.5 108.6 44.5 109.7 41.4 113.2M56.0 105.8 57.3 107.0 58.8 108.3M57.3 107.0 59.3 104.7 60.7 103.2M58.0 103.6 59.3 104.7 60.8 106.1M88.4 93.1 88.4 93.2 91.0 95.5M96.4 78.2 99.9 81.3 100.1 81.3M105.2 75.8 105.2 75.7 101.6 72.5M107.4 66.1 108.9 67.4 110.0 68.4 110.1 68.5 110.1 68.8M-8.0 89.7 -8.0 89.6 -10.0 87.8 -10.9 87.1M0.6 69.2 3.3 71.7 5.7 73.9 6.2 74.3M-1.3 71.1 1.5 73.7 4.4 76.3M3.3 71.7 1.5 73.7 0.6 74.7 -0.3 75.8M-3.2 73.1 -1.3 71.1 0.4 69.3 0.6 69.2M4.6 76.0 7.6 78.7 10.3 81.2M9.5 76.5 7.6 78.7 5.5 81.0M-6.6 42.4 -4.9 40.5 -3.8 39.3 -1.5 36.9 0.3 34.8 7.3 27.2 14.2 19.5 21.0 11.9 27.9 4.3M77.0 39.2 77.4 38.3 77.6 37.8 77.6 37.7 77.6 37.6 77.8 37.3 78.7 36.2M60.0 95.6 61.4 96.8M65.0 101.5 65.4 101.9 66.7 103.1 68.4 104.6 68.6 104.6M31.0 101.5 31.0 101.7 29.8 102.9M28.3 101.4 29.6 100.1 30.7 98.8 31.9 97.6M29.8 -6.2 29.1 -5.5 29.1 -5.3M11.6 79.7 13.4 81.3M90.0 39.3 91.4 40.6M91.6 37.5 93.0 38.8 94.3 40.0M92.2 39.7 93.5 40.8M90.5 41.6 91.8 42.8M88.3 41.2 89.7 42.5 90.9 43.6M88.7 52.0 94.0 56.7M90.1 50.4 95.5 55.3M96.4 52.1 98.8 49.2M93.3 63.1 89.8 67.1 89.4 67.6M87.6 65.1 89.8 67.1M97.2 84.2 98.0 84.9 99.5 86.2M50.4 48.6 49.3 47.7 49.2 47.5 48.8 47.2 47.7 46.1 47.6 46.0 47.5 45.9M47.5 45.9 46.1 44.6 45.0 43.6M52.9 37.1 51.2 39.0M50.8 42.2 49.5 40.9 48.4 39.9M51.8 36.2 52.9 37.1 54.3 38.4 54.4 38.5M54.4 38.5 56.0 39.9 56.3 40.1 57.2 41.0M58.9 39.2 58.0 38.3 57.7 38.0 56.1 36.6 56.0 36.5 54.6 35.2 53.5 34.3M55.2 32.4 56.3 33.4 57.6 34.6M43.1 45.8 42.4 46.6M43.2 45.7 43.4 45.5 45.0 43.6 45.2 43.4 45.4 43.2 46.7 41.8 47.3 41.1 48.4 39.9 49.9 38.3 50.1 38.1 50.4 37.8 50.5 37.6 50.7 37.4 51.5 36.5 51.8 36.2 52.1 35.9 52.6 35.3 53.4 34.5 53.5 34.3 53.8 33.9 54.5 33.2 55.0 32.6 55.2 32.4 56.0 31.5M42.7 44.8 42.7 45.0M34.9 52.7 35.0 52.7 35.2 52.6M34.9 52.7 34.9 52.6M53.8 27.6 55.6 25.6 57.4 23.7 58.9 22.1 59.0 21.9 60.8 20.0 ", "rail": "M-10.1 114.4 0.0 103.3 6.8 95.8 13.7 88.3 20.6 80.8 34.4 65.6 36.0 63.5 37.6 61.4 40.8 57.4 42.5 55.4 46.1 51.3 47.2 50.1 47.6 49.6 49.3 47.7 52.8 43.9 54.5 42.0 56.3 40.1 58.0 38.3 59.6 36.4 61.5 34.4 68.3 26.9 68.4 26.7 75.2 19.2 82.1 11.7M66.8 28.9 66.3 28.5M107.7 65.7 90.5 49.9 77.4 38.3 75.9 37.0 75.5 36.6 73.2 34.7 70.3 32.2 67.5 29.6 66.8 28.9 ", "r205": "M-47.6 82.4 -50.2 85.0 -51.7 86.6 -72.4 113.1 -73.6 114.5 -75.0 115.9 -77.6 118.1 -80.0 119.6 -81.9 120.7 -83.8 121.5 -100.0 127.8M-41.6 76.7 -42.4 77.4 -42.7 77.6 -43.1 77.7 -44.6 77.7 -45.2 77.8 -45.6 78.1 -46.0 78.3 -46.3 78.8 -46.8 81.0 -47.0 81.6 -47.6 82.4M20.4 56.2 -22.1 64.4 -24.5 64.9 -26.7 65.6 -29.3 66.7 -31.8 68.0 -32.8 68.7 -33.7 69.4 -41.6 76.7M26.2 55.0 25.1 55.1 24.1 55.1 23.5 55.2 22.2 55.5 21.4 55.9 20.4 56.2M33.1 52.8 31.6 53.5 29.6 54.3 28.3 54.6 26.2 55.0M36.3 51.1 35.1 51.7 34.6 51.8 33.1 52.8M41.9 46.4 40.1 48.2 39.2 49.0 38.1 49.9 36.3 51.1M43.9 44.2 43.4 44.6 42.9 44.8 42.6 45.0 41.9 46.4M48.7 38.9 43.9 44.2M51.0 36.4 50.5 36.8 49.5 37.5 49.2 37.9 48.7 38.9M55.7 31.2 54.9 32.1 51.0 36.4M57.6 29.1 57.2 29.3 56.5 29.4 56.1 29.7 56.0 29.8 56.0 30.3 55.7 31.2M129.9 -60.0 113.9 -35.5 110.8 -31.0 109.1 -28.5 108.1 -27.3 104.8 -23.4 92.7 -9.8 84.1 -0.4 57.6 29.1", "r51": "M41.3 175.0 41.9 172.7 42.1 171.5 42.1 169.3 41.8 167.4 41.5 166.4 40.5 164.3 38.9 162.2 37.4 160.8 13.0 136.8 -0.3 123.9 -5.1 119.3 -10.3 114.2 -23.7 101.0 -27.1 97.5 -36.5 86.9 -41.2 82.7 -42.2 82.0 -42.7 81.7 -43.0 81.7 -45.5 81.5 -45.8 81.4 -46.3 81.1 -46.6 80.6 -46.6 80.3 -46.5 79.4 -46.5 78.5 -46.7 77.9 -47.0 77.5 -54.7 70.5 -96.2 33.4 -97.9 31.9 -100.0 30.3"};
+function drawSal(host,opt){
+  opt=opt||{};host.innerHTML='';var id=opt.id||'a';
+  var vb=opt.view||[0,0,100,100];
+  var svg=el('svg',{viewBox:vb.join(' '),role:'img','aria-label':'Mapa ilustrado de Saladillo'},host);
+  var defs=el('defs',{},svg);
+  var f=el('filter',{id:'wob'+id,x:'-10%',y:'-10%',width:'120%',height:'120%'},defs);
+  el('feTurbulence',{type:'fractalNoise',baseFrequency:'.06',numOctaves:'2',seed:'5',result:'n'},f);
+  el('feDisplacementMap',{'in':'SourceGraphic',in2:'n',scale:'.8',xChannelSelector:'R',yChannelSelector:'G'},f);
+  var g=el('g',{},svg);
+  el('rect',{x:-300,y:-300,width:700,height:700,fill:'#d5ddc6'},g);
+  /* curvas de nivel */
+  var r=rng(11);
+  for(var k=0;k<9;k++){var y0=-10+k*13,d='M-20 '+y0;for(var x=-20;x<=120;x+=10){d+=' L'+x+' '+(y0+Math.sin(x*.09+k)*3.2+Math.sin(x*.21+k*2)*1.3).toFixed(1);}
+    el('path',{d:d,fill:'none',stroke:'#aebf9a','stroke-width':.14,opacity:.8},g);}
+  /* mancha urbana + calles reales (OpenStreetMap) */
+  el('path',{d:ST.minor,fill:'none',stroke:'#ecd2cd','stroke-width':6.5,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  el('path',{d:ST.minor,fill:'none',stroke:'#c99a9a','stroke-width':.2,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  el('path',{d:ST.mid,fill:'none',stroke:'#c58f8f','stroke-width':.38,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  el('path',{d:ST.major,fill:'none',stroke:'#b97f7f','stroke-width':.95,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  el('path',{d:ST.major,fill:'none',stroke:'#fbf3e4','stroke-width':.55,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  el('path',{d:ST.rail,fill:'none',stroke:'#4a4a4a','stroke-width':.4,'stroke-dasharray':'1.1 .7'},g);
+  /* plaza principal */
+  var st=100/MPU;
+  el('rect',{x:50-st/2,y:50-st/2,width:st,height:st,fill:'#a9cf9a',stroke:'#6b9d63','stroke-width':.15,transform:'rotate(45 50 50)'},g);
+  /* ruta 205 */
+  el('path',{d:ST.r205,fill:'none',stroke:'#fff','stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  el('path',{d:ST.r205,fill:'none',stroke:'#35b86f','stroke-width':1,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  el('path',{d:ST.r51,fill:'none',stroke:'#fff','stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  el('path',{d:ST.r51,fill:'none',stroke:'#e08a2c','stroke-width':1,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  var rt=el('text',{x:60,y:15,fill:'#14693b','font-size':2.4,'font-family':"'Caveat',cursive",'font-weight':700,transform:'rotate(-36 60 15)'},g);rt.textContent='Ruta 205';
+  /* titulo */
+  var ti=el('text',{x:3,y:6.5,fill:'#2b2b2b','font-size':5.2,'font-family':"'Caveat',cursive",'font-weight':700,opacity:.75},g);ti.textContent='Saladillo';
+  /* tinta a mano */
+  var ink=el('g',{filter:'url(#wob'+id+')'},g);
+  var gc=el('path',{d:ringPath(15,10.5,9),fill:'none',stroke:'#2fa84f','stroke-width':.55,'stroke-linecap':'round','stroke-linejoin':'round',transform:'translate(55.5 53) rotate(-8)'},ink);
+  var gt=el('text',{x:63,y:63.6,fill:'#1f7d37','font-size':2.5,'font-family':"'Caveat',cursive",'font-weight':700},g);gt.textContent='el centro';
+  [[104,-22,'→ Lobos por la Ruta 205 (opcional)','end'],[-98.5,76.1,'Ruta 51 → 25 de Mayo','start'],[43,166,'Ruta 51 → Gral. Alvear','middle']].forEach(function(e){
+    el('path',{d:'M'+(e[0]-1.5)+' '+(e[1]-1.5)+' L'+(e[0]+1.5)+' '+(e[1]+1.5)+' M'+(e[0]+1.5)+' '+(e[1]-1.5)+' L'+(e[0]-1.5)+' '+(e[1]+1.5),stroke:'#1d3f9e','stroke-width':.55,'stroke-linecap':'round',fill:'none'},ink);
+    var tt=el('text',{x:e[3]==='middle'?e[0]:(e[3]==='end'?e[0]-3:e[0]+3),y:e[3]==='middle'?e[1]-2.6:e[1]+.9,fill:'#1d3f9e','font-size':2.5,'font-family':"'Caveat',cursive",'font-weight':700,'text-anchor':e[3]},g);tt.textContent=e[2];});
+  /* recorrido del acto I */
+  var c=nodeById('casa'),pl=nodeById('plaza'),ind=nodeById('industrial');
+  var d='M'+c.x+' '+c.y+' L'+pl.x+' '+c.y+' L'+pl.x+' '+pl.y+' L'+ind.x+' '+ind.y;
+  var route=el('path',{d:d,fill:'none',stroke:'#1b2f7a','stroke-width':.55,'stroke-linecap':'round','stroke-linejoin':'round',pathLength:1,'stroke-dasharray':'1 0',opacity:opt.hideRoute?0:.9},ink);
+  /* puntos */
+  var nodes={},over=el('g',{},g);
+  NODES.forEach(function(n,i){
+    var ng=el('g',{'class':'n'+(DENSE.indexOf(n.id)>=0?' dn':''),'data-id':n.id,transform:'translate('+n.x+' '+n.y+')'},over);
+    var lo=n.lo;var ln=el('line',{x1:0,y1:0,x2:lo[0]*.92,y2:(lo[1]-.4)*.92,stroke:'#151515','stroke-width':.2},ng);
+    var ring=el('g',{},ng);
+    var cc=el('path',{d:ringPath(1.7,1.55,i+3),fill:'rgba(209,26,26,.12)',stroke:'#d11a1a','stroke-width':.5,'stroke-linecap':'round','stroke-linejoin':'round',filter:'url(#wob'+id+')'},ring);
+    el('circle',{r:3,fill:'transparent'},ring);
+    var tx=el('text',{x:lo[0]+(lo[0]>=0?.5:-.5),y:lo[1]+.7,'text-anchor':lo[0]>=0?'start':'end'},ng);tx.textContent=n.n;
+    nodes[n.id]={g:ng,c:cc,t:tx,l:ln,ring:ring,n:n};
+  });
+  return {svg:svg,route:route,nodes:nodes};
+}
+function drawReg(host){
+  host.innerHTML='';
+  var svg=el('svg',{viewBox:'0 0 100 100',role:'img','aria-label':'Mapa regional con Saladillo, 25 de Mayo, General Alvear y Lobos'},host);
+  var defs=el('defs',{},svg);var f=el('filter',{id:'wobr',x:'-10%',y:'-10%',width:'120%',height:'120%'},defs);
+  el('feTurbulence',{type:'fractalNoise',baseFrequency:'.06',numOctaves:'2',seed:'8',result:'n'},f);
+  el('feDisplacementMap',{'in':'SourceGraphic',in2:'n',scale:'.9',xChannelSelector:'R',yChannelSelector:'G'},f);
+  var pts={};REG.forEach(function(r){pts[r.id]=kmXY(r.id);});
+  var xs=REG.map(function(r){return pts[r.id][0];}),ys=REG.map(function(r){return pts[r.id][1];});
+  var cx=(Math.min.apply(0,xs)+Math.max.apply(0,xs))/2,cy=(Math.min.apply(0,ys)+Math.max.apply(0,ys))/2;
+  var span=Math.max(Math.max.apply(0,xs)-Math.min.apply(0,xs),Math.max.apply(0,ys)-Math.min.apply(0,ys));
+  var sc=64/span;
+  function P(id){return [50+(pts[id][0]-cx)*sc,50+(pts[id][1]-cy)*sc];}
+  var g=el('g',{},svg);
+  el('rect',{x:0,y:0,width:100,height:100,fill:'#d5ddc6'},g);
+  var r=rng(21);
+  for(var k=0;k<10;k++){var y0=k*11,d='M0 '+y0;for(var x=0;x<=100;x+=8)d+=' L'+x+' '+(y0+Math.sin(x*.1+k*1.3)*3+Math.sin(x*.27+k)*1.2).toFixed(1);el('path',{d:d,fill:'none',stroke:'#aebf9a','stroke-width':.15},g);}
+  var ti=el('text',{x:4,y:9,fill:'#2b2b2b','font-size':6,'font-family':"'Caveat',cursive",'font-weight':700,opacity:.75},g);ti.textContent='La región';
+  var s=P('sal');
+  [25,50].forEach(function(km){
+    el('circle',{cx:s[0],cy:s[1],r:km*sc,fill:'none',stroke:'#8d7a5b','stroke-width':.3,'stroke-dasharray':'1.4 1.4'},g);
+    var ax=s[0]+km*sc*.99,ay=s[1]+km*sc*.12;var t=el('text',{x:ax+1,y:ay+1.2,fill:'#7a6a4c','font-size':2.5,'font-family':"'Caveat',cursive",'font-weight':700,'text-anchor':'start','paint-order':'stroke',stroke:'#d5ddc6','stroke-width':.8},g);t.textContent='radio '+km+' km';el('circle',{cx:ax,cy:ay,r:.55,fill:'#7a6a4c'},g);
+  });
+  var ink=el('g',{filter:'url(#wobr)'},g);
+  var links=[];
+  [['sal','mayo',0],['sal','alv',0],['mayo','alv',1],['sal','lobos',1]].forEach(function(l){
+    var a=P(l[0]),b=P(l[1]),faint=!!l[2];
+    var ln=el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:faint?'#6b6b6b':'#151515','stroke-width':faint?.3:.55,'stroke-dasharray':faint?'1 1.4':'2.4 1.4','stroke-linecap':'round'},ink);
+    var mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,txt='≈ '+dist(l[0],l[1])+' km',w=txt.length*1.5+2.6;var tl=el('g',{},g);el('rect',{x:mx-w/2,y:my-2.5,width:w,height:5,rx:1.3,fill:'#eef0df',stroke:faint?'#8f8f8f':'#151515','stroke-width':.25},tl);var tt=el('text',{x:mx,y:my+1.05,fill:faint?'#5d5d5d':'#151515','font-size':3,'font-family':"'Caveat',cursive",'font-weight':700,'text-anchor':'middle'},tl);tt.textContent=txt;
+    links.push({ln:ln,tl:tl,faint:faint});
+  });
+  var nodes={};
+  REG.forEach(function(rg,i){
+    var p=P(rg.id);var ng=el('g',{},g);
+    el('circle',{cx:p[0],cy:p[1],r:rg.id==='lobos'?3:5,fill:'rgba(209,26,26,.14)'},ng);
+    var rp=el('path',{d:ringPath(rg.id==='lobos'?2.4:3.6,rg.id==='lobos'?2.2:3.3,i+5),fill:'none',stroke:rg.id==='lobos'?'#8a5a5a':'#d11a1a','stroke-width':.6,'stroke-linecap':'round',transform:'translate('+p[0]+' '+p[1]+')',filter:'url(#wobr)'},ng);
+    var lb=rg.id==='lobos',sl=rg.id==='sal';var t=el('text',{x:lb?p[0]-4.5:(sl?p[0]+5.2:p[0]),y:lb?p[1]+1.4:(sl?p[1]+9.2:p[1]+(rg.id==='alv'?9.5:-6.8)),fill:'#151515','font-size':4.2,'font-family':"'Caveat',cursive",'font-weight':700,'text-anchor':lb?'end':(sl?'start':'middle'),'paint-order':'stroke',stroke:'#e4e8d6','stroke-width':.6},ng);t.textContent=rg.n;
+    nodes[rg.id]={g:ng,p:p};
+  });
+  var nn=el('text',{x:93,y:8,fill:'#555','font-size':4,'font-family':"'Caveat',cursive",'font-weight':700,'text-anchor':'middle'},g);nn.textContent='N ↑';
+  return {svg:svg,links:links,nodes:nodes};
+}
+
+/* ================= TRÁILER ================= */
+var DUR=87;/* reloj real: 82 s de guion + 5 s de estirar la parte del mapa */
+function warpT(r){return r<57?r:(r<72.8?57+(r-57)*10.8/15.8:r-5);}
+var SL=[
+ {k:'muni_noche',a:2.4,b:12.4,s:[1.02,1.14],x:[0,0],y:[0,-1],m:'n',rise:[2.4,7.6]},
+ /* pueblo antes del ataque, en el orden de la historia */
+ {k:'plaza1',a:11,b:15.4,s:[1.02,1.14],x:[0,-2],y:[0,1],m:'pre'},
+ {k:'industrial',a:14.6,b:18.8,s:[1.12,1.02],x:[2,-2],y:[0,0],m:'pre'},
+ {k:'estacion1',a:18.2,b:20.9,s:[1.12,1.02],x:[0,0],y:[1,-1],m:'pre'},
+ {k:'cartel',a:20.5,b:23,s:[1.0,1.1],x:[0,0],y:[0,-1],m:'pre'},
+ {k:'hospital',a:21.8,b:26,s:[1.02,1.12],x:[0,0],y:[0,-1],m:'pre'},
+ {k:'aereo_dia',a:25.4,b:30.6,s:[1.12,1.02],x:[-2,2],y:[0,0],m:'pre'},
+ /* se cortan las señales y la luz */
+ {k:'muni_noche',a:29.8,b:41,s:[1.14,1.02],x:[0,0],y:[-1,0],m:'dark0',out:38.4},
+ /* el otro lado: los mismos sitios, muertos */
+ {k:'plaza1',a:40.2,b:44.6,s:[1.02,1.14],x:[0,-2],y:[0,1],m:'dark'},
+ {k:'industrial',a:43.8,b:48,s:[1.12,1.02],x:[2,-2],y:[0,0],m:'dark'},
+ {k:'estacion1',a:47.4,b:50.1,s:[1.12,1.02],x:[0,0],y:[1,-1],m:'dark'},
+ {k:'cartel',a:49.7,b:52,s:[1.0,1.1],x:[0,0],y:[0,-1],m:'dark'},
+ {k:'hospital',a:51,b:55.2,s:[1.02,1.12],x:[0,0],y:[0,-1],m:'dark'},
+ {k:'terminal',a:67,b:84,s:[1.02,1.16],x:[-2,2],y:[3,-3],m:'dark'}
+];
+var CAPS=[
+ {a:.8,b:6.4,h:'Saladillo.<small>Sábado a la noche · diciembre</small>'},
+ {a:11.4,b:14.6,h:'La plaza.'},
+ {a:15,b:18,h:'El Industrial.'},
+ {a:18.6,b:21.6,h:'La estación.'},
+ {a:22.2,b:25.2,h:'El hospital.'},
+ {a:25.8,b:29,h:'Un pueblo como cualquiera.'},
+ {a:30.2,b:32.6,h:'Esa noche, algo cambió.'},
+ {a:32.8,b:34.6,h:'Se cae internet.',gl:1},
+ {a:34.7,b:36.4,h:'Después, el celular.'},
+ {a:36.5,b:38.2,h:'Las radios. La tele.'},
+ {a:38.9,b:41.6,h:'Después, la luz.'},
+ {a:41,b:43.8,h:'Silencio.'},
+ {a:44.2,b:46.9,h:'Nadie sale a la calle.'},
+ {a:47.5,b:50,h:'No fue una tormenta.'},
+ {a:50.4,b:52.8,h:'Alguien cortó todo.'},
+ {a:52.9,b:54.9,h:'Una nieve que mata al tocarla.'},
+ {a:55,b:57.6,h:'Algo la trae<br>desde arriba.'},
+ {a:67.2,b:70.8,h:'Algo escucha<br>cada señal.'},
+ {a:70.9,b:76.9,h:'Lo nuevo puede fallar.<br>Lo viejo siempre funciona.',k:1},
+ {a:77.2,b:80.5,h:'Nadie se salva solo.',gl:1}
+];
+var MCAPS=[
+ {a:28.7,b:31.3,h:'Acto I.<small>De casa al Industrial</small>'},
+ {a:31.5,b:33.4,h:'Acto II.<small>Comida, filtros y decisiones</small>'},
+ {a:33.6,b:35.4,h:'Acto III.<small>El pueblo entero</small>'},
+ {a:35.6,b:38.5,h:'25 de Mayo. General Alvear. Lobos.<small>Una cadena de voces</small>'}
+];
+var slEls=[],capEls=[],mcapEls=[],mapSal,mapReg,tmSal,tmReg;
+var MOB=false;try{MOB=matchMedia('(max-width:820px),(pointer:coarse)').matches;}catch(e){}
+if(MOB)document.documentElement.classList.add('mob');
+var PANS=[];
+function fitPan(im,d){var st=document.getElementById('stage'),W=st.clientWidth*1.08,H=st.clientHeight*1.08;if(!W||!H||!im.naturalWidth)return;var ar=im.naturalWidth/im.naturalHeight;if(ar*H>W*1.08){im.style.cssText='position:absolute;left:0;top:0;height:100%;width:auto;max-width:none;object-fit:fill;will-change:transform';im._ex=Math.max(0,Math.round(ar*H-W));}else{im.style.cssText='';im._ex=0;}}
+addEventListener('resize',function(){PANS.forEach(function(a){fitPan(a[0],a[1]);});});
+function initTrailer(){
+  var host=$('#slides');
+  SL.forEach(function(s){var d=document.createElement('div');d.className='sl';var im=document.createElement('img');im.alt='';var TOONED={feria:1,hospital:1,industrial:1,lab2:1};im.src=(TOONED[s.k]&&PH['s_'+s.k])||PH[s.k];if(s.k==='lab2')im.style.filter='blur(1.8px)';im._i=slEls.length;if(innerWidth<innerHeight*1.25){PANS.push([im,d]);im.addEventListener('load',function(){fitPan(im,d);});}d.appendChild(im);host.appendChild(d);slEls.push(d);});
+  var ch=$('#caps');
+  CAPS.forEach(function(c){var d=document.createElement('div');d.className='cap'+(c.k?' k':'');d.innerHTML=c.h;ch.appendChild(d);capEls.push(d);});
+  buildTruco();buildCover();
+  tmSal=drawSal($('#tmsal'),{hideRoute:false,id:'t',view:[33.5,30,46,46]});tmSal.svg.style.setProperty('--fs','1.85px');
+  buildThread();tmReg=drawReg($('#tmreg'));
+  var mc=[$('#tmc1'),$('#tmc2')];
+  MCAPS.forEach(function(c){var d=document.createElement('div');d.className='cap';d.innerHTML=c.h;$('#tmapcap').appendChild(d);mcapEls.push(d);});
+  tmSal.svg.style.cssText+=';position:absolute;left:50%;top:44%;width:min(92vw,62vh);height:min(92vw,62vh);transform:translate(-50%,-50%) rotate(-1.2deg);box-shadow:0 10px 40px #000c;border:6px solid #efe9d6;box-sizing:content-box';
+  tmReg.svg.style.cssText+=';position:absolute;left:50%;top:44%;width:min(92vw,62vh);height:min(92vw,62vh);transform:translate(-50%,-50%) rotate(1deg);box-shadow:0 10px 40px #000c;border:6px solid #efe9d6;box-sizing:content-box';
+}
+
+var ORD=['casa','raul','plaza','industrial','almacen','farmacia','estacion','coop','terminal','antena','bomberos','comisaria','hospital','radio'],THR=[],PINS=[];
+function nodeT(i){return 28.9+i*.42;}
+function buildThread(){
+  var g=el('g',{},tmSal.svg),r=rng(5);
+  for(var i=0;i<ORD.length;i++){
+    var n=nodeById(ORD[i]);
+    if(i<ORD.length-1){var m=nodeById(ORD[i+1]);var mx=(n.x+m.x)/2+(r()-.5)*2.2,my=(n.y+m.y)/2+(r()-.5)*2.2+1.4;
+      var p=el('path',{d:'M'+n.x+' '+n.y+' Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+m.x+' '+m.y,fill:'none',stroke:'#c8321f','stroke-width':.34,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':'0 1.01',opacity:.95},g);
+      THR.push(p);}
+    var pg=el('g',{opacity:0},g);
+    el('circle',{cx:n.x,cy:n.y,r:1.15,fill:ACT[n.a],stroke:'#fff',"stroke-width":.25},pg);
+    var tx=el('text',{x:n.x,y:n.y+.5,'text-anchor':'middle','font-size':1.35,'font-family':'Caveat,cursive','font-weight':700,fill:'#10202a'},pg);tx.textContent=String(i+1);
+    PINS.push(pg);
+  }
+}
+function buildTruco(){
+  var P=function(x,y,w,h,f,r){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||1)+'" fill="'+f+'"/>';};
+  var card=function(x,y,r,f){return '<g transform="rotate('+r+' '+(x+3.5)+' '+(y+5.5)+')"><rect x="'+x+'" y="'+y+'" width="7" height="11" rx="1" fill="'+(f||'#f1e8d2')+'" stroke="#2a1a10" stroke-width=".3"/></g>';};
+  var h='<svg viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'+
+  '<defs><radialGradient id="lz" cx="50%" cy="40%" r="62%"><stop offset="0" stop-color="#ffd48a" stop-opacity=".9"/><stop offset=".5" stop-color="#d98a3a" stop-opacity=".45"/><stop offset="1" stop-color="#3a1c0c" stop-opacity="0"/></radialGradient>'+
+  '<linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40302a"/><stop offset="1" stop-color="#1b120e"/></linearGradient>'+
+  '<linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5a31"/><stop offset="1" stop-color="#4a2c16"/></linearGradient>'+
+  '<radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb04a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/></radialGradient></defs>'+
+  '<rect width="100" height="140" fill="url(#wl)"/>'+
+  '<rect x="66" y="10" width="26" height="36" fill="#0b1830" stroke="#6b4a30" stroke-width="1.4"/><line x1="79" y1="10" x2="79" y2="46" stroke="#6b4a30"/><line x1="66" y1="28" x2="92" y2="28" stroke="#6b4a30"/><circle cx="73" cy="19" r="2.6" fill="#dfe8ff" opacity=".85"/>'+
+  /* estante con radio antigua */
+  P(8,44,34,2.2,'#5a3a22')+P(11,30,15,14,'#6a4222',2)+'<circle cx="16" cy="37.4" r="3.6" fill="#2a1a10"/><circle cx="16" cy="37.4" r="2.8" fill="#3b2a1a"/><rect x="21" y="33" width="3.6" height="1.2" fill="#d9b070"/><rect x="21" y="36" width="3.6" height="1.2" fill="#d9b070"/><circle id="rdl" cx="22.8" cy="40.4" r="1.1" fill="#ffb04a" opacity="0"/><circle id="rdg" cx="19" cy="37" r="14" fill="url(#rg)" opacity="0"/>'+
+  /* mesa */
+  '<ellipse cx="50" cy="104" rx="46" ry="19" fill="url(#tb)"/><ellipse cx="50" cy="102" rx="46" ry="18" fill="#9a6538"/><ellipse cx="50" cy="102" rx="42" ry="16" fill="#8a5630"/>'+
+  /* amigo de atras y amigo de la derecha (siluetas sin rostro) */
+  '<g fill="#150d09"><circle cx="50" cy="60" r="6.2"/><path d="M37 92 Q39 69 50 68 Q61 69 63 92Z"/><circle cx="14" cy="84" r="6"/><path d="M2 112 Q4 91 14 90 Q24 91 26 112Z"/></g>'+
+  '<g><path d="M40 96 q4 -5 10 -3 l-1 5 q-5 3 -9 -2z" fill="#c9966d"/><path d="M26 104 q5 -5 11 -2 l-1 5 q-6 3 -10 -3z" fill="#c9966d"/></g>'+
+  card(36,86,-14)+card(40,86,-4)+card(44,87,8)+card(23,92,10)+card(27,92,-2)+
+  /* cartas en el centro */
+  '<g stroke="#2a1a10" stroke-width=".3"><g transform="rotate(-10 56 102)"><rect x="52" y="95" width="9" height="14" rx="1" fill="#f6edd8"/><circle cx="56.5" cy="102" r="3" fill="#e2b020"/><circle cx="56.5" cy="102" r="1.4" fill="#f6d86a"/></g><g transform="rotate(8 66 103)"><rect x="62" y="96" width="9" height="14" rx="1" fill="#f6edd8"/><rect x="65.7" y="98" width="1.8" height="9" rx=".8" fill="#6a3d1a"/></g></g>'+
+  /* mate, termo, celular */
+  '<g><rect x="78" y="96" width="5" height="7" rx="1.3" fill="#2f4a2a"/><rect x="78.8" y="94.6" width="3.4" height="1.6" fill="#b9c5b0"/><rect x="86" y="92" width="4.6" height="12" rx="1.4" fill="#9aa4ad"/><rect x="86" y="90.6" width="4.6" height="2" rx=".8" fill="#2a2a2a"/></g>'+
+  '<g transform="rotate(-8 40 116)"><rect x="34" y="112" width="12" height="7" rx="1" fill="#10131a"/><rect id="tbl" x="35" y="112.8" width="10" height="5.4" rx=".6" fill="#6fc4ff"/></g>'+
+  /* lampara colgante + luz */
+  '<g id="lampa"><rect x="0" y="0" width="100" height="140" fill="url(#lz)" opacity=".9"/><line x1="50" y1="0" x2="50" y2="14" stroke="#1a110d" stroke-width=".6"/><path d="M42 20 L45 14 L55 14 L58 20Z" fill="#2a1a10"/><ellipse cx="50" cy="20.4" rx="8" ry="1.6" fill="#ffe2a8"/></g>'+
+  '</svg>';
+  $('#truco').innerHTML=h;
+}
+function buildCover(){
+  var c=document.createElement('canvas');c.width=c.height=256;var g=c.getContext('2d');var a=11;function r(){a=(a*16807)%2147483647;return a/2147483647;}
+  for(var i=0;i<900;i++){var x=r()*256,y=r()*256,rr=.8+r()*2.2;g.fillStyle='rgba(255,255,255,'+(.4+r()*.5)+')';g.beginPath();g.arc(x,y,rr,0,6.283);g.fill();}
+  $('#cover').style.backgroundImage='linear-gradient(to top,rgba(238,246,255,.95),rgba(238,246,255,0) 52%),url('+c.toDataURL()+')';
+  $('#cover').style.backgroundSize='100% 100%,256px 256px';
+  $('#cover').style.mixBlendMode='screen';
+}
+function capOpacity(c,T){var f=.45;return clamp(Math.min((T-c.a)/f,(c.b-T)/f),0,1);}
+function render(Tr){
+  Tr=clamp(Tr,0,DUR);var T=warpT(Tr);
+  drawSky(T);
+  /* fotos */
+  var dusk=ease(seg(T,24,33));
+  SL.forEach(function(s,i){
+    var bb=MOB?(s.m==='dark'?s.b+.9:(s.m==='pre'?s.b+.8:s.b)):s.b;
+    var o=clamp(Math.min((T-s.a)/1.0,(bb-T)/1.0),0,1);
+    var p=seg(T,s.a,bb);
+    var sc=s.s[0]+(s.s[1]-s.s[0])*p,x=s.x[0]+(s.x[1]-s.x[0])*p,y=s.y[0]+(s.y[1]-s.y[0])*p;
+    if(s.rise){y+=(1-ease(seg(T,s.rise[0],s.rise[1])))*104;o=T<s.a?0:clamp((bb-T)/1.0,0,1);slEls[i].style.webkitMaskImage=slEls[i].style.maskImage='linear-gradient(transparent 0,#000 16%)';}
+    if(o<=.001){if(!s._h){slEls[i].style.opacity=0;slEls[i].style.display='none';s._h=1;}return;}
+    if(s._h){slEls[i].style.display='';s._h=0;}
+    slEls[i].style.opacity=o;
+    slEls[i].style.transform='translate('+((slEls[i]._im&&slEls[i]._im._ex)?0:x)+'%,'+y+'%) scale('+sc+')';
+    var pim=slEls[i]._im||(slEls[i]._im=slEls[i].querySelector('img'));
+    if(pim._ex){var trv=Math.min(.92*pim._ex,(s.m==='pre'?50:95)*(bb-s.a))/pim._ex,pp=.5+(i%2?.5-p:p-.5)*trv;pim.style.transform='translate3d('+(-pp*pim._ex).toFixed(1)+'px,0,0)';}
+    var f='';
+    if(s.m==='pre'){f='grayscale('+(.08+.55*dusk).toFixed(2)+') brightness('+(.95-.4*dusk).toFixed(2)+') contrast(1.08)';}
+    else if(s.m==='dark'){var fl=.9+.1*Math.sin(T*23)*Math.sin(T*7.3);f='grayscale(.72) sepia(.5) hue-rotate(168deg) saturate(1.5) brightness('+(1.05*fl).toFixed(2)+') contrast(1.2)';}
+    else if(s.m==='dark0'){
+      var lights=1,bl='';var dk=ease(seg(T,s.out,s.out+.9));lights=1-.9*dk;bl=dk>0?' blur('+(1.8*dk).toFixed(2)+'px)':'';
+      if(T>s.out-.4&&T<s.out&&Math.sin(T*90)>.2)lights=.55;
+      f='grayscale(.45) brightness('+(.62*lights).toFixed(2)+') contrast(1.1)'+bl;
+    }
+    else {f='grayscale(.35) contrast(1.1) brightness(.62)';}
+    if(s._f!==f){s._f=f;slEls[i].style.filter=f;}
+  });
+  $('#tint').style.opacity=((ease(seg(T,24,33))*.4+ease(seg(T,39.5,41.5))*.12)*(1-.7*ease(seg(T,56,58)))).toFixed(2);
+  /* nieve acumulada */
+  $('#cover').style.opacity=(ease(seg(T,30,55))*.5*(1-.55*ease(seg(T,56,59)))).toFixed(2);
+  /* apagón */
+  var bo=0;var u=T-26.1;
+  if(u>11.9&&u<13.4){bo=u<12.3?seg(u,11.9,12.3):(u<12.6?1:1-seg(u,12.6,13.4));}
+  if(u>12.3&&u<12.6)bo=1;
+  if(u>=11.9&&u<12.3&&Math.sin(u*90)>0.2)bo*=.4;
+  $('#blk').style.opacity=bo.toFixed(2);
+  /* captions */
+  CAPS.forEach(function(c,i){
+    var o=capOpacity(c,T),e=capEls[i];var z=o<=.001;if(z&&e._z)return;e._z=z;e.style.opacity=o.toFixed(2);
+    var dy=(1-o)*10,dx=0;
+    if(c.gl&&o>0){var r=Math.floor(T*18);var rr=Math.sin(r*12.9898)*43758.5453;rr-=Math.floor(rr);if(rr>.82){dx=(rr-.82)*140-12;}}
+    e.style.transform='translate('+dx+'px,'+dy+'px)';
+    e.style.filter=(o<.99&&!MOB)?'blur('+((1-o)*7).toFixed(1)+'px)':'none';
+    if(o>.99){var fl=.93+.07*Math.sin(T*53)*Math.sin(T*17);e.style.opacity=fl.toFixed(3);}
+  });
+  var Tm=T-29;
+  /* mapa */
+  var mo=clamp(Math.min((Tm-28)/.8,(38.8-Tm)/.8),0,1);
+  $('#tmap').style.opacity=mo;
+  var salO=clamp(Math.min((Tm-28)/.8,(35.8-Tm)/.6),0,1),regO=clamp(Math.min((Tm-35.3)/.6,(38.8-Tm)/.8),0,1);
+  $('#tmsal').style.opacity=salO;$('#tmreg').style.opacity=regO;
+  var N=tmSal.nodes;
+  for(var id in N){
+    var oi=ORD.indexOf(id),t0=oi>=0?nodeT(oi):29;
+    var vis=ease(seg(Tm,t0,t0+.4));
+    var dimmed=DENSE.indexOf(id)>=0;
+    N[id].g.style.opacity=vis.toFixed(2);N[id].t.style.display=dimmed?'none':'';N[id].l.style.display=dimmed?'none':'';
+  }
+  PINS.forEach(function(pg,i){pg.setAttribute('opacity',ease(seg(Tm,nodeT(i),nodeT(i)+.3)).toFixed(2));});
+  THR.forEach(function(p,i){var pr=ease(seg(Tm,nodeT(i)+.05,nodeT(i+1)));p.setAttribute('stroke-dasharray',pr+' 1.01');});
+  tmSal.route.setAttribute('opacity',0);
+  var L=tmReg.links,lp=ease(seg(Tm,35.8,37.6));
+  L.forEach(function(l,i){l.ln.setAttribute('stroke-dasharray',l.faint?'1 1.5':'2.2 1.4');l.ln.style.opacity=clamp((Tm-(36+i*.25))/.6,0,1);l.tl.style.opacity=clamp((Tm-(36.6+i*.25))/.6,0,1)*(l.faint?.7:1);});
+  REG.forEach(function(r,i){var g=tmReg.nodes[r.id].g;g.style.opacity=clamp((Tm-(35.5+i*.25))/.5,0,1);var c=g.firstChild;var pr=1+.25*Math.sin(Tm*5+i*2);c.setAttribute('r',(5*pr).toFixed(2));});
+  MCAPS.forEach(function(c,i){var o=capOpacity(c,Tm);mcapEls[i].style.opacity=o.toFixed(2);mcapEls[i].style.transform='translateY('+((1-o)*10)+'px)';mcapEls[i].style.color=i===2?'#eef6f3':'#eef6f3';});
+  /* tarjeta final */
+  var eo=ease(seg(T,80.7,82));
+  var ec=$('#endcard');ec.style.opacity=eo.toFixed(2);ec.classList.toggle('live',eo>.5);
+  $('#bar i').style.width=(Tr/DUR*100).toFixed(2)+'%';
+  snowTarget=ease(seg(T,32,38.4))*.3+ease(seg(T,39,46))*.55+ease(seg(T,52,58))*.1+ease(seg(T,66,70))*.05;
+  if(Audio.on)Audio.update(T,Tr);
+}
+
+/* ---------- sonido generado ---------- */
+var MUSIC={A:'/*@@MUSA@@*/',D:'/*@@MUSD@@*/',J:'/*@@MUSJ@@*/',K:'/*@@MUSK@@*/'};
+var Audio={tune:0,ctx:null,on:false,n:null,h:null,b:null,m:null,
+ init:function(){
+   var C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
+   try{
+    var c=this.ctx;try{c=this.ctx=new C({latencyHint:'playback'});}catch(e){c=this.ctx=new C();}var m=this.m=c.createGain();m.gain.value=0;m.connect(c.destination);
+    var buf=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=buf.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    var ns=c.createBufferSource();ns.buffer=buf;ns.loop=true;var bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1900;bp.Q.value=.6;
+    var gn=this.n=c.createGain();gn.gain.value=0;ns.connect(bp);bp.connect(gn);gn.connect(m);ns.start();
+    var gh=this.h=c.createGain();gh.gain.value=0;var lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=220;
+    [50,52.4,100.7].forEach(function(f,i){var o=c.createOscillator();o.type=i===2?'sine':'sawtooth';o.frequency.value=f;var og=c.createGain();og.gain.value=i===2?.4:1;o.connect(og);og.connect(lp);o.start();});
+    var lfo=c.createOscillator();lfo.frequency.value=6.5;var lg=this.lg=c.createGain();lg.gain.value=0;lfo.connect(lg);lg.connect(gh.gain);lfo.start();
+    lp.connect(gh);gh.connect(m);
+    var ob=c.createOscillator();ob.type='sine';ob.frequency.value=690;var gb=this.b=c.createGain();gb.gain.value=0;ob.connect(gb);gb.connect(m);ob.start();
+    var mg=this.mg=c.createGain();mg.gain.value=0;mg.connect(m);
+    var dl=c.createDelay(1);dl.delayTime.value=.3;var fb=c.createGain();fb.gain.value=.38;var dlp=c.createBiquadFilter();dlp.type='lowpass';dlp.frequency.value=1800;
+    var dsend=this.ds=c.createGain();dsend.gain.value=.5;dsend.connect(dl);dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(mg);
+    this.nb=buf;this.last=-1;this.pT=0;
+    var rad=this.rad=c.createGain(),rh=c.createBiquadFilter(),rl=c.createBiquadFilter(),ws=c.createWaveShaper(),ro=this.ro=c.createGain();
+    rh.type='highpass';rh.frequency.value=420;rl.type='lowpass';rl.frequency.value=2800;
+    var cv=new Float32Array(256);for(var i2=0;i2<256;i2++){var x2=i2/128-1;cv[i2]=Math.tanh(x2*2.2);}ws.curve=cv;
+    ro.gain.value=0;rad.connect(rh);rh.connect(rl);rl.connect(ws);ws.connect(ro);ro.connect(m);
+    var hn=c.createBufferSource();hn.buffer=buf;hn.loop=true;var hb=c.createBiquadFilter();hb.type='bandpass';hb.frequency.value=2200;hb.Q.value=.5;var hg=this.hs=c.createGain();hg.gain.value=0;hn.connect(hb);hb.connect(hg);hg.connect(m);hn.start();
+    var clf=this.clf=c.createBiquadFilter();clf.type='lowpass';clf.frequency.value=18000;var cl=this.cl=c.createGain();cl.gain.value=0;clf.connect(cl);cl.connect(m);
+    var gA=this.gA=c.createGain();gA.gain.value=.62;gA.connect(clf);var gAr=this.gAr=c.createGain();gAr.gain.value=.5;gA.connect(gAr);gAr.connect(rad);
+    var gD=this.gD=c.createGain();gD.gain.value=.7;gD.connect(mg);
+    this.loadTracks();
+    return true;
+   }catch(e){this.ctx=null;return false;}
+ },
+ loadTracks:function(){
+   var c=this.ctx,self=this;
+   function dec(k,node){
+     try{
+       var b=atob(MUSIC[k]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+       var ok=function(buf){self['buf'+k]=buf;},no=function(){};
+       var pr=c.decodeAudioData(u.buffer,ok,no);if(pr&&pr.then)pr.then(ok,no);
+     }catch(e){}
+   }
+   dec('A');dec('D');dec('J');dec('K');
+ },
+ jingle:function(k){
+   var c=this.ctx;if(!c||c.state!=='running')return;
+   var buf=k==='act'?this.bufK:this.bufJ;if(!buf)return;
+   var s=c.createBufferSource(),g=c.createGain();s.buffer=buf;g.gain.value=k==='act'?1:.8;s.connect(g);g.connect(this.m);s.start(c.currentTime+.05);
+ },
+ trk:function(mode,Tr){
+   var c=this.ctx,now=c.currentTime,self=this;
+   [['A',this.bufA,0,this.gA],['D',this.bufD,40.6,this.gD]].forEach(function(o){
+     var k=o[0],st=self['s'+k];
+     if(mode!==k||!o[1]){if(st){try{st.src.stop(now+.05);}catch(e){}self['s'+k]=null;}return;}
+     var pos=Tr-o[2];
+     if(pos<0||pos>=o[1].duration-.05)return;
+     if(st&&Math.abs((now-st.t0)-pos)<.35)return;
+     if(st){try{st.src.stop(now+.03);}catch(e){}}
+     var s=c.createBufferSource();s.buffer=o[1];s.connect(o[3]);s.start(now+.02,pos);
+     self['s'+k]={src:s,t0:now+.02-pos};
+   });
+ },
+ morse:(function(){var s='-.-. --.-   -.-. --.-       ',u=[];s.split('').forEach(function(ch){if(ch==='.'){u.push(1,0);}else if(ch==='-'){u.push(1,1,1,0);}else{u.push(0,0);}});return u;})(),
+ note:function(f,t,d,type,v,cut,send,att){
+   var c=this.ctx,os=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter();
+   os.type=type;os.frequency.value=f;fl.type='lowpass';fl.frequency.value=cut;
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(att||.01));g.gain.exponentialRampToValueAtTime(.0008,t+d);
+   os.connect(fl);fl.connect(g);g.connect(this.dst||this.mg);if(this.det)os.detune.value=this.det;if(send){var s=c.createGain();s.gain.value=send;g.connect(s);s.connect(this.ds);}
+   os.start(t);os.stop(t+d+.05);
+ },
+ kick:function(t,v){var c=this.ctx,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g);g.connect(this.dst||this.mg);o.start(t);o.stop(t+.25);},
+ noiseHit:function(t,d,v,hp){var c=this.ctx,s=c.createBufferSource();s.buffer=this.nb;var f=c.createBiquadFilter();f.type='highpass';f.frequency.value=hp;var g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(this.dst||this.mg);s.start(t);s.stop(t+d+.05);},
+ zap:function(){
+   var c=this.ctx,t=c.currentTime;
+   var o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(3200,t);o.frequency.exponentialRampToValueAtTime(50,t+.55);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(g);g.connect(this.m);o.start(t);o.stop(t+.65);
+   var s=c.createBufferSource();s.buffer=this.nb;var f=c.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(5000,t);f.frequency.exponentialRampToValueAtTime(300,t+.7);f.Q.value=2;var g2=c.createGain();g2.gain.setValueAtTime(.9,t);g2.gain.exponentialRampToValueAtTime(.001,t+.8);s.connect(f);f.connect(g2);g2.connect(this.m);s.start(t);s.stop(t+.85);
+   var k=c.createOscillator(),gk=c.createGain();k.frequency.setValueAtTime(90,t);k.frequency.exponentialRampToValueAtTime(30,t+.5);gk.gain.setValueAtTime(.7,t);gk.gain.exponentialRampToValueAtTime(.001,t+.6);k.connect(gk);gk.connect(this.m);k.start(t);k.stop(t+.65);
+ },
+ whistle:function(f0,f1,d,v){
+   var c=this.ctx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d*.5);o.frequency.exponentialRampToValueAtTime(f0*.8,t+d);
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(this.ro);o.start(t);o.stop(t+d+.05);
+ },
+ music:function(T,Tr){
+   var c=this.ctx,t0=c.currentTime+.03,self=this,now=c.currentTime;
+   var mode=T<38.4?'A':(T>=40.6&&T<80.6?'D':null);
+   var dis=seg(T,27,38.2);
+   /* radio AM: calidad de señal */
+   var q=1,hiss=0,rg=0;
+   if(mode==='A'){
+     rg=.9*ease(seg(T,.8,3.5));
+     q=1-dis*(.35+.55*(.5+.5*Math.sin(T*9+Math.sin(T*2.7)*3)));
+     if(dis>.5&&Math.sin(T*2.1)>.6)q*=.15;
+     hiss=.022+.2*dis*(1-q*.7);
+     rg*=q;
+   }
+   if(T>=81.8){ /* pantalla final: radio lejana */
+     rg=1;hiss=.004+.008*Math.max(0,Math.sin(now*.37)*Math.sin(now*.91+1));
+     if(!this.nA||now>this.nA){this.nA=now+7+Math.random()*9;var fa=1500+Math.random()*1800;this.whistle(fa,fa*(.5+Math.random()*.4),1.4+Math.random(),.012);}
+   }
+   this.ro.gain.setTargetAtTime(rg,now,.05);this.hs.gain.setTargetAtTime(hiss,now,.05);
+   var gT=mode==='D'?.9*ease(seg(T,40.6,44))*(1-ease(seg(T,77.5,81.5))):0;
+   this.mg.gain.setTargetAtTime(gT,now,T>=38.4&&T<40.6?.02:.25);
+   var clg=mode==='A'?.9*ease(seg(T,.8,3.5))*(1-.9*dis):0;
+   this.cl.gain.setTargetAtTime(clg,now,mode==='A'?.08:.03);
+   this.clf.frequency.setTargetAtTime(18000-15800*dis,now,.1);
+   this.trk(mode,(Tr===undefined?T:Tr));
+   this.last=-1;return;
+   var sd=mode==='A'?[.15,.125,.15,.16][this.tune||0]:.2,step=Math.floor(T/sd);
+   if(this.last<0||step<this.last||step-this.last>3){this.last=step;return;}
+   var hz=function(m){return 440*Math.pow(2,(m-69)/12);};
+   this.dst=mode==='A'?this.rad:this.mg;this.det=mode==='A'?(Math.random()-.5)*500*dis:0;
+   while(this.last<step){this.last++;var s=this.last,bi=Math.floor(s/16),p=s%16;
+     if(mode==='A'){
+       if(dis>.3&&Math.random()<dis*.3)continue;
+       if(self.tune===1){
+        var cB=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],rB=[48,45,41,43],mB=[[76,0,79,0,76,0,74,76,0,0,72,0,0,0,0,0],[72,0,76,0,72,0,71,72,0,0,69,0,0,0,0,0],[72,0,77,0,72,0,74,72,0,0,69,0,72,0,0,0],[71,0,74,0,71,0,69,71,0,74,0,0,67,0,0,0]],k=bi%4;
+        if(p%2===0)self.note(hz(rB[k]+(p%4===2?12:0)),t0,.12,'sawtooth',.2,900,0,.005);
+        if(p%4===2)cB[k].forEach(function(n){self.note(hz(n),t0,.13,'sawtooth',.04,2400,0,.005);});
+        if(mB[k][p])self.note(hz(mB[k][p]),t0,.3,'square',.085,3000,0,.01);
+        if(p%4===0)self.kick(t0,.42);
+        if(p===4||p===12)self.noiseHit(t0,.14,.17,1600);
+        if(p%2===0)self.noiseHit(t0,.035,.05,7000);
+       } else if(self.tune===3){
+        var rT=[38,43,45,38],cT=[[62,65,69],[62,67,70],[57,61,67],[62,65,69]],mT=[[69,0,0,72,0,0,74,0,77,0,0,0,76,0,74,0],[74,0,0,70,0,0,72,0,74,0,0,0,70,0,67,0],[69,0,0,73,0,0,76,0,79,0,0,0,76,0,73,0],[74,0,0,0,0,0,0,0,69,0,0,0,0,0,0,0]],q2=bi%4;
+        if(p===0||p===8)self.note(hz(rT[q2]),t0,.34,'sawtooth',.2,520,0,.01);
+        if(p===4||p===12)self.note(hz(rT[q2]+7),t0,.2,'sawtooth',.12,480,0,.01);
+        if(p%4===0)cT[q2].forEach(function(n){self.note(hz(n),t0,.14,'sawtooth',.04,1500,0,.005);});
+        if(mT[q2][p])self.note(hz(mT[q2][p]),t0,.55,'sawtooth',.07,1900,.15,.03);
+        if(p===14)self.noiseHit(t0,.12,.07,2000);
+       } else if(self.tune===2){
+        var cR=[[57,64,69],[53,60,65],[60,67,72],[55,62,67]],rR=[33,29,36,31],mR=[[81,0,0,0,0,0,0,0,76,0,0,0,79,0,81,0],[84,0,0,0,0,0,0,0,81,0,0,0,77,0,0,0],[79,0,0,0,84,0,0,0,83,0,81,0,79,0,0,0],[74,0,0,0,76,0,79,0,81,0,0,0,0,0,0,0]],r=bi%4;
+        if(p%2===0)self.note(hz(rR[r]),t0,.2,'sawtooth',.22,520,0,.005);
+        if(p===0||p===8)cR[r].forEach(function(n){self.note(hz(n),t0,1.6,'sawtooth',.05,1800,.15,.01);});
+        if(mR[r][p])self.note(hz(mR[r][p]),t0,.9,'square',.09,2400,.2,.03);
+        if(p===0||p===6||p===10)self.kick(t0,.5);
+        if(p===4||p===12||(r===3&&p>=13))self.noiseHit(t0,.2,.24,1200);
+        if(p%2===0)self.noiseHit(t0,.04,.05,6500);
+       } else {
+       var chs=[[60,64,67],[59,62,67],[57,60,64],[57,60,65]],roots=[36,43,45,41],mel=[[76,0,0,0,74,0,72,0,74,0,0,0,67,0,0,0],[71,0,0,0,72,0,74,0,71,0,0,0,67,0,0,0],[72,0,0,0,76,0,74,0,72,0,0,0,69,0,0,0],[69,0,72,0,77,0,0,0,76,0,74,0,72,0,0,0]];
+       var cb=bi%4;
+       if(p%2===0)self.note(hz(roots[cb]),t0,.22,'sawtooth',.2,600,0,.01);
+       if(p===0)chs[cb].forEach(function(n){self.note(hz(n),t0,2.2,'sawtooth',.045,1400,0,.25);});
+       var mn=mel[cb][p];if(mn)self.note(hz(mn),t0,.5,'square',.09,2600,0,.02);
+       if(p===0||p===8)self.kick(t0,.4);
+       if(p===4||p===12)self.noiseHit(t0,.16,.16,1500);
+       if(p%2===0)self.noiseHit(t0,.04,.05,6000);
+       }
+     } else {
+       var chD=[[57,60,64],[53,57,60],[50,53,57],[52,56,59]][bi%4],rootD=[33,29,26,28][bi%4];
+       if(p===0)chD.forEach(function(n,i){self.note(hz(n)*(i?1.004:.996),t0,3.4,'sawtooth',.045,650,.3,1.1);self.note(hz(n-12),t0,3.4,'sawtooth',.04,380,0,1.2);});
+       if(p%2===0)self.note(hz(rootD),t0,.26,'sawtooth',.2,260+110*Math.sin(s/9),0,.01);
+       var an=chD[[0,1,2,1,2,1,0,2][p%8]];
+       self.note(hz(an+12+(p%8===7?12:0)),t0,.2,'sawtooth',.05,600+1000*(.5+.5*Math.sin(s/14)),.45,.004);
+       if(p===0||p===8)self.kick(t0,.3);
+       if(p===12)self.noiseHit(t0,.3,.06,1200);
+     }
+   }
+ },
+ update:function(T,Tr){
+   if(!this.ctx)return;var c=this.ctx,t=c.currentTime;
+   var st=0;
+   [[37.9,39.2,.55],[56.9,57.7,.2],[80.4,81.4,.15]].forEach(function(w){if(T>w[0]&&T<w[1])st=Math.max(st,w[2]*(.6+.4*Math.random()));});
+   if(T>58&&T<67)st=Math.max(st,.07);
+   var hum=.2*ease(seg(T,40,56));if(T>70)hum+=.08*seg(T,70,73);hum*=1-ease(seg(T,79.5,81.8));
+   var bz=0;if(T>57.8&&T<66.8){var idx=Math.floor((T-57.8)/.11)%this.morse.length;bz=this.morse[idx]?.07:0;}
+   if(T>37.9&&T<39.2){hum*=.2;}
+   if(T>39&&T<=57.8){var ix=Math.floor((T-39)/.13)%this.morse.length;bz=this.morse[ix]?.022:0;}
+   if(this.pT<38.4&&T>=38.4&&T-this.pT<.6)this.zap();
+   var self2=this;[[29.4,2600,380,.9,.05],[32.2,3200,500,1.1,.06],[34.6,2200,300,1.2,.07],[36.3,3000,420,1,.08]].forEach(function(w){if(self2.pT<w[0]&&T>=w[0]&&T-self2.pT<.6)self2.whistle(w[1],w[2],w[3],w[4]);});
+   this.pT=T;
+   this.music(T,Tr);
+   this.n.gain.setTargetAtTime(st,t,.04);this.h.gain.setTargetAtTime(hum,t,.15);this.lg.gain.setTargetAtTime(hum*1.25,t,.15);this.b.gain.setTargetAtTime(bz,t,.01);
+ },
+ nz:function(t,d,v,type,f,q){var c=this.ctx,sr=c.createBufferSource();sr.buffer=this.nb;var fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q||.7;var g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0005,t+d);sr.connect(fl);fl.connect(g);g.connect(this.m);sr.start(t,Math.random());sr.stop(t+d+.05);},
+ tone:function(t,d,f0,f1,v,type,cut){var c=this.ctx,o=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);fl.type='lowpass';fl.frequency.value=cut;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(fl);fl.connect(g);g.connect(this.m);o.start(t);o.stop(t+d+.05);},
+ sfx:function(k){
+   var c=this.ctx,t=c.currentTime+.05,i,r=Math.random;
+   if(k==='door'){var n=r()<.4?2:1;for(i=0;i<n;i++){var u=t+i*(.35+r()*.25);this.tone(u,.22,120,40,.2,'sine',400);this.tone(u,.1,260,120,.1,'triangle',900);this.nz(u,.12,.14,'bandpass',900,1);}}
+   else if(k==='steps'){var m=4+Math.floor(r()*4),u2=t;for(i=0;i<m;i++){this.nz(u2,.09,.11,'bandpass',600+r()*300,1.2);this.tone(u2,.07,140,90,.05,'triangle',500);u2+=.46+r()*.16;}}
+   else if(k==='dog'){var b=1+Math.floor(r()*3),u3=t,f=480+r()*180;for(i=0;i<b;i++){this.tone(u3,.17,f,f*.62,.09,'sawtooth',1500);this.nz(u3,.12,.06,'bandpass',1000,1.5);u3+=.34+r()*.12;}}
+   else if(k==='drone'){var o1=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter(),am=c.createOscillator(),ag=c.createGain(),f0=240+r()*80,d=4+r()*3;
+     o1.type='sawtooth';o2.type='sawtooth';o1.frequency.value=f0;o2.frequency.value=f0*1.012;fl.type='lowpass';fl.frequency.value=1400;am.frequency.value=26+r()*8;ag.gain.value=.5;am.connect(ag);ag.connect(g.gain);
+     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.03,t+d*.5);g.gain.linearRampToValueAtTime(0,t+d);
+     o1.connect(fl);o2.connect(fl);fl.connect(g);g.connect(this.m);[o1,o2,am].forEach(function(o){o.start(t);o.stop(t+d+.1);});
+     o1.frequency.linearRampToValueAtTime(f0*(.8+r()*.4),t+d);}
+   else if(k==='tune'){this.hb=.006;var u4=t;for(i=0;i<4;i++){var fa=600+r()*2600;this.whistle(fa,fa*(.4+r()*1.4),.5+r()*.5,.014);u4+=.5;}this.nz(t,1.8,.014,'bandpass',1800,.8);var self=this;setTimeout(function(){self.hb=0;},2200);}
+   else if(k==='beep'){this.mb=c.currentTime;}
+   else if(k==='lost'){var fb=1500+r()*1800;this.whistle(fb,fb*(.5+r()*.4),1.4+r(),.012);}
+   else if(k==='wind'){var sr=c.createBufferSource();sr.buffer=this.nb;sr.loop=true;var fl2=c.createBiquadFilter();fl2.type='bandpass';fl2.Q.value=.9;fl2.frequency.setValueAtTime(350,t);fl2.frequency.linearRampToValueAtTime(900,t+2);fl2.frequency.linearRampToValueAtTime(350,t+4);var g2=c.createGain();g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(.045,t+2);g2.gain.linearRampToValueAtTime(0,t+4);sr.connect(fl2);fl2.connect(g2);g2.connect(this.m);sr.start(t);sr.stop(t+4.1);}
+   else if(k==='siren'){for(i=0;i<5;i++){this.tone(t+i*.9,.85,i%2?640:820,i%2?640:820,.02,'sine',1800);}}
+   else if(k==='creak'){this.tone(t,.7,170,260,.07,'sawtooth',900);this.tone(t+.1,.6,180,230,.04,'square',700);}
+   else if(k==='radiomus'){this.radiomus();}
+   else if(k==='zapq'){this.zapq();}
+   else if(k==='tape'){for(i=0;i<3;i++){this.nz(t+i*.1,.16,.12,'highpass',2500,.8);}}
+ },
+ pad:function(t,fs,d,v){var c=this.ctx;fs.forEach(function(f,k){var o=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter();o.type=k===0?'sine':'triangle';o.frequency.value=f;o.detune.value=(k-1)*5;fl.type='lowpass';fl.frequency.value=900;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d);o.connect(fl);fl.connect(g);g.connect(Audio.m);o.start(t);o.stop(t+d+.1);});},
+ bg:function(now){
+   var hz=function(m){return 440*Math.pow(2,(m-69)/12);};
+   if(!this.pbT||now>this.pbT+8)this.pbT=now+.2;
+   if(now+.6<this.pbT)return;
+   var ch=[[45,57,60,64],[41,53,57,60],[38,50,53,57],[40,52,56,59]][(this.bi=((this.bi||0)+1)%4)],t=this.pbT,self=this;
+   this.pad(t,ch.map(hz),7.5,.014);
+   for(var i=0;i<4;i++){if(Math.random()<.5){var n=ch[1+Math.floor(Math.random()*3)]+12;this.tone(t+i*1.5+.2,1.8,hz(n),hz(n),.014,'sine',1800);}}
+   this.pbT+=6;
+ },
+ vox:function(t,d,v){
+   var c=this.ctx,o=c.createOscillator(),g=c.createGain(),f1=c.createBiquadFilter(),f2=c.createBiquadFilter(),sum=c.createGain(),am=c.createGain(),lf=c.createOscillator(),lg=c.createGain(),base=95+Math.random()*90;
+   o.type='sawtooth';o.frequency.setValueAtTime(base,t);
+   for(var k=0;k<d*4;k++)o.frequency.linearRampToValueAtTime(base*(.85+Math.random()*.4),t+k*.25+.12);
+   f1.type='bandpass';f1.Q.value=4;f2.type='bandpass';f2.Q.value=6;
+   for(var k=0;k<d*5;k++){f1.frequency.setValueAtTime(350+Math.random()*450,t+k*.2);f2.frequency.setValueAtTime(1000+Math.random()*1400,t+k*.2);}
+   lf.frequency.value=3.5+Math.random()*3;lg.gain.value=.5;am.gain.value=.5;lf.connect(lg);lg.connect(am.gain);
+   o.connect(f1);o.connect(f2);f1.connect(sum);f2.connect(sum);sum.connect(am);am.connect(g);
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.setValueAtTime(v,t+d-.1);g.gain.linearRampToValueAtTime(0,t+d);
+   g.connect(this.rad);o.start(t);lf.start(t);o.stop(t+d+.05);lf.stop(t+d+.05);
+ },
+ dial:function(t0,n){
+   var self=this,hz=function(m){return 440*Math.pow(2,(m-69)/12);},t=t0,kinds=['voz','musica','voz','estatica','musica','voz'];
+   for(var i=0;i<n;i++){
+     var d=.45+Math.random()*.7,kind=kinds[Math.floor(Math.random()*kinds.length)];
+     /* chillido de heterodino mientras el dial pasa entre estaciones */
+     var w=this.ctx.createOscillator(),wg=this.ctx.createGain(),a=500+Math.random()*2500,b=300+Math.random()*3000;
+     w.type='sine';w.frequency.setValueAtTime(a,t);w.frequency.exponentialRampToValueAtTime(b,t+.28);
+     wg.gain.setValueAtTime(0,t);wg.gain.linearRampToValueAtTime(.016,t+.05);wg.gain.linearRampToValueAtTime(0,t+.3);
+     w.connect(wg);wg.connect(this.ro);w.start(t);w.stop(t+.35);
+     this.nz(t,.3,.05,'bandpass',1500+Math.random()*2500,1.2);
+     t+=.22;
+     if(kind==='voz')this.vox(t,d,.07);
+     else if(kind==='musica'){
+       this.dst=this.rad;this.det=(Math.random()-.5)*80;
+       var r=[57,60,64,67,62,65,69,72,55,59,62][Math.floor(Math.random()*11)];
+       for(var k=0;k<Math.max(2,Math.floor(d/.2));k++)this.note(hz(r+[0,4,7,12,7,4][k%6]),t+k*.2,.22,'triangle',.06,2200,0,.01);
+       this.dst=null;this.det=0;
+     }else this.nz(t,d,.07,'highpass',1200,.5);
+     t+=d*.9;
+   }
+   return t;
+ },
+ radiomus:function(){
+   var c=this.ctx,hz=function(m){return 440*Math.pow(2,(m-69)/12);},self=this;
+   var mel=[[64,64,65,67,67,65,64,62,60,60,62,64,64,62,62],[60,62,64,60,60,62,64,60,64,65,67,64,65,67]][Math.random()<.5?0:1];
+   var n=4+Math.floor(Math.random()*3),t=this.dial(c.currentTime+.05,n);
+   /* se clava en la estación: la melodía aparece con un golpe de sintonía */
+   this.whistle(2600,700,.5,.014);
+   t+=.25;
+   this.dst=this.rad;this.det=(Math.random()-.5)*50;
+   mel.forEach(function(m,k){self.note(hz(m),t+k*.45,.42,'triangle',.07,2400,0,.02);});
+   this.dst=null;this.det=0;
+   this.hb=.006;setTimeout(function(){self.hb=0;},((t-c.currentTime)+mel.length*.45+1.6)*1000);
+   setTimeout(function(){self.whistle(2200,500,1.2,.014);},((t-c.currentTime)+mel.length*.45)*1000);
+ },
+ zapq:function(){var t=this.ctx.currentTime+.05;this.tone(t,.5,2600,70,.06,'sawtooth',3500);this.nz(t,.6,.1,'bandpass',2000,2);},
+ amb:function(){
+   if(!this.ctx||!this.on)return;var c=this.ctx,now=c.currentTime,self=this;
+   this.h.gain.setTargetAtTime(0,now,.1);this.lg.gain.setTargetAtTime(0,now,.1);this.n.gain.setTargetAtTime(0,now,.1);this.mg.gain.setTargetAtTime(0,now,.1);this.ro.gain.setTargetAtTime(1,now,.1);
+   this.hs.gain.setTargetAtTime(this.hb||0,now,.2);
+   this.bg(now);
+   if(!this.nE)this.nE=now+6;
+   if(now>this.nE){
+     var rad=['radiomus','tune','lost','beep','zapq'],phy=['door','steps','dog','drone','wind','siren','creak'];
+     var pick=function(){var a=Math.random()<.65?rad:phy;return a[Math.floor(Math.random()*a.length)];};
+     var k=pick();this.sfx(k);
+     if(Math.random()<.3)setTimeout(function(){self.sfx(pick());},600+Math.random()*1800);
+     this.nE=now+14+Math.random()*18;
+   }
+   var bz=0;if(this.mb&&now-this.mb<this.morse.length*.13){bz=this.morse[Math.floor((now-this.mb)/.13)]?.014:0;}
+   this.b.gain.setTargetAtTime(bz,now,.01);
+ },
+ enable:function(v){
+   if(v&&!this.ctx&&!this.init())return false;
+   this.on=v;if(!this.ctx)return v;
+   if(v){this.ctx.resume();this.m.gain.setTargetAtTime(.55,this.ctx.currentTime,.1);}
+   else{this.m.gain.setTargetAtTime(0,this.ctx.currentTime,.05);}
+   return v;
+ }
+};
+
+
+/* ---------- cielo estrellado ---------- */
+var skyC=$('#sky'),skyX=skyC.getContext('2d'),STARS=[],BLOBS=[];
+(function(){var a=7;function r(){a=(a*16807)%2147483647;return a/2147483647;}
+ function g(){return (r()+r()+r()-1.5)/1.5;}
+ for(var i=0;i<3200;i++){var band=i<1500,x,y,m;
+  if(band){var t=r();x=t*1.1-.05;y=.12+t*.62+g()*.1;m=r();}else{x=r();y=r()*1.7;m=r();}
+  STARS.push({x:x,y:y,r:(m>.985?1.7:(m>.93?1.3:(m>.7?1:.7))),p:0,f:0,c:r()<.15?'#ffe6c8':(r()<.3?'#d4e4ff':'#ffffff'),a:(band?.4:.55)+m*.4});}
+ for(var j=0;j<16;j++){var t2=j/15;BLOBS.push({x:t2*1.1-.05+g()*.03,y:.12+t2*.62+g()*.04,r:.16+r()*.1});}
+})();
+function drawSky(T){
+  if(T>8.8){skyC.style.opacity=0;return;}
+  var st=$('#stage'),W=st.clientWidth|0,H=st.clientHeight|0;if(!W||!H)return;
+  if(skyC.width!==W||skyC.height!==H){skyC.width=W;skyC.height=H;}
+  var c=skyX,off=ease(seg(T,.3,7.6))*.62*H;
+  skyC.style.opacity=clamp((8.6-T)/1,0,1);
+  var gr=c.createLinearGradient(0,-off,0,1.7*H-off);
+  gr.addColorStop(0,'#01030a');gr.addColorStop(.45,'#07122a');gr.addColorStop(.8,'#14213d');gr.addColorStop(1,'#3a2c3a');
+  c.fillStyle=gr;c.fillRect(0,0,W,H);
+  BLOBS.forEach(function(b){var x=b.x*W,y=b.y*H-off,rr=b.r*Math.max(W,H);var rg=c.createRadialGradient(x,y,0,x,y,rr);rg.addColorStop(0,'rgba(150,170,220,.055)');rg.addColorStop(1,'rgba(150,170,220,0)');c.fillStyle=rg;c.fillRect(x-rr,y-rr,rr*2,rr*2);});
+  STARS.forEach(function(s){var y=s.y*H-off;if(y<-4||y>H+4)return;var x=s.x*W;
+    c.globalAlpha=s.a;c.fillStyle=s.c;
+    if(s.r>1.8){c.beginPath();c.arc(x,y,s.r*1.4,0,6.283);c.fill();c.globalAlpha*=.25;c.beginPath();c.arc(x,y,s.r*4,0,6.283);c.fill();}
+    else c.fillRect(x,y,s.r,s.r);});
+  c.globalAlpha=1;
+}
+
+/* ---------- reloj ---------- */
+var T=0,playing=true,last=0,reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var view='portada',menu=true;
+function setMenu(v){menu=v;$('#stage').classList.toggle('menu',v);$('#v-portada').classList.toggle('menu',v);}
+function setPlaying(v){playing=v;$('#pp').textContent=v?'❚❚':'▶';if(!v&&Audio.m&&Audio.ctx)Audio.m.gain.setTargetAtTime(0,Audio.ctx.currentTime,.05);if(v&&Audio.on&&Audio.ctx)Audio.m.gain.setTargetAtTime(.55,Audio.ctx.currentTime,.1);}
+var endGo=false;
+function tick(now){
+  var dt=Math.min(.1,(now-last)/1000);last=now;
+  if(view==='portada'&&playing&&T<DUR){T=Math.min(DUR,T+dt);if(T>=DUR&&!endGo){endGo=true;setTimeout(function(){if(view==='portada'&&T>=DUR)try{$('#pmenu').scrollIntoView({behavior:'smooth'});}catch(e){}},1800);}}
+  if(T<DUR-1)endGo=false;
+  if(view==='portada'){render(T);if(menu){var ec=$('#endcard');ec.style.opacity=1;ec.classList.add('live');}}
+  requestAnimationFrame(tick);
+}
+$('#pp').addEventListener('click',function(){if(T>=DUR){T=0;}setPlaying(!playing);});
+$('#again').addEventListener('click',function(){setMenu(false);if(reduced){T=DUR;setPlaying(false);render(T);return;}T=0;setPlaying(true);});
+$('#skip').addEventListener('click',function(){setMenu(false);T=DUR;endGo=true;setPlaying(false);render(T);try{$('#pmenu').scrollIntoView({behavior:'smooth'});}catch(e){}});
+$('#bar').addEventListener('click',function(e){var r=this.getBoundingClientRect();T=clamp((e.clientX-r.left)/r.width,0,1)*DUR;render(T);});
+var FN=['Bodoni (actual)','Cinzel (clásica grabada)','Special Elite (máquina de escribir)','Orbitron (sci-fi 80s)','Press Start 2P (arcade)','VT323 (terminal)'],fi=4;
+function setFont(i){fi=i%FN.length;var s=$('#stage');s.className=s.className.replace(/\bf\d\b/g,'').trim();if(fi)s.classList.add('f'+fi);try{localStorage.setItem('res_font',fi);}catch(e){}return FN[fi];}
+setFont(fi);
+function helpOpen(v){$('#help').classList.toggle('on',v);}
+function credOpen(v){$('#credits').classList.toggle('on',v);}
+$('#goCred').addEventListener('click',function(){credOpen(true);});$('#tbCred').addEventListener('click',function(){credOpen(true);});$('#tbHelp').addEventListener('click',function(){helpOpen(true);});$('#helpClose').addEventListener('click',function(){helpOpen(false);});$('#credClose').addEventListener('click',function(){credOpen(false);});
+$('#spk').addEventListener('click',function(){if(Audio.on&&Audio.ctx&&Audio.ctx.state!=='running'){try{Audio.ctx.resume().then(function(){syncSnd();mgain();});}catch(e){}syncSnd();return;}setSnd(!Audio.on);});
+$('#dn').addEventListener('click',function(){$('#pmenu').scrollIntoView({behavior:'smooth'});});
+$('#pmPlay').addEventListener('click',function(){window.RG.fresh();go('jugar');});$('#pmCont').addEventListener('click',function(){go('jugar');});$('#pmMap').addEventListener('click',function(){go('mapa');});$('#pmCred').addEventListener('click',function(){credOpen(true);});
+
+$('#goPlay').addEventListener('click',function(){window.RG.fresh();go('jugar');});
+$('#goMap').addEventListener('click',function(){go('mapa');});
+
+/* ---------- nieve ---------- */
+var cv=$('#snow'),cx=cv.getContext('2d'),W=0,H=0,P=[],snowTarget=0,snowNow=0;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+rs();addEventListener('resize',rs);
+var SPR=[['255,255,255','120,240,255'],['235,255,255','150,255,225'],['255,255,255','190,170,255']].map(function(c){var o=document.createElement('canvas');o.width=o.height=64;var g=o.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba('+c[0]+',1)');r.addColorStop(.22,'rgba('+c[0]+',.95)');r.addColorStop(.34,'rgba('+c[1]+',.55)');r.addColorStop(1,'rgba('+c[1]+',0)');g.fillStyle=r;g.fillRect(0,0,64,64);return o;});
+for(var k=0;k<130;k++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*5+2.4,v:Math.random()*.3+.08,p:Math.random()*6,s:SPR[k%7===0?2:(k%3===0?1:0)]});
+var snowLast=0;
+function snow(ts){
+  var dtf=snowLast?Math.min(3,Math.max(.2,(ts-snowLast)/16.667)):1;snowLast=ts||0;
+  var goal=view==='portada'?snowTarget:(view==='jugar'?.2:.1);
+  if(view==='portada'&&T<20&&snowTarget===0)snowNow=0;
+  snowNow+=(goal-snowNow)*.03;
+  cx.clearRect(0,0,W,H);
+  var n=Math.floor(P.length*snowNow*(MOB?.5:1));
+  for(var i=0;i<n;i++){var q=P[i];
+    if(!reduced){q.y+=q.v/H*10*(.6+snowNow)*.4*dtf;q.p+=.002*dtf;if(q.y>1.03){q.y=-.03;q.x=Math.random();}}
+    var x=q.x*W+Math.sin(q.p)*14,y=q.y*H,d=q.r*(MOB?3.6:5);
+    cx.globalAlpha=(view==='portada'?.95:.55)*(.55+q.r/11);cx.drawImage(q.s,x-d/2,y-d/2,d,d);
+  }
+  cx.globalAlpha=1;
+  requestAnimationFrame(snow);
+}
+
+/* ================= MAPA INTERACTIVO ================= */
+var mapSalI,mapRegI,filt=0,editing=false,sel=null;
+function applyFilter(){
+  for(var id in mapSalI.nodes){var o=mapSalI.nodes[id];var on=filt===0||(filt===9?!!o.n.proto:o.n.a===filt);o.g.classList.toggle('dim',!on);}
+  mapSalI.route.style.opacity=(filt===0||filt===1||filt===9)?'.85':'.15';
+}
+function showCard(n){
+  sel=n.id;var c=$('#card');c.innerHTML='';
+  (n.ph||[]).forEach(function(k){if(PH[k]){var im=document.createElement('img');im.src=PH[k];im.alt=n.n;c.appendChild(im);}});
+  var tag=document.createElement('div');tag.className='tag';tag.textContent=ACTN[n.a]+(n.proto?' · en el prototipo':'');tag.style.color=ACT[n.a];c.appendChild(tag);
+  var b=document.createElement('b');b.textContent=n.n;c.appendChild(b);
+  var p=document.createElement('div');p.textContent=n.t;c.appendChild(p);
+  for(var id in mapSalI.nodes){mapSalI.nodes[id].c.setAttribute('stroke-width',id===n.id?.95:.5);}
+}
+function svgPt(svg,e){var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var m=svg.getScreenCTM().inverse();var r=pt.matrixTransform(m);return [clamp(r.x,2,98),clamp(r.y,6,96)];}
+function movePos(n,x,y){n.x=Math.round(x*10)/10;n.y=Math.round(y*10)/10;mapSalI.nodes[n.id].g.setAttribute('transform','translate('+n.x+' '+n.y+')');}
+function savePos(){var o={};NODES.forEach(function(n){o[n.id]=[n.x,n.y];});lsSet('resistencia_pos3',JSON.stringify(o));}
+function bindMap(){
+  mapSalI=drawSal($('#msal'));
+  var drag=null;
+  NODES.forEach(function(n){
+    var o=mapSalI.nodes[n.id];
+    o.g.addEventListener('click',function(){showCard(n);});
+    o.g.addEventListener('pointerdown',function(e){if(!editing)return;drag=n;try{o.g.setPointerCapture(e.pointerId);}catch(x){}e.preventDefault();});
+    o.g.addEventListener('pointermove',function(e){if(!editing||drag!==n)return;var p=svgPt(mapSalI.svg,e);movePos(n,p[0],p[1]);});
+    o.g.addEventListener('pointerup',function(){if(drag===n){drag=null;savePos();}});
+  });
+  mapRegI=drawReg($('#mreg'));
+  var ac=$('#achips');
+  [[0,'Todo'],[9,'Prototipo'],[1,'I'],[2,'II'],[3,'III'],[4,'IV']].forEach(function(f){
+    var b=document.createElement('button');b.className='chip'+(f[0]===0?' on':'');b.textContent=f[1];if(f[0]>0&&f[0]<9)b.setAttribute('data-a',f[0]);
+    b.addEventListener('click',function(){filt=f[0];Array.prototype.forEach.call(ac.children,function(x){x.classList.remove('on');});b.classList.add('on');applyFilter();fitFilter();});ac.appendChild(b);
+  });
+  Array.prototype.forEach.call($('#mtabs').children,function(b){
+    b.addEventListener('click',function(){
+      Array.prototype.forEach.call($('#mtabs').children,function(x){x.classList.remove('on');});b.classList.add('on');
+      var s=b.getAttribute('data-m')==='sal';$('#msal').style.display=s?'':'none';$('#mreg').style.display=s?'none':'';
+      $('#achips').style.display=s?'':'none';$('#edrow').style.display=s?'':'none';$('#zrow').style.display=s?'':'none';$('#pos').style.display='none';
+      var c=$('#card');
+      if(!s){c.innerHTML='<span class="tag">Región</span><br><b>Saladillo · 25 de Mayo · General Alvear · Lobos</b><div>Distancias en línea recta desde la plaza de Saladillo. 25 de Mayo queda al noroeste en línea recta, pero se sale por la Ruta 51 hacia el sudoeste. General Alvear, al sur por la misma ruta. Lobos, al norte por la Ruta 205 (opcional en la historia). Cada pueblo es un nodo: si uno cae, los otros siguen escuchándose.</div>';}
+      else c.innerHTML='<span class="tag">Tocá un punto del mapa</span>';
+      $('#mnote').textContent=s?'Mapa ilustrado a escala, ubicado con coordenadas reales. Tu casa y Don Raúl están corridos unos metros a propósito. Calles y ubicaciones del hospital y los bomberos: OpenStreetMap.':'Coordenadas de cada localidad. Los círculos punteados son radios de 25 y 50 km desde Saladillo; los números en recuadro son la distancia en línea recta entre dos localidades.';
+    });
+  });
+  function fitFilter(){var sub=NODES.filter(function(n){return filt===0||(filt===9?!!n.proto:n.a===filt);});if(sub.length<2){setView(50,50,1);return;}var xs=sub.map(function(n){return n.x;}),ys=sub.map(function(n){return n.y;});var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);var sp=Math.max(x1-x0,y1-y0,16);setView((x0+x1)/2,(y0+y1)/2,Math.min(4,78/sp));}
+  var Z=1;function setView(cx,cy,z){Z=clamp(z,.3,5);var w=100/Z;var x=Z<1?50-w/2:clamp(cx-w/2,0,100-w),y=Z<1?50-w/2:clamp(cy-w/2,0,100-w);mapSalI.svg.setAttribute('viewBox',x+' '+y+' '+w+' '+w);
+    mapSalI.svg.style.setProperty('--fs',(2.9/Math.pow(Z,.85)).toFixed(2)+'px');$('#mapbox').classList.toggle('zoomed',Z>=1.5);
+    for(var id in mapSalI.nodes){var o=mapSalI.nodes[id];o.ring.setAttribute('transform','scale('+(1/Math.pow(Z,.55)).toFixed(3)+')');}}
+  function setZ(z){var n=sel?nodeById(sel):null;setView(n?n.x:50,n?n.y:50,z);}
+  $('#zin').addEventListener('click',function(){setZ(Z*1.8);});$('#zout').addEventListener('click',function(){setZ(Z/1.8);});
+  $('#ed').addEventListener('click',function(){editing=!editing;this.classList.toggle('on',editing);$('#mapbox').classList.toggle('editing',editing);$('#cp').style.display=editing?'':'none';$('#rs').style.display=editing?'':'none';});
+  $('#cp').addEventListener('click',function(){
+    var o={};NODES.forEach(function(n){o[n.id]=[n.x,n.y];});var s=JSON.stringify(o);var ta=$('#pos');ta.style.display='block';ta.value=s;ta.focus();ta.select();
+    try{navigator.clipboard.writeText(s).then(function(){},function(){});}catch(e){}
+  });
+  $('#rs').addEventListener('click',function(){NODES.forEach(function(n){movePos(n,DEF[n.id][0],DEF[n.id][1]);});savePos();});
+  $('#mnote').textContent='Mapa ilustrado a escala, ubicado con coordenadas reales. Tu casa y Don Raúl están corridos unos metros a propósito. Calles y ubicaciones del hospital y los bomberos: OpenStreetMap.';
+  applyFilter();fitFilter();
+}
+
+/* ================= navegación ================= */
+window.SFX=function(k){try{if(Audio.on&&Audio.ctx&&view==='jugar'){if(k==='goal'||k==='act')Audio.jingle(k);else Audio.sfx(k);}}catch(e){}};
+function mgain(){if(Audio.ctx&&Audio.m){Audio.m.gain.setTargetAtTime(Audio.on&&((view==='portada'&&playing)?.55:(view==='jugar'?.3:0)),Audio.ctx.currentTime,.05);}}
+function syncSnd(){var run=!!(Audio.ctx&&Audio.on&&Audio.ctx.state==='running');$('#spk').classList.toggle('mute',!run);$('#soundhint').style.opacity=(Audio.on&&Audio.ctx&&!run)?1:0;}
+function setSnd(on){Audio.enable(on);mgain();if(Audio.ctx&&!Audio.ctx._sw){Audio.ctx._sw=1;Audio.ctx.onstatechange=function(){syncSnd();mgain();};}syncSnd();}
+setInterval(function(){if(view==='jugar'&&Audio.on)Audio.amb();},100);
+function updCont(){try{$('#pmCont').style.display=window.RG.hasSave()&&started0()?'':'none';}catch(e){}}
+function started0(){return true;}
+function go(v,noHash){
+  view=v;
+  ['portada','jugar','mapa'].forEach(function(n){$('#v-'+n).classList.toggle('on',n===v);});
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===v);});
+  if(!noHash){try{if(location.hash!=='#'+v)location.hash=v;}catch(e){}}
+  updCont();
+  if(v==='jugar'){window.RG.start();setTimeout(window.RG.focus,50);}
+  mgain();
+  if(v==='portada')last=performance.now();
+}
+Array.prototype.forEach.call(document.querySelectorAll('#tabs button[data-v]'),function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-v');if(v==='portada'&&view==='portada'&&T>=DUR-.5){try{$('#v-portada').scrollTo({top:0,behavior:'smooth'});}catch(e){}$('#again').click();return;}go(v);});});
+addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');if(h==='portada'||h==='jugar'||h==='mapa')go(h,true);});
+
+window.HOME=function(){try{$('#v-portada').scrollTop=0;}catch(e){}go('portada');setMenu(false);T=0;setPlaying(true);render(0);};
+addEventListener('keydown',function(e){
+  if(view!=='portada'||$('#credits').classList.contains('on')||$('#help').classList.contains('on'))return;
+  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+  var bs=[].slice.call(document.querySelectorAll('.pml button')),i=bs.indexOf(document.activeElement);
+  e.preventDefault();
+  if(i<0)i=0;
+  else i=e.key==='ArrowDown'?Math.min(bs.length-1,i+1):Math.max(0,i-1);
+  bs[i].focus({preventScroll:true});selMenu(bs[i]);
+  try{bs[i].scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}
+});
+function selMenu(b){[].slice.call(document.querySelectorAll('.pml button')).forEach(function(x){x.classList.toggle('sel',x===b);});}
+[].slice.call(document.querySelectorAll('.pml button')).forEach(function(b){b.addEventListener('mouseenter',function(){selMenu(b);});b.addEventListener('focus',function(){selMenu(b);});});
+initTrailer();bindMap();
+window.TR={A:Audio,render:render,DUR:DUR,setT:function(t){setMenu(false);T=t;playing=false;render(t);}};
+var h0=(location.hash||'').replace('#','');
+if(h0==='jugar'||h0==='mapa')go(h0,true);
+setMenu(false);T=reduced?DUR:0;setPlaying(!reduced);
+setSnd(true);
+['pointerdown','pointerup','touchstart','touchend','mousedown','keydown','click'].forEach(function(ev){addEventListener(ev,function(){if(Audio.ctx&&Audio.on&&Audio.ctx.state!=='running'){try{Audio.ctx.resume().then(function(){syncSnd();mgain();});}catch(e){}}mgain();syncSnd();},{passive:true});});
+render(T);
+requestAnimationFrame(function(n){last=n;requestAnimationFrame(tick);requestAnimationFrame(snow);});
+})();
+</script>
+</body>
+</html>
