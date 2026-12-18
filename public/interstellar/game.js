@@ -473,6 +473,13 @@ function get_commands(location,standard_commands,just_first) {
                 },
 				*/
         };
+        // Alias en español para la ayuda, sin quitar los comandos originales.
+        commands["ayuda"] = commands["help"];
+        commands["ayuda juego"] = commands["help game"];
+        commands["ayuda aquí"] = commands["help here"];
+        commands["ayuda comandos"] = commands["help commands"];
+        commands["ayuda plex"] = commands["help plex"];
+        commands["ayuda faq"] = commands["help faq"];
         if (!just_first)
 		{
 			commands["inv"] = commands["inventory"];
@@ -856,6 +863,7 @@ function handleTouchStart(evt)
 function handleAnyKey(evt) 
 {
     if (!message_any) return;
+    if (evt && evt.target === ui.get_commandline(current_location)) return;
     //console.log("touchstart");
     if (evt)
       evt.preventDefault();

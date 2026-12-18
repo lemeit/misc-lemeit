@@ -45,7 +45,7 @@ var locations = {
                         },["relax"],function(){ return true; }),
                         Cmd(function()
 						{
-							add_message(current_location, "Your training tells you that your body will extend and float to the surface if you <i>relax</i>.");
+							add_message(current_location, "Tu entrenamiento te indica que el cuerpo se va a extender y flotar hacia la superficie si usás <i>relax</i>.");
                         },[""],function(){ return true; }),
                 ],
         },
@@ -1942,7 +1942,7 @@ var objects = {
         },
         food:{
                 name:"food",
-                look:"There are rations in the cabinet.",
+                look:"Hay raciones en el gabinete.",
                 consumed:false,
                 consume_count:0,
                 commands:[
@@ -1983,7 +1983,7 @@ var objects = {
         },
         blanket:{
                 name:"blanket",
-                look:"A mylar blanket is within reach.",
+                look:"Tenés una manta de Mylar al alcance de la mano.",
                 consumed:false,
                 consume_count:0,
                 commands:[
