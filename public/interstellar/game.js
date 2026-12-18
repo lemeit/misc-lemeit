@@ -369,7 +369,10 @@ function get_commands(location,standard_commands,just_first) {
                         */
                 },
                 "help":function() {
-                        add_message(current_location, "Opciones de ayuda:<br><i>help game</i> - descripción general de la aventura<br><i>help here</i> - comandos disponibles en este momento<br><i>help commands</i> - comandos generales<br><i>help faq</i> - respuestas y pistas para resolver situaciones<br><br>");
+                        add_message(current_location, "Opciones de ayuda:<br><i>help game</i> - descripción general de la aventura<br><i>help here</i> - comandos disponibles en este momento<br><i>help commands</i> - comandos generales<br><i>help plex</i> - configuración de PLEX<br><i>help faq</i> - respuestas y pistas para resolver situaciones<br><br>");
+                },
+                "plex":function() {
+                        add_message(current_location, "PLEX · sarcasmo: " + (settings.humor.normal ? "10 %" : "100 %") + ". Escribí <i>aumentar sarcasmo</i> o <i>disminuir sarcasmo</i> para cambiarlo.");
                 },
                 
                 "help game":function() {
@@ -379,6 +382,9 @@ function get_commands(location,standard_commands,just_first) {
                         if(location.hint)
                                 add_message(current_location,location.hint);
                         ui.show_commands(location,get_commands(location,standard_commands,true),false);
+                },
+                "help plex":function() {
+                        add_message(current_location, "PLEX puede responder con distintos niveles de sarcasmo:<br><i>aumentar sarcasmo</i> / <i>increase sarcasm</i> - sarcasmo al 100 %<br><i>disminuir sarcasmo</i> / <i>decrease sarcasm</i> - sarcasmo al 10 %<br><br>");
                 },
                 "help commands":function() {
                         if(location.hint)
