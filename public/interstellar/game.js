@@ -145,6 +145,8 @@ function on_commandline(event) {
         }
         var line = event.target.value.trim().toLowerCase().replace(/\s+/g," "),
         location = current_location;
+        // En español, S/N equivale a Y/N en el código original.
+        if (yes_no_flag && line == "s") line = "y";
         ui.on_commandline(location,event,line);
 		line = get_substitution(line);
         if (event.keyCode == 13) 
