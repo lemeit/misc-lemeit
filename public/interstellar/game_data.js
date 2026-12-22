@@ -509,7 +509,7 @@ var locations = {
         
         BasaltFormations: {
                 name:"Formaciones de basalto",
-				transition:"You trek east and find yourself in front of a vast and strange-looking landscape of black, interlocking, hexagonal basalt columns. The jointing of the extrusive igneous rock was most likely formed by the contraction of cooling lava sometime ago.<br><br> But the rocks are nowhere near cold.<br><br> As you look closer, you realize there is steam coming up from the joints of the columns.  There are also multiple massive columns of flat, sheer basalt pillars rising up from the ground. <br><br>You feel that the probe won't gather optimal data at the base of these massive structures, but contemplate the value of placing it here against the dangers of ascending the pillars.",
+				transition:"Avanzás hacia el este y te encontrás frente a un paisaje enorme y extraño de columnas de basalto negras, hexagonales y encastradas entre sí. Las uniones de esta roca ígnea extrusiva probablemente se formaron por la contracción de lava que se enfrió hace mucho tiempo.<br><br>Pero las rocas no están frías en absoluto.<br><br>Al mirar de cerca, descubrís vapor saliendo de las juntas. También hay enormes columnas de basalto liso y vertical que se elevan desde el suelo.<br><br>Sentís que la sonda no recogería datos óptimos en la base de estas estructuras, pero evaluás si vale la pena colocarla allí frente al peligro de treparlas.",
                 description:"Las columnas de basalto se elevan sobre vos. Podés escalarlas hacia arriba o volver a la cápsula de aterrizaje por el oeste.",
                 short_description:"Estás en la base de las columnas de basalto. Podés ir al oeste o trepar.",
                 objects:[
@@ -583,7 +583,7 @@ var locations = {
         },
         
         BasaltRidge1_5: {
-               transition:"Nothing you do keeps you from sliding down the pillar.",
+               transition:"Nada de lo que hacés logra evitar que sigas deslizándote por la columna.",
                name:"Primera columna de basalto",
                 description:"Te deslizás desde la cima de la primera columna de basalto. Tenés que frenar la caída de alguna manera.",
 				short_description:"Deslizándote por la primera columna de basalto. Tenés que frenar la caída de alguna manera.",
@@ -599,10 +599,10 @@ var locations = {
         },
         
         BasaltRidge1_6: {
-                transition:"You attempt to scramble to the top of the pillar, but the flat, slick surface makes it impossible to completely ascend.  To make things worse, the heat of the pillar is beginning to affect your gloves as you start to slide backwards.  You need to find a platform or crevice of some sort to break your fall.",
+                transition:"Intentás trepar hasta la cima, pero la superficie lisa y resbaladiza te impide completar el ascenso. Para peor, el calor de la columna empieza a afectar tus guantes y comenzás a deslizarte hacia atrás. Tenés que encontrar una plataforma o una grieta para frenar la caída.",
                 name:"Primera columna de basalto",
                 description:"Estás casi en la cima de la primera columna de basalto, pero empezás a deslizarte hacia abajo. Tenés que frenar la caída de alguna manera.",
-				short_description:"You are almost at the top of the first basalt pillar, sliding backwards. Tenés que frenar la caída de alguna manera.",
+				short_description:"Estás casi en la cima de la primera columna y te deslizás hacia atrás. Tenés que frenar la caída.",
                 commands:[
                         Cmd(function(){
                             if (objects.gloves.do_step(1))
@@ -612,7 +612,7 @@ var locations = {
         },
  
         BasaltLedge1_4: {
-                transition:"You shove over to the left and stop your downward motion and move to a reasonably flat ledge.  Whether or not it is reasonably sturdy, you are about to find out.",
+                transition:"Te desplazás hacia la izquierda, frenás el descenso y llegás a un saliente bastante plano. Ahora vas a descubrir si también es firme.",
                 name:"Saliente de la columna",
                 description:"Estás haciendo equilibrio sobre un saliente. Podés esperar para que se enfríen los guantes o moverte a la derecha, de regreso al saliente descendente.",
 				short_description:"Saliente de la columna.",
@@ -649,8 +649,8 @@ var locations = {
 
         BasaltBase2: {
                 name:"Base de la segunda columna",
-                transition:"You make the leap to the right and land on a firm ledge. Peering around the formation, you realize you can step over into a small clearing where another giant pillar thrusts up towards the very top of the formation.  Excellent. While the first pillar was too tall, you get a sense you can reach the top of this one.",
-                description:"You find yourself at the base of a second basalt pillar.  You can return to the first pillar to the left, or once again sprint up.",
+                transition:"Saltás hacia la derecha y aterrizás sobre un saliente firme. Al mirar alrededor de la formación, descubrís un pequeño claro donde otra columna gigantesca se eleva hacia la cima. Excelente. La primera columna era demasiado alta, pero sentís que esta sí está a tu alcance.",
+                description:"Estás en la base de una segunda columna de basalto. Podés volver a la primera columna por la izquierda o intentar subir otra vez.",
                 short_description:"Estás en la base de la segunda columna de basalto.",
                 objects:[
                         "probe",
@@ -670,7 +670,7 @@ var locations = {
 
         BasaltRidge2_1: {
                 name:"Segunda columna de basalto",
-                description:"You are still high on the second pillar, but picking up speed as you slide down. Out of the corner of your eye, you spot a ledge off to the right.",
+                description:"Todavía estás alto en la segunda columna, pero ganás velocidad mientras te deslizás hacia abajo. Por el rabillo del ojo ves un saliente a la derecha.",
 				short_description:"Deslizándote por la segunda columna de basalto. Tenés que encontrar la forma de frenar la caída.",
                 commands:[
                         Go("right", "BasaltBase3"),
@@ -695,7 +695,7 @@ var locations = {
         
         BasaltRidge2_3: {
                 name:"Segunda columna de basalto",
-                description:"As you continue to slide down, you notice a ledge you can stand on to your left.",
+                description:"Mientras seguís deslizándote, notás un saliente a la izquierda donde podés apoyarte.",
 				short_description:"Deslizándote por la segunda columna de basalto. Tenés que encontrar la forma de frenar la caída.",
                 commands:[
                        Go("left", "BasaltLedge2_3"),
@@ -735,9 +735,9 @@ var locations = {
         },
         
         BasaltRidge2_6: {
-                transition:"You give it all you have and sprint towards the top of the pillar, but don't quite make it before you once again find yourself sliding back down.",
+               transition:"Usás todas tus fuerzas y corrés hacia la cima, pero no llegás a tiempo y una vez más te encontrás deslizándote hacia abajo.",
                 name:"Segunda columna de basalto",
-                description:"You are near the top of the second basalt pillar, starting to slide back down. You need to find a way to break your fall.",
+                description:"Estás cerca de la cima de la segunda columna y empezás a deslizarte hacia abajo. Tenés que encontrar la forma de frenar la caída.",
 				short_description:"Te deslizás desde la cima de la segunda columna de basalto. Tenés que encontrar la forma de frenar la caída.",
                 commands:[
                         Cmd(function(){
@@ -748,7 +748,7 @@ var locations = {
         },
  
         BasaltLedge2_3: {
-                transition:"You shove over to the left again.  You take a moment on the ledge to let your gloves cool. In the meantime, you pull your arms wide to give yourself a much needed stretch. Just you do, you feel a jolt beneath your feet. Glancing down, you watch as the rock underneath you begins to fracture and pull apart. In a matter of milliseconds, the front of the ledge breaks away. Instinctually, you step back and thrust your weight onto your back foot while the front foot that was on the ledge now dangles in mid-air. You flail arms, desperate to find your balance. And after a harrowing moment, you're able to steady yourself. If you were able to wipe sweat off your brow, you would.",
+                transition:"Volvés a desplazarte hacia la izquierda. Te detenés un momento en el saliente para que se enfríen los guantes y estirás los brazos. Entonces sentís un golpe bajo los pies. Mirás hacia abajo y ves que la roca empieza a quebrarse. En milisegundos, la parte delantera del saliente se desprende. Instintivamente retrocedés y cargás el peso sobre el pie trasero, mientras el pie delantero queda suspendido en el aire. Agitás los brazos desesperado por recuperar el equilibrio. Después de un momento angustioso, lográs estabilizarte.",
                 name:"Saliente de la columna",
                 description:"Estás haciendo equilibrio sobre un saliente. Podés esperar para que se enfríen los guantes o moverte a la derecha, de regreso al saliente descendente.",
 				short_description:"Saliente de la columna.",
@@ -767,9 +767,9 @@ var locations = {
  
         BasaltBase3: {
                 name:"Base de la tercera columna",
-                transition:"You make the leap to the right and land on a solid ledge. You are able to squeeze between the rocks and find yourself in a large clearing, high up on the formation.",
-                description:"A few smaller pillars continue to stretch upwards from here.  Based on exposure to the plain and the sky, this looks like an ideal place to plant a probe. You can return to the second pillar to the left.",
-                short_description:"You in a clearing near the top of the basalt formation. You can go left.",
+                transition:"Saltás hacia la derecha y aterrizás sobre un saliente sólido. Lográs pasar entre las rocas y llegás a un claro amplio, muy arriba en la formación.",
+                description:"Desde acá varias columnas más pequeñas siguen elevándose. Por la exposición a la llanura y al cielo, parece un lugar ideal para plantar una sonda. Podés volver a la segunda columna por la izquierda.",
+                short_description:"Estás en un claro cerca de la cima de la formación de basalto. Podés ir a la izquierda.",
                 objects:[
                         "probe",
                 ],
@@ -785,7 +785,7 @@ var locations = {
  
         Lodazal1: {
                 name:"Lodazal",
-				transition:"You set off through the sludge. With every step, your feet sink deeper and deeper into the mud, causing you to exert a great deal of energy as well as air.",
+				transition:"Avanzás por el barro líquido. Con cada paso, los pies se hunden más y más, y gastás mucha energía y oxígeno.",
 //              short_description:"Lodazal",
 				commands:[
 						Cmd(function(){
@@ -798,7 +798,7 @@ var locations = {
         },
         Lodazal2: {
                 name:"Lodazal",
-				transition:"Exhausted, you stop to catch your breath. And before you know it, you're up to your thighs in mud.",
+                transition:"Agotado, te detenés para recuperar el aliento. Antes de darte cuenta, el barro ya te llega a los muslos.",
 //              short_description:"Lodazal",
                 commands:[
 						Cmd(function(){
@@ -811,7 +811,7 @@ var locations = {
         },
         Lodazal3: {
                 name:"Lodazal",
-                transition:"You do your best to wriggle yourself free, but all you do is sink deeper and deeper until the mud is up past your waist.",
+                transition:"Hacés todo lo posible para liberarte, pero sólo conseguís hundirte cada vez más, hasta que el barro te llega por encima de la cintura.",
 //				short_description:"Lodazal",
                 commands:[
 						Cmd(function(){
@@ -824,7 +824,7 @@ var locations = {
         },
         Lodazal4: {
                 name:"Lodazal",
-                transition:"\"What do I do? What do I do?!\"  You quickly respond to yourself, \"Think! Think!\"",
+                transition:"\"¿Qué hago? ¡¿Qué hago?!\" Te respondés rápidamente: \"¡Pensá! ¡Pensá!\"",
 //              short_description:"Lodazal",
 				commands:[
 						Cmd(function(){
@@ -837,7 +837,7 @@ var locations = {
         },
         Lodazal5: {
                 name:"Lodazal",
-                transition:"Panic clouds your mind. Your visor fogs up as you hyperventilate.",
+                transition:"El pánico te nubla la mente. El visor se empaña mientras hiperventilás.",
 //              short_description:"Lodazal",
 				commands:[
 						Cmd(function(){
@@ -850,7 +850,7 @@ var locations = {
         },
         Lodazal6: {
                 name:"Lodazal",
-                transition:"Energy and oxygen expended, you recognize that fighting the mud is only causing you to sink deeper.  The only thing that can save you now is to <i>relax</i>.",
+                transition:"Después de gastar energía y oxígeno, entendés que luchar contra el barro sólo hace que te hundas más. Lo único que puede salvarte ahora es <i>relax</i>.",
 //              short_description:"Lodazal",
 				commands:[
                         Cmd(function(){
@@ -858,7 +858,7 @@ var locations = {
 						},["relax","lie down","float"],function(){ return true; }),
                         Cmd(function(){
                             go_to("dead_room");
-							insert_message(current_location, "In the distance, PLEX watches as you helplFessly sink through the mud. Your voice explodes over the Comms link, frantically pleading for help. But your screams turn into gurgles as your visor cracks open and mud floods into your helmet. <br><br>");
+                        insert_message(current_location, "A la distancia, PLEX observa cómo te hundís indefenso en el barro. Tu voz estalla por el enlace de comunicaciones, pidiendo ayuda desesperadamente. Pero los gritos se convierten en gorgoteos cuando el visor se quiebra y el barro llena el casco.<br><br>");
                         },[""],function(){ return true; }),
                ],
         },
@@ -867,9 +867,9 @@ var locations = {
                 objects:[
                         "probe",
                 ],
-				transition:"The small meteorite shifts beneath your feet as you gather yourself to jump. You clumsily hurl yourself to solid ground, but the meteorite rolls to the side, cracking open and sinking beneath the mud. The larger meteorites are too far away to reach, and are already beginning to settle into the mud. You will not be able to return that way.<br><br>You pick yourself up, scrape the mud from your knees and boots, and look around to get your bearings.",
-                description:"You are on the far west side of the mudflats.  Solid land leads to the north and south.  A return to the east means certain death.",
-				short_description:"Far bank of mudflats. You can go north or south.",
+                transition:"El pequeño meteorito se mueve bajo tus pies mientras te preparás para saltar. Te arrojás torpemente hacia tierra firme, pero el meteorito rueda, se quiebra y se hunde en el barro. Los meteoritos grandes están demasiado lejos y ya empiezan a hundirse. No vas a poder regresar por ese camino.<br><br>Te levantás, limpiás el barro de las rodillas y las botas, y mirás alrededor para orientarte.",
+                description:"Estás en el extremo oeste de la llanura de barro. Hay tierra firme hacia el norte y el sur. Volver al este significaría una muerte segura.",
+                short_description:"Orilla lejana de la llanura de barro. Podés ir al norte o al sur.",
                 commands:[
                         Go("north", "NorthBank"),
                         Go("south", "SouthBank"),
@@ -880,18 +880,18 @@ var locations = {
                 objects:[
                         "probe",
                 ],
-				transition:"You take a quick exploratory hike to the north.<br><br>The mud in front of you suddenly begins to bubble up. Before you know it, a geyser bursts from the ground and sprays wet sediment all over the visor of your helmet, completely blocking your field of vision. You quickly go to wipe the mud off, but it is thick and sticky.  You stagger around in order to keep from sinking into the ground, but since you can't see, you could very well be staggering towards a patch of quick mud.  You do everything possible to wipe away the mud, and luckily after a several swipes across the visor, you're able to see, again... right before you were about to step into area of dangerously loose sediment.",				
-                description:"You are on the north bank of the mudflat.  This looks like an ideal spot to plant a probe.  All directions lead into the mud except returning the way you came, to the south.",
-				short_description:"North bank of mudflats. You can only go south.",
+				transition:"Avanzás un poco hacia el norte para explorar.<br><br>El barro frente a vos empieza a burbujear. Antes de que puedas reaccionar, un géiser brota del suelo y salpica sedimento húmedo sobre el visor, bloqueándote la visión. Intentás limpiarlo, pero el barro es espeso y pegajoso. Caminás a tientas para no hundirte, aunque podrías estar dirigiéndote hacia otra zona de barro flojo. Por suerte, después de varias pasadas sobre el visor, volvés a ver... justo antes de pisar un terreno peligrosamente inestable.",				
+                description:"Estás en la orilla norte de la llanura de barro. Parece un lugar ideal para plantar una sonda. Todas las direcciones llevan al barro, salvo volver por donde viniste, hacia el sur.",
+				short_description:"Orilla norte de la llanura de barro. Sólo podés ir al sur.",
                 commands:[
                         Go("south", "FarBank"),
                ],
         },
         SouthBank: {
                 name:"South Bank",
-				transition:"You follow the edge of the perilous mudflat, keeping it safely to your east, as you trek south, looking for a way to cross.",
-                description:"You are on the south bank of the mudflat.  The mudpool separates you from PLEX and your hike back to the Cápsula de aterrizaje, but the stretch east across the mud here is narrower than anywhere else.  This seems like the best place to attempt to cross back across the mud.  The beach where you landed after jumping across the mud can be reached to the north.",
-				short_description:"South bank of mudflats. You can go north or east.",
+				transition:"Seguís el borde de la peligrosa llanura de barro, manteniéndola a salvo hacia el este mientras avanzás al sur en busca de un lugar para cruzar.",
+                description:"Estás en la orilla sur de la llanura de barro. El lodazal te separa de PLEX y del camino de regreso a la cápsula de aterrizaje, pero hacia el este el barro es más angosto que en cualquier otro punto. Parece el mejor lugar para intentar cruzar. La zona donde aterrizaste después de saltar el barro queda al norte.",
+				short_description:"Orilla sur de la llanura de barro. Podés ir al norte o al este.",
                 objects:[
                         "probe",
                 ],                
@@ -909,9 +909,9 @@ var locations = {
                 // objects:[
                         // "probe",
                 // ],
-				transition:"You leap from the bank and onto the meteorite.",
-                description:"You balance precipitously on a meteorite floating in the mudpool. Passage back to solid land is to the east",
-				short_description:"You are balancing on the first meteorite. You can go east or west.",
+				transition:"Saltás desde la orilla hasta el meteorito.",
+                description:"Te equilibrás con dificultad sobre un meteorito que flota en el lodazal. El camino de regreso a tierra firme está hacia el este.",
+				short_description:"Te sostenés sobre el primer meteorito. Podés ir al este o al oeste.",
 				custom_look: function(){
                         locations.Mudflats.describe_rocks(locations.RockPuzzle1);
                 },
@@ -947,9 +947,9 @@ var locations = {
                 // objects:[
                         // "probe",
                 // ],
-				transition:"You once again leap and catch balance on the second meteorite.",
-                description:"You balance precipitously on a meteorite floating in the mudpool. Passage back to solid land is to the east",
-				short_description:"You carefully stand on the second meteorite. You can go east or west.",
+				transition:"Volvés a saltar y conseguís equilibrarte sobre el segundo meteorito.",
+                description:"Te equilibrás con dificultad sobre un meteorito que flota en el lodazal. El camino de regreso a tierra firme está hacia el este.",
+				short_description:"Te parás con cuidado sobre el segundo meteorito. Podés ir al este o al oeste.",
 				custom_look: function(){
                         locations.Mudflats.describe_rocks(locations.RockPuzzle2);
                 },
@@ -980,9 +980,9 @@ var locations = {
                 // objects:[
                         // "probe",
                 // ],
-				transition:"You deftly jump and land on the smallest meteorite.  You don't want to stand here long.",
-                description:"You are balancing on a small meteorite, which is close enough to the west side of the flats that you can easily leap onto solid ground.  Two more meteorites are to the east.",
-				short_description:"You gingerly step onto the third meteorite. You can go east or west.",
+				transition:"Saltás con habilidad y aterrizás sobre el meteorito más pequeño. No querés quedarte ahí mucho tiempo.",
+                description:"Te equilibrás sobre un meteorito pequeño, lo bastante cerca del lado oeste de la llanura como para saltar fácilmente a tierra firme. Hay otros dos meteoritos hacia el este.",
+				short_description:"Avanzás con cuidado sobre el tercer meteorito. Podés ir al este o al oeste.",
                 commands:[
                         Go("west", "FarBank"),
                         Go("east", "RockPuzzle2"),
@@ -997,9 +997,9 @@ var locations = {
                         "green_crystal",
                         "blue_crystal",
                 ],
-				transition:"You double your resolve and hike north for hours. It was a longer journey than you expected.<br><br>From a distance, the rock formations at the foot of the mesa did not appear ominous. But as you get closer, you discover the rocks to be a maze of towering, jagged limestone obelisks.<br><br>Getting through the maze will be complicated. If you get lost in there, who knows how long it will take for you to find your way out.<br><br>PLEX offers an obvious situational report.<br><br>PLEX>> \"I will not be able to navigate those crevices.  You'll have to go it alone.",
-                description:"To the east is the entrance to the limestone maze.  South returns you to the landing site.",
-				short_description:"You are facing the limestone maze entrance. You can go east or south.",
+				transition:"Redoblás el esfuerzo y caminás durante horas hacia el norte. El trayecto resulta más largo de lo esperado.<br><br>A la distancia, las formaciones rocosas al pie de la meseta no parecían amenazantes. Al acercarte descubrís un laberinto de obeliscos de piedra caliza, altos y dentados.<br><br>Atravesarlo va a ser complicado. Si te perdés ahí dentro, nadie sabe cuánto tardarías en encontrar la salida.<br><br>PLEX emite un informe obvio.<br><br>PLEX>> \"No voy a poder orientarme entre esas grietas. Vas a tener que seguir solo.\",
+                description:"Hacia el este está la entrada al laberinto de piedra caliza. Al sur volvés al lugar de aterrizaje.",
+				short_description:"Estás frente a la entrada del laberinto de piedra caliza. Podés ir al este o al sur.",
                 settings:true,
 				commands:[
                         Go("south", "ShipExterior"),
@@ -1015,9 +1015,9 @@ var locations = {
                         "fractured_crystal",
                         "opaque_crystal",
                 ],
-				transition:"You become disoriented as the passages twist and turn.",
-                description:"You are in a canyon maze clearing.  Exits lead in all four directions.",
-				short_description:"Canyon maze clearing. Exits lead in all four directions.",
+				transition:"Te desorientás mientras los pasadizos giran y se retuercen.",
+                description:"Estás en un claro del laberinto del cañón. Hay salidas en las cuatro direcciones.",
+				short_description:"Claro del laberinto del cañón. Hay salidas en las cuatro direcciones.",
                 commands:[
                         Go("east", "CanyonMaze2"),  // forward
                         Go("west", "CanyonMaze"),	// back
@@ -1030,7 +1030,7 @@ var locations = {
                 objects:[
                         "probe",
                 ],
-				transition:"You lose orientation as you twist through the narrow pathways.",
+				transition:"Perdés la orientación mientras avanzás por los pasadizos angostos.",
                 description:"You are in a canyon maze clearing.  Exits lead in all four directions.",
 				short_description:"Canyon maze clearing. Exits lead in all four directions.",
                 commands:[
@@ -1045,7 +1045,7 @@ var locations = {
                 objects:[
                         "probe",
                 ],
-				transition:"It's hard to tell if you've come this way before or not.",
+				transition:"Es difícil saber si ya pasaste antes por este lugar.",
                 description:"You are in a canyon maze clearing.  Exits lead in all four directions.",
 				short_description:"Canyon maze clearing. Exits lead in all four directions.",
                 commands:[
@@ -1060,7 +1060,7 @@ var locations = {
                 objects:[
                         "probe",
                 ],
-				transition:"All of these passages are indistinguishable from one another despite your best efforts of observation.",
+				transition:"Todos estos pasadizos parecen iguales, a pesar de tus mejores esfuerzos por observarlos.",
                 description:"You are in a canyon maze clearing.  Exits lead in all four directions.",
 				short_description:"Canyon maze clearing. Exits lead in all four directions.",
                 commands:[
@@ -1075,7 +1075,7 @@ var locations = {
                 objects:[
                         "probe",
                 ],
-				transition:"You move through a twisty maze of passages, all alike, looking for a clearing, and see one ahead.",
+				transition:"Avanzás por un laberinto de pasadizos sinuosos, todos iguales. Buscás un claro y finalmente ves uno adelante.",
                 description:"You are in a canyon maze clearing.  Exits lead in all four directions.",
 				short_description:"Canyon maze clearing. Exits lead in all four directions.",
                 commands:[
@@ -1090,7 +1090,7 @@ var locations = {
                 objects:[
                         "probe",
                 ],
-				transition:"The canyon walls look all different, or do they look alike - you can't tell, but you keep walking...",
+				transition:"Las paredes del cañón parecen distintas... o tal vez son iguales. No podés saberlo, pero seguís caminando...",
                 description:"You are in a canyon maze clearing.  Exits lead in all four directions.",
 				short_description:"Canyon maze clearing. Exits lead in all four directions.",
                 commands:[				
@@ -1105,9 +1105,9 @@ var locations = {
                 objects:[
                         "probe",
                 ],
-				transition:"Ahead, you see a clearing.  You rush out of of the maze of obelisks, hoping to discover water.<br><br>As you quickly hurry around the obelisk, you snag your foot against a rock and pitch forward. Time slows as you fall to the ground.  You realize you're falling face-first into a small, sharp obelisk.   You throw your arms out in front of you, hoping they will be enough to prevent the sharp tip of the rock from impaling your visor and ultimately your head as soon as you hit the ground. Just as your palms make contact with the rocky surface, you close your eyes. Your body tenses like steel as your arms lock in place. Your fall has been arrested. You open your eyes. All you can see is the sharp tip of limestone lined directly up in front of your left eye, maybe a centimeter or two away from your visor. You take a deep breath and spring to your feet.   That was about as close a call as it gets.<br><br>Unfortunately, there is no water to be found here. Your eyes immediately fixate on the mesa standing before you.",
-                description:"You are at the base of a colossal mesa.  It looks like a massive stone gate that flattens out just underneath the clouds. If you had the gear and the oxygen reserves, you would definitely like to climb it, as it would give you the ultimate vantage point of the area. Maybe you would see an ocean or lake in distance? Nevertheless, this is still a good place to plant your probe. You can re-enter the maze to the east.",
-				short_description:"You marvel at the mountain from its base. You can go east from here.",
+				transition:"Más adelante ves un claro. Salís corriendo del laberinto de obeliscos, con la esperanza de encontrar agua.<br><br>Al rodear rápido un obelisco, enganchás el pie con una piedra y caés hacia adelante. El tiempo parece ralentizarse: vas directo contra un obelisco pequeño y afilado. Extendés los brazos para evitar que la punta atraviese el visor. Tus palmas golpean la piedra y frenan la caída. Abrís los ojos: la punta de piedra caliza quedó a uno o dos centímetros de tu ojo izquierdo. Respirás hondo y te incorporás. Estuviste muy cerca.<br><br>Por desgracia, no hay agua. Tus ojos se fijan en la meseta que se levanta frente a vos.",
+                description:"Estás al pie de una meseta colosal. Parece una enorme puerta de piedra que se aplana justo debajo de las nubes. Con el equipo y el oxígeno necesarios te gustaría escalarla: tendrías una vista privilegiada del área. Quizás incluso verías un océano o un lago a lo lejos. De todos modos, es un buen lugar para plantar la sonda. Podés volver al laberinto por el este.",
+				short_description:"Admirás la montaña desde su base. Podés ir al este.",
                 commands:[
                         Go("east", "CanyonMaze6"),
                 ],
@@ -1148,9 +1148,9 @@ var locations = {
                 objects:[
                         "co2_scrubber",
                 ],
-				transition:"Recognizing you need to fix the scrubber, and soon, you dump a crate containing all the system manuals on top of the closed Cryo-Bed and sift through the volumes, looking for the one you need. Finally, you find environmental systems repair manual.",
-                description:"You are on the Cubierta criogénica, now serving as a makeshift workshop.",
-				short_description:"You are on the Cubierta criogénica. There is a manual.",
+				transition:"Al reconocer que tenés que reparar el depurador cuanto antes, volcás sobre la cama criogénica cerrada una caja con todos los manuales del sistema y revisás los volúmenes. Finalmente encontrás el manual de reparación de los sistemas ambientales.",
+                description:"Estás en la cubierta criogénica, que ahora funciona como taller improvisado.",
+				short_description:"Estás en la cubierta criogénica. Hay un manual.",
 				settings:true,
                 commands:[
                         Cmd(function()
@@ -1177,9 +1177,9 @@ var locations = {
 
         Esclusa2: {
                 name:"Esclusa",
-				transition:"You tell PLEX you want to get back outside to check on the probes. PLEX tells you it's nearly been an hour since you planted the probes so the initial data would be ready.<br><br> You replace the visor on your space helmet and prepare to step outside to recover the probes.<br><br><font color=\"#ffffff\">New Task: Retrieve Data From Probes</font>",
-                description:"You are in the airlock.  You can exit to the south, and return to the Cubierta criogénica to the north.",
-				short_description:"You stand inside the airlock. You can go north or south.",
+				transition:"Le decís a PLEX que querés volver afuera para revisar las sondas. PLEX te informa que ya pasó casi una hora desde que las plantaste y que los datos iniciales deberían estar listos.<br><br>Reemplazás el visor del casco y te preparás para salir a recuperar las sondas.<br><br><font color=\"#ffffff\">Nueva tarea: recuperar los datos de las sondas</font>",
+                description:"Estás en la esclusa. Podés salir hacia el sur o volver a la cubierta criogénica hacia el norte.",
+				short_description:"Estás dentro de la esclusa. Podés ir al norte o al sur.",
 				objects:[                        
                         "oxygen",
                 ],
@@ -1202,9 +1202,9 @@ var locations = {
 
         ShipExterior2: {
                 name:"Exterior de la nave",
-				transition:"You exit the pod and you automatically feel through your space suit and cool garments that the planet has somehow got hotter. <br><br> The fact that the planet is experiencing tectonic activity is a good thing. Plate Tectonics generate a magnetic field that protects the planet from solar winds that could damage the atmosphere. But more importantly, many believe a planet can only experience tectonic activity if its rocky surface is weakened. And a molecule like H20 could do the trick.<br><br> PLEX steps outside of the Pod.<br><br>PLEX>> \"If you retrieve the hard drives from each of the probes, I can analyze all the data.\"<br><br> You just hope the probes are still there.<br><br>",
-                description:"You are standing outside the Cápsula de aterrizaje.  Vistas stretch out in all compass directions, but the landscape is different enough to require visual reconnaissance prior to setting out to explore.  You can also enter the Cápsula de aterrizaje from here.",
-				short_description:"You're back at your Cápsula de aterrizaje. You can go in any direction, or enter the landing pod.",
+				transition:"Salís de la cápsula y, a través del traje y de las prendas térmicas, notás que el planeta de algún modo se volvió más caliente.<br><br>Que haya actividad tectónica es una buena señal. Las placas tectónicas generan un campo magnético que protege al planeta de los vientos solares capaces de dañar la atmósfera. Y, más importante aún, muchos creen que un planeta sólo puede tener actividad tectónica si su superficie rocosa está debilitada. Una molécula como el H2O podría ser la causa.<br><br>PLEX sale de la cápsula.<br><br>PLEX>> \"Si recuperás los discos rígidos de cada sonda, puedo analizar todos los datos.\"<br><br>Sólo esperás que las sondas sigan ahí.<br><br>",
+                description:"Estás afuera de la cápsula de aterrizaje. Hay vistas en todas las direcciones, pero el paisaje es lo bastante distinto como para exigir un reconocimiento visual antes de explorar. También podés entrar a la cápsula desde acá.",
+				short_description:"Volviste a la cápsula de aterrizaje. Podés ir en cualquier dirección o entrar en ella.",
                 objects:[
                         "bino",
                 ],
