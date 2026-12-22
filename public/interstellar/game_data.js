@@ -997,7 +997,7 @@ var locations = {
                         "green_crystal",
                         "blue_crystal",
                 ],
-				transition:"Redoblás el esfuerzo y caminás durante horas hacia el norte. El trayecto resulta más largo de lo esperado.<br><br>A la distancia, las formaciones rocosas al pie de la meseta no parecían amenazantes. Al acercarte descubrís un laberinto de obeliscos de piedra caliza, altos y dentados.<br><br>Atravesarlo va a ser complicado. Si te perdés ahí dentro, nadie sabe cuánto tardarías en encontrar la salida.<br><br>PLEX emite un informe obvio.<br><br>PLEX>> \"No voy a poder orientarme entre esas grietas. Vas a tener que seguir solo.\",
+				transition:"Redoblás el esfuerzo y caminás durante horas hacia el norte. El trayecto resulta más largo de lo esperado.<br><br>A la distancia, las formaciones rocosas al pie de la meseta no parecían amenazantes. Al acercarte descubrís un laberinto de obeliscos de piedra caliza, altos y dentados.<br><br>Atravesarlo va a ser complicado. Si te perdés ahí dentro, nadie sabe cuánto tardarías en encontrar la salida.<br><br>PLEX emite un informe obvio.<br><br>PLEX>> \"No voy a poder orientarme entre esas grietas. Vas a tener que seguir solo.\"",
                 description:"Hacia el este está la entrada al laberinto de piedra caliza. Al sur volvés al lugar de aterrizaje.",
 				short_description:"Estás frente a la entrada del laberinto de piedra caliza. Podés ir al este o al sur.",
                 settings:true,
