@@ -35,14 +35,14 @@ var locations = {
                 description:"Te hundís de nuevo en un gel blando. Tus ojos todavía se están acostumbrando y no podés ver lo que te rodea.",
 				on_enter:[
 					function(){
-						add_message_brown(current_location, "Escribí un comando. Desde la cápsula podés usar \"relax\" o \"look\". Escribí \"help\" para ver más comandos.");
+						add_message_brown(current_location, "Escribí un comando. Desde la cápsula podés usar \"relajate\" o \"mirar\". Escribí \"ayuda\" para ver más comandos.");
 					},
 				],
 				commands:[
                         Cmd(function()
 						{
                             go_to("landing_pod");
-                        },["relax"],function(){ return true; }),
+						},["relax","relajate"],function(){ return true; }),
                         Cmd(function()
 						{
 							add_message(current_location, "Tu entrenamiento te indica que el cuerpo se va a extender y flotar hacia la superficie si usás <i>relax</i>.");
@@ -790,7 +790,7 @@ var locations = {
 				commands:[
 						Cmd(function(){
 							locations.SouthBank.mudpool_end();
-						},["relax","lie down","float"],function(){ return true; }),
+						},["relax","relajate","lie down","float"],function(){ return true; }),
                         Cmd(function(){
                             go_to("Lodazal2");
                         },[""],function(){ return true; }),
@@ -803,7 +803,7 @@ var locations = {
                 commands:[
 						Cmd(function(){
 							locations.SouthBank.mudpool_end();
-						},["relax","lie down","float"],function(){ return true; }),
+						},["relax","relajate","lie down","float"],function(){ return true; }),
                         Cmd(function(){
                             go_to("Lodazal3");
                         },[""],function(){ return true; }),
@@ -816,7 +816,7 @@ var locations = {
                 commands:[
 						Cmd(function(){
 							locations.SouthBank.mudpool_end();
-						},["relax","lie down","float"],function(){ return true; }),
+						},["relax","relajate","lie down","float"],function(){ return true; }),
                         Cmd(function(){
                             go_to("Lodazal4");
                         },[""],function(){ return true; }),
@@ -829,7 +829,7 @@ var locations = {
 				commands:[
 						Cmd(function(){
 							locations.SouthBank.mudpool_end();
-						},["relax","lie down","float"],function(){ return true; }),
+						},["relax","relajate","lie down","float"],function(){ return true; }),
                         Cmd(function(){
                             go_to("Lodazal5");
                         },[""],function(){ return true; }),
@@ -842,7 +842,7 @@ var locations = {
 				commands:[
 						Cmd(function(){
 							locations.SouthBank.mudpool_end();
-						},["relax","lie down","float"],function(){ return true; }),
+						},["relax","relajate","lie down","float"],function(){ return true; }),
                         Cmd(function(){
                             go_to("Lodazal6");
                         },[""],function(){ return true; }),
@@ -855,7 +855,7 @@ var locations = {
 				commands:[
                         Cmd(function(){
 							locations.SouthBank.mudpool_end();
-						},["relax","lie down","float"],function(){ return true; }),
+						},["relax","relajate","lie down","float"],function(){ return true; }),
                         Cmd(function(){
                             go_to("dead_room");
                         insert_message(current_location, "A la distancia, PLEX observa cómo te hundís indefenso en el barro. Tu voz estalla por el enlace de comunicaciones, pidiendo ayuda desesperadamente. Pero los gritos se convierten en gorgoteos cuando el visor se quiebra y el barro llena el casco.<br><br>");

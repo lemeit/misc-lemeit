@@ -203,7 +203,9 @@ function on_commandline(event) {
 					}
 					if (found_command)
 					{
-						add_message(current_location, ">" + line);
+										// Las respuestas S/N son controles de interfaz, no comandos narrativos.
+										// No las mostramos como una nueva línea para evitar el eco visual de " >n ".
+										if (!yes_no_flag) add_message(current_location, ">" + line);
 												
 						// don't count moves in special nameless rooms
 						//if (current_location.name !=  "!" + current_location.key) 
