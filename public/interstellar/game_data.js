@@ -35,7 +35,7 @@ var locations = {
                 description:"Te hundís de nuevo en un gel blando. Tus ojos todavía se están acostumbrando y no podés ver lo que te rodea.",
 				on_enter:[
 					function(){
-						add_message_brown(current_location, "Escribí un comando. Desde la cápsula podés usar \"relajate\" o \"mirar\". Escribí \"ayuda\" para ver más comandos.");
+						add_message_brown(current_location, "Escribí una acción. Desde la cápsula podés usar \"relajate\" para recuperar el control o \"mirar\" para observar el interior. Escribí \"ayuda\" para conocer los comandos.");
 					},
 				],
 				commands:[
