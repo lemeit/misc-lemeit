@@ -118,7 +118,8 @@ function init() {
         console.log("loading "+script_files[script_count]+"...");
         var script = document.createElement('script');
         script.setAttribute("type","text/javascript");
-        script.setAttribute("src",script_files[script_count]);
+        // Evita que el navegador conserve una versión vieja de los módulos del juego.
+        script.setAttribute("src",script_files[script_count] + "?v=4dfe9f2");
         script.async = true;
         script.onload = init;
         script.id = "script" + script_count;
