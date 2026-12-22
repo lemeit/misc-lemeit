@@ -107,7 +107,7 @@ function union(assoc_array_1,assoc_array_2) {
         for(key in assoc_array_1)
                 ret[key] = assoc_array_1[key];
         for(key in assoc_array_2)
-                ret[key] = assoc_array_1[key];
+                ret[key] = assoc_array_2[key];
         return ret;
 }
 

@@ -2646,11 +2646,11 @@ var settings = {
                 normal:true,
                 commands:[
                         Cmd(function(){
-                                add_message(current_location, "PLEX's honesty setting is at 100%");
+                                add_message(current_location, "La configuración de honestidad de PLEX está al 100 %.");
                                 settings.honesty.normal = false;
                         },["increase honesty"]),
                         Cmd(function(){
-                                add_message(current_location, "PLEX's honesty setting is at 10%");
+                                add_message(current_location, "La configuración de honestidad de PLEX está al 10 %.");
                                 settings.honesty.normal = true;
                         },["decrease honesty"]),
                 ],
