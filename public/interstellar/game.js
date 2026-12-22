@@ -12,7 +12,9 @@ function Go(dir,key,condition) {
                 east:"left",
                 west:"right",
         };
-        var commands = ["go "+dir,"exit "+dir,dir];
+        var spanish = { north:"norte", south:"sur", east:"este", west:"oeste", up:"arriba", down:"abajo" };
+        var commands = ["go "+dir,"exit "+dir,dir,spanish[dir]];
+        if (spanish[dir]) commands = commands.concat(["ir "+spanish[dir],"salir "+spanish[dir]]);
         if(dir in mapping)
                 commands = commands.concat(["go "+mapping[dir],"exit "+mapping[dir]]);
         var go = Cmd(function() { go_to(key); },commands,condition);
@@ -369,14 +371,14 @@ function get_commands(location,standard_commands,just_first) {
                         */
                 },
                 "help":function() {
-                        add_message(current_location, "Opciones de ayuda:<br><i>help game</i> - descripción general de la aventura<br><i>help here</i> - comandos disponibles en este momento<br><i>help commands</i> - comandos generales<br><i>help plex</i> - configuración de PLEX<br><i>help faq</i> - respuestas y pistas para resolver situaciones<br><br>");
+                        add_message(current_location, "Opciones de ayuda:<br><i>ayuda juego</i> - descripción general de la aventura<br><i>ayuda aquí</i> - comandos disponibles en este momento<br><i>ayuda comandos</i> - comandos generales<br><i>ayuda plex</i> - configuración de PLEX<br><i>ayuda faq</i> - respuestas y pistas para resolver situaciones<br><br>");
                 },
                 "plex":function() {
                         add_message(current_location, "PLEX · sarcasmo: " + (settings.humor.normal ? "10 %" : "100 %") + ". Escribí <i>aumentar sarcasmo</i> o <i>disminuir sarcasmo</i> para cambiarlo.");
                 },
                 
                 "help game":function() {
-                        add_message(current_location, "Esta es una aventura de texto clásica. Movete por el mundo e interactuá con los objetos escribiendo comandos. Por ejemplo, podés avanzar con <i>go north</i> o simplemente <i>north</i>, o interactuar con objetos usando <i>take rock</i>. Si tenés dudas, escribí <i>look</i> para observar nuevamente tu entorno.<br><br>");
+                        add_message(current_location, "Esta es una aventura de texto clásica. Movete por el mundo e interactuá con los objetos escribiendo comandos. Podés usar <i>norte</i>, <i>sur</i>, <i>este</i> u <i>oeste</i> para moverte, <i>mirar</i> para observar y <i>inventario</i> para revisar lo que llevás. También se conservan los comandos originales en inglés.<br><br>");
                 },
                 "help here":function() {
                         if(location.hint)
@@ -384,7 +386,7 @@ function get_commands(location,standard_commands,just_first) {
                         ui.show_commands(location,get_commands(location,standard_commands,true),false);
                 },
                 "help plex":function() {
-                        add_message(current_location, "PLEX tiene dos configuraciones relacionadas:<br><i>increase humor</i> - activa respuestas humorísticas y sarcásticas<br><i>decrease humor</i> - vuelve a las respuestas normales<br><i>increase honesty</i> - prioriza respuestas directas<br><i>decrease honesty</i> - permite respuestas menos directas<br><br>Estos comandos aparecen en los lugares donde el juego original permite modificar la configuración de PLEX.");
+                        add_message(current_location, "PLEX tiene dos configuraciones relacionadas. En los lugares donde aparecen, podés escribir:<br><i>increase humor</i> - activa respuestas humorísticas y sarcásticas<br><i>decrease humor</i> - vuelve a las respuestas normales<br><i>increase honesty</i> - prioriza respuestas directas<br><i>decrease honesty</i> - permite respuestas menos directas<br><br>Son comandos del juego original y sólo funcionan cuando PLEX los habilita.");
                 },
                 "help commands":function() {
                         if(location.hint)
@@ -409,7 +411,7 @@ function get_commands(location,standard_commands,just_first) {
 				"clear saves":function() {
 					delete_savegame(1);
 					delete_savegame(2);
-					add_message(current_location,"Game saves deleted.");
+					add_message(current_location,"Partidas guardadas eliminadas.");
 				},					
                 "y":function() {	
 					yes_no_flag	= false;			
@@ -443,7 +445,7 @@ function get_commands(location,standard_commands,just_first) {
 					yes_no_flag	= false;				
                     if (restart_flag > 0)
                     {
-                        add_message(current_location, "Continuing from previous game session.<br>");
+						add_message(current_location, "Continuando desde la partida anterior.<br>");
                         restart_flag = 0;
                     }
 					if (resume_flag > 0)
@@ -480,6 +482,13 @@ function get_commands(location,standard_commands,just_first) {
         commands["ayuda comandos"] = commands["help commands"];
         commands["ayuda plex"] = commands["help plex"];
         commands["ayuda faq"] = commands["help faq"];
+		commands["inventario"] = commands["inventory"];
+		commands["mirar"] = commands["look"];
+		commands["observar"] = commands["look"];
+		commands["reiniciar"] = commands["restart"];
+		commands["guardar"] = commands["save"];
+		commands["cargar"] = commands["load"];
+		commands["borrar partidas"] = commands["clear saves"];
         if (!just_first)
 		{
 			commands["inv"] = commands["inventory"];
